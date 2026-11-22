@@ -808,6 +808,10 @@ _FILLER = {
     "please", "can", "could", "would", "its", "their", "this", "that", "here", "there", "what", "which",
     "where", "how", "some", "give", "find", "search", "voir", "montre", "montrez", "parle", "parlez",
     "cherche", "trouve", "photos", "veux", "voudrais", "ndashaka", "nshaka", "kubona",
+    "est-ce", "est", "que", "qui", "quoi", "peux", "peut", "puis", "pouvez", "les", "des", "une", "aux",
+    "moi", "nous", "vous", "ton", "ses", "son", "sur", "pour", "avec", "dans", "looking", "look", "searching",
+    "for", "the", "you", "are", "was", "does", "did", "have", "has", "get", "let", "want", "like",
+    "amafoto", "ifoto", "mwereke", "nyereka", "ese", "ndabona", "ndashakisha",
 }
 
 
@@ -833,7 +837,11 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
     # Search only with what the person typed. The location and selected-place
     # lines added by the website stay out of the search words ("user",
     # "location", digits of the coordinates, the tapped place's category).
-    typed = expand_aliases(typed_text(request) or request)
+    raw_typed = typed_text(request) or request
+    # Acronyms the person typed ("AUCA"): places named with the acronym ("AUCA Masters
+    # Program", the Gishushu campus) belong to the same institution.
+    acronyms = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z-]{1,9}", raw_typed) if w.lower() in _ALIASES and (w.isupper() or len(w) > 3)]
+    typed = expand_aliases(raw_typed)
     modifier = modifier_only(typed)
     search_request = typed
     if modifier:
@@ -972,9 +980,9 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
         name = _fold(str(place.get("name") or ""))
         if specific and all(t in name for t in specific):
             return 0
-        if any(t in name for t in specific):
+        if acronyms and any(re.search(rf"\b{re.escape(a)}\b", name) for a in acronyms):
             return 1
-        if any(t in _blob(place) for t in specific):
+        if any(t in name for t in specific) or any(t in _blob(place) for t in specific):
             return 2
         return 3
 
@@ -988,6 +996,14 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
         open_rows = [place for place in candidates if place.get("open_now") is not False]
         if open_rows:
             candidates = open_rows
+    # The place asked for by name gets a real photo found on the web when Wikipedia has none
+    # (served by the website at /api/place-cover). Only exact matches, to save web searches.
+    if named_query and specific:
+        from urllib.parse import quote as _quote
+
+        for place in candidates[:3]:
+            if _match(place) <= 1 and not str(place.get("photo_url") or "").startswith(("http", "/api/")):
+                place["cover_lookup"] = True
     # Real photos for well-known places (universities, hospitals, landmarks) from Wikipedia.
     try:
         from .wiki_photos import add_wikipedia_photos
@@ -995,6 +1011,12 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
         await add_wikipedia_photos(candidates)
     except Exception as exc:
         logger.info("wikipedia photos skipped: %s", exc)
+    for place in candidates:
+        if place.pop("cover_lookup", False) and not str(place.get("photo_url") or "").startswith(("http", "/api/")):
+            cover = f"/api/place-cover?name={_quote(str(place.get('name') or ''))}"
+            place["photo_url"] = cover
+            place["photos"] = [cover]
+            place["photo_source"] = "web"
     logger.info(
         "search top %s",
         [

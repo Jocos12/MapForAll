@@ -2221,6 +2221,7 @@ export default function LandingPage() {
           onShare={() => setShareTarget(detailsPlace)}
           onWalk={() => { setRouteMode('WALK'); rememberActiveRef.current(detailsPlace); setMapSheetOpen(true) }}
           onDrive={() => { setRouteMode('DRIVE'); rememberActiveRef.current(detailsPlace); setMapSheetOpen(true) }}
+          routeMode={routeMode}
           onSave={() => handleSavePlace(detailsPlace)}
           saved={savedPlaceIds.has(detailsPlace.place_id)}
           distance={routeInfo?.destinationName === detailsPlace.name ? routeInfo.distance : undefined}

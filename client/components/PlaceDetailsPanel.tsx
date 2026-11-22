@@ -87,6 +87,8 @@ interface Props {
   preview?: boolean
   onWalk?: () => void
   onDrive?: () => void
+  /** Current route mode, so the Walk / Drive buttons show which one is on. */
+  routeMode?: 'WALK' | 'DRIVE' | string
   onSave?: () => void
   onRate?: () => void
   saved?: boolean
@@ -232,6 +234,7 @@ export function PlaceDetailsPanel({
   preview = false,
   onWalk,
   onDrive,
+  routeMode = 'WALK',
   onSave,
   onRate,
   saved = false,
@@ -352,6 +355,15 @@ export function PlaceDetailsPanel({
         if (!cancelled) {
           setData(base)
           setStatus('ok')
+        }
+        // No photo yet: look for real photos of this place (Wikipedia, Commons, the web).
+        if (!base.photoUrls.length && base.name) {
+          try {
+            const res = await fetch(`/api/place-photos?q=${encodeURIComponent(base.name)}`)
+            const json = res.ok ? await res.json() as { photoUrls?: unknown[] } : null
+            const found = (json?.photoUrls ?? []).filter((u): u is string => typeof u === 'string' && !!u && !u.includes('/place-icons/'))
+            if (!cancelled && found.length) setData((prev) => (prev ? { ...prev, photoUrls: found.slice(0, 5) } : prev))
+          } catch { /* keep the panel without photos */ }
         }
         return
       }
@@ -563,13 +575,13 @@ export function PlaceDetailsPanel({
               {/* Primary actions — iOS Maps style */}
               <div className="mt-4 flex gap-2">
                 {onWalk && (
-                  <button type="button" onClick={() => { trackPlace(placeId, 'route', 'map'); onWalk?.() }} className={`${actionBtn} !bg-[var(--ios-tint)] !text-white`}>
+                  <button type="button" onClick={() => { trackPlace(placeId, 'route', 'map'); onWalk?.() }} className={routeMode !== 'DRIVE' ? `${actionBtn} !bg-[var(--ios-tint)] !text-white` : actionBtn} aria-pressed={routeMode !== 'DRIVE'}>
                     <Footprints className="h-5 w-5" aria-hidden />
                     {tr('À pied', 'Walk')}
                   </button>
                 )}
                 {onDrive && (
-                  <button type="button" onClick={() => { trackPlace(placeId, 'route', 'map'); onDrive?.() }} className={actionBtn}>
+                  <button type="button" onClick={() => { trackPlace(placeId, 'route', 'map'); onDrive?.() }} className={routeMode === 'DRIVE' ? `${actionBtn} !bg-[var(--ios-tint)] !text-white` : actionBtn} aria-pressed={routeMode === 'DRIVE'}>
                     <Car className="h-5 w-5" aria-hidden />
                     {tr('Voiture', 'Drive')}
                   </button>
