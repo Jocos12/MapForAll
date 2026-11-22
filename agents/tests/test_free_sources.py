@@ -177,3 +177,32 @@ def test_overload_without_backup_key_keeps_friendly_message(monkeypatch):
         monkeypatch.delenv(key, raising=False)
     out = asyncio.run(resolve.on_model_error_callback(None, object(), Exception("503")))
     assert out.content.parts[0].text == resolve.friendly_overload_text()
+
+
+def test_hanging_gemini_switches_to_backup(monkeypatch):
+    from hodari.llm import resolve
+
+    monkeypatch.setattr(resolve, "FIRST_RESPONSE_TIMEOUT_S", 0.2)
+
+    class Slow:
+        async def generate_content_async(self, req, stream=False):
+            await asyncio.sleep(5)
+            yield "never"
+
+    from google.adk.models.registry import LLMRegistry
+
+    monkeypatch.setattr(LLMRegistry, "new_llm", staticmethod(lambda name: Slow()))
+    monkeypatch.setattr(resolve, "gemini_in_cooldown", lambda: False)
+    monkeypatch.setattr(resolve, "mark_gemini_cooldown", lambda: None)
+    model = resolve._wrap_gemini_primary("gemini-test")
+
+    async def run():
+        async for _ in model.generate_content_async(object()):
+            pass
+
+    import time
+    started = time.monotonic()
+    with pytest.raises(Exception) as err:
+        asyncio.run(run())
+    assert "504" in str(err.value) or "no answer" in str(err.value)
+    assert time.monotonic() - started < 3

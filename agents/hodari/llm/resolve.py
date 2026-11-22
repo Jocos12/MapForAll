@@ -42,6 +42,12 @@ def _env(name: str) -> str:
     return (os.getenv(name) or "").strip()
 
 
+# Seconds to wait for Gemini's first answer before switching to the backup model.
+FIRST_RESPONSE_TIMEOUT_S = float(os.getenv("GEMINI_FIRST_RESPONSE_TIMEOUT_S", "20"))
+# Some API gateways (Cloudflare) refuse Python's default "Python-urllib" user agent with 403.
+_UA = "ConnectRwandaAI/1.0 (+https://github.com/Jocos12/MapForAll)"
+
+
 def _configured_backups() -> list[Any]:
     """Build LiteLLM / Claude backup model instances for configured keys."""
     backups: list[Any] = []
@@ -134,7 +140,18 @@ def _wrap_gemini_primary(model_name: str):
                         break
                     attempt += 1
                     try:
-                        async for chunk in llm.generate_content_async(llm_request, stream=stream):
+                        # A busy Gemini can hang for over a minute before answering 503.
+                        # Give up on the first answer after FIRST_RESPONSE_TIMEOUT_S so the
+                        # backup model can reply instead of leaving the person waiting.
+                        stream_iter = llm.generate_content_async(llm_request, stream=stream).__aiter__()
+                        try:
+                            first = await asyncio.wait_for(stream_iter.__anext__(), timeout=FIRST_RESPONSE_TIMEOUT_S)
+                        except StopAsyncIteration:
+                            return
+                        except asyncio.TimeoutError:
+                            raise APIError(504, {"error": {"message": f"Gemini gave no answer within {FIRST_RESPONSE_TIMEOUT_S:.0f}s", "status": "DEADLINE_EXCEEDED"}})
+                        yield first
+                        async for chunk in stream_iter:
                             yield chunk
                         return
                     except Exception as error:
@@ -277,7 +294,7 @@ async def call_llm_with_fallback(
                 "contents": [{"role": "user", "parts": [{"text": message}]}],
             }).encode()
             req = urllib.request.Request(
-                url, data=body, headers={"Content-Type": "application/json"}, method="POST"
+                url, data=body, headers={"Content-Type": "application/json", "User-Agent": _UA}, method="POST"
             )
             with urllib.request.urlopen(req, timeout=45) as res:
                 data = json.loads(res.read().decode())
@@ -317,7 +334,7 @@ async def call_llm_with_fallback(
             req = urllib.request.Request(
                 url,
                 data=body,
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}", "User-Agent": _UA},
                 method="POST",
             )
             with urllib.request.urlopen(req, timeout=45) as res:
@@ -326,6 +343,13 @@ async def call_llm_with_fallback(
             if text:
                 return text, name
             errors.append(f"{name}: empty")
+        except urllib.error.HTTPError as exc:
+            detail = ""
+            try:
+                detail = exc.read().decode(errors="replace")[:200]
+            except Exception:
+                pass
+            errors.append(f"{name}:HTTP {exc.code} {detail}")
         except Exception as exc:
             errors.append(f"{name}:{exc}")
 
