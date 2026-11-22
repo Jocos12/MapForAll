@@ -4,7 +4,28 @@
  * so a picture is never shown for the wrong place.
  */
 
+import { createHmac, timingSafeEqual } from 'crypto'
+
 const UA = 'ConnectRwandaAI/1.0 (https://github.com/Jocos12/MapForAll)'
+
+function photoSecret(): string {
+  return process.env.HODARI_SESSION_SECRET || 'connectrwanda-web-photo'
+}
+
+function sign(url: string): string {
+  return createHmac('sha256', photoSecret()).update(url).digest('base64url').slice(0, 32)
+}
+
+/** A link to /api/web-photo that only this server can produce (not an open proxy). */
+export function webPhotoUrl(url: string): string {
+  return `/api/web-photo?u=${encodeURIComponent(url)}&s=${sign(url)}`
+}
+
+export function verifyWebPhoto(url: string, sig: string): boolean {
+  const expected = Buffer.from(sign(url))
+  const given = Buffer.from(sig)
+  return expected.length === given.length && timingSafeEqual(expected, given)
+}
 const GENERIC = new Set([
   'the', 'of', 'and', 'de', 'du', 'des', 'la', 'le', 'les', 'kigali', 'rwanda', 'ltd', 'limited',
   'university', 'universite', 'college', 'school', 'hotel', 'restaurant', 'cafe', 'hospital', 'centre',
@@ -63,6 +84,48 @@ function pagesOf(data: Record<string, unknown> | null): WikiPage[] {
   return Object.values(pages).sort((a, b) => (a.index ?? 99) - (b.index ?? 99))
 }
 
+type TavilyImage = string | { url?: string; description?: string }
+
+/**
+ * Photos published on the web (the place's own site, news, directories), found with
+ * Tavily image search. Used only when Wikipedia / Commons have nothing. An image is
+ * kept only when its link or description names the place.
+ */
+async function webImages(query: string, max: number, asTyped = ''): Promise<string[]> {
+  const key = (process.env.TAVILY_API_KEY ?? '').trim()
+  if (!key) return []
+  try {
+    const res = await fetch('https://api.tavily.com/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}`, 'User-Agent': UA },
+      body: JSON.stringify({
+        query: `${query} Rwanda photos`,
+        search_depth: 'basic',
+        include_images: true,
+        include_image_descriptions: true,
+        max_results: 5,
+      }),
+      signal: AbortSignal.timeout(8000),
+    })
+    if (!res.ok) return []
+    const data = (await res.json()) as { images?: TavilyImage[] }
+    // Words that name the place, including the acronym people use ("auca").
+    const wanted = [...new Set([...tokens(query), ...tokens(asTyped)])]
+    const out: string[] = []
+    for (const item of data.images ?? []) {
+      const url = typeof item === 'string' ? item : item.url ?? ''
+      const text = fold(`${url} ${typeof item === 'string' ? '' : item.description ?? ''}`)
+      if (!/^https:\/\//.test(url) || /\.svg(\?|$)|logo|icon|favicon|avatar/i.test(url)) continue
+      if (wanted.length && !wanted.some((w) => text.includes(w))) continue
+      if (!out.includes(url)) out.push(url)
+      if (out.length >= max) break
+    }
+    return out
+  } catch {
+    return []
+  }
+}
+
 /** Up to `max` real photos and who they come from. Empty when no reliable photo exists. */
 export async function freePlacePhotos(name: string, max = 4): Promise<{ photoUrls: string[]; attribution: string }> {
   const query = expandAliases(name).trim()
@@ -97,6 +160,13 @@ export async function freePlacePhotos(name: string, max = 4): Promise<{ photoUrl
     if (url && !urls.includes(url)) {
       urls.push(url)
       sources.add('Wikimedia Commons')
+    }
+  }
+  if (!urls.length) {
+    const web = await webImages(query, max, name)
+    if (web.length) {
+      urls.push(...web.map(webPhotoUrl))
+      sources.add('photos from the web')
     }
   }
   return { photoUrls: urls.slice(0, max), attribution: [...sources].join(' · ') }

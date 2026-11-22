@@ -49,3 +49,9 @@ def test_context_lines_do_not_decide_the_route():
     assert classify_intent("Motrin" + _NOTE) == CHAT
     assert classify_intent("What is the bus fare in Kigali?" + _NOTE) == CHAT
     assert classify_intent("Restaurant" + _NOTE) == LIST_DISCOVERY
+
+
+def test_looking_for_a_named_place_is_a_place_search():
+    for text in ("Am looking for Auca", "Je cherche AUCA", "Where is KCC?", "Ndashaka isoko rya Kimironko"):
+        assert classify_intent(text) == LIST_DISCOVERY, text
+    assert classify_intent("Muraho") != LIST_DISCOVERY

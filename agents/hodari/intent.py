@@ -59,12 +59,20 @@ _LIST_PATTERNS = (
     r"\b(restaurants?|hotels?|cafes?|coffee|bars?|places?|universit\w*|banks?|pharmac\w*|hospitals?|burgers?|supermarkets?|markets?)\s+(near|around|close to)\b",
     r"\bwhere\s+(can|should)\s+i\s+(eat|drink|stay|find)\b",
     r"\bnearby\b",
+    # "Am looking for AUCA", "Je cherche Java House", "Where is KCC?", "Ndashaka isoko"
+    r"\b(looking for|look for|searching for|je cherche|on cherche|cherche|o[uù] (est|se trouve)|where is|where's|ndashaka|ndashakisha|nshaka|ndashakira)\b",
 )
 
 
 def classify_intent(request: str) -> str:
     """Return LIST_DISCOVERY, ITINERARY_PLANNING or CHAT for what the person typed."""
     request = typed_text(request)
+    try:  # "AUCA" -> "Adventist University of Central Africa": the place category becomes visible
+        from .tools.discovery import expand_aliases
+
+        request = expand_aliases(request)
+    except Exception:
+        pass
     lower = request.lower()
 
     for pattern in _ITINERARY_PATTERNS:
