@@ -73,6 +73,9 @@ function flag(source: unknown, key: string): boolean | null {
   return null
 }
 
+// After Google refuses the key (no billing), skip it for 30 minutes.
+let googleDownUntil = 0
+
 export async function GET(req: NextRequest) {
   const placeId = req.nextUrl.searchParams.get('placeId')?.trim() ?? ''
   if (!placeId || placeId.includes('/') || placeId.length > 320) {
@@ -80,6 +83,14 @@ export async function GET(req: NextRequest) {
   }
   const hit = cached(placeId)
   if (hit) return NextResponse.json(hit)
+  // OpenStreetMap / Geoapify / community ids are not Google ids: answer at once
+  // instead of waiting for Google to refuse them.
+  if (/^(osm_|custom_|community_|geoapify_)/.test(placeId)) {
+    return NextResponse.json({ error: 'not_a_google_place' }, { status: 404 })
+  }
+  if (Date.now() < googleDownUntil) {
+    return NextResponse.json({ error: 'google_places_unavailable' }, { status: 503 })
+  }
   if (!KEY) {
     return NextResponse.json({ error: 'Server maps key not configured' }, { status: 500 })
   }
@@ -87,6 +98,7 @@ export async function GET(req: NextRequest) {
   let res: Response
   try {
     res = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`, {
+      signal: AbortSignal.timeout(5000),
       headers: {
         'X-Goog-Api-Key': KEY,
         'X-Goog-FieldMask': FIELD_MASK,
@@ -97,6 +109,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: message }, { status: 502 })
   }
 
+  if (res.status === 401 || res.status === 403) googleDownUntil = Date.now() + 30 * 60 * 1000
   const raw = await res.text()
   let data: Record<string, unknown> | null = null
   try { data = raw ? JSON.parse(raw) as Record<string, unknown> : null } catch { data = null }

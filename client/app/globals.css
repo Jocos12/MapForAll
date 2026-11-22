@@ -1237,7 +1237,7 @@ html.biz-theming #biz-scroll * {
 }
 
 /* Dark mode: night-style OSM tiles for the in-chat mini map */
-.dark .ios-minimap .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6); }
+/* Dark maps use a real dark tile style (CARTO dark), not a CSS filter: filters made panning slow. */
 
 /* ── Map sheet (Leaflet) ───────────────────────────────────────────────── */
 .ios-pin-wrap.leaflet-div-icon { background: transparent; border: none; }
@@ -1272,4 +1272,4 @@ html.biz-theming #biz-scroll * {
 
 /* Guard: Tailwind's img { max-width: 100% } must never shrink Leaflet tiles */
 .ios-sheetmap img.leaflet-tile,
-.ios-minimap img.leaflet-tile { max-width: none !important; max-height: none !important; }
+.ios-minimap img.leaflet-tile, .ios-minimap-plain img.leaflet-tile { max-width: none !important; max-height: none !important; }

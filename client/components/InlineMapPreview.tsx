@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { Maximize2, MapPin } from 'lucide-react'
 import type { Coordinates } from '@/lib/types'
+import { baseTiles, isDarkTheme } from '@/lib/leaflet'
 
 interface Pin {
   name: string
@@ -15,8 +16,7 @@ interface Props {
   onOpen: () => void
 }
 
-// Standard OpenStreetMap tiles: free, no key (CARTO now asks for one).
-const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+// Base tiles: see baseTiles() in lib/leaflet (free CARTO style, light or dark).
 
 function ensureLeafletCss() {
   if (document.querySelector('link[data-leaflet]')) return
@@ -54,7 +54,8 @@ export function InlineMapPreview({ pins, label, onOpen }: Props) {
         keyboard: false,
         touchZoom: false,
       })
-      L.tileLayer(TILES, { maxZoom: 19 }).addTo(map)
+      const tiles = baseTiles(isDarkTheme())
+      L.tileLayer(tiles.url, { ...tiles.opts, attribution: undefined }).addTo(map)
       const latlngs: [number, number][] = valid.map((p) => [p.coordinates.lat, p.coordinates.lng])
       valid.slice(0, 20).forEach((p, i) => {
         const icon = L.divIcon({
@@ -84,9 +85,9 @@ export function InlineMapPreview({ pins, label, onOpen }: Props) {
       className="ios-card group relative mt-3 block h-[176px] w-full text-left sm:h-[200px]"
       aria-label={label}
     >
-      <div ref={ref} className="ios-minimap absolute inset-0 z-0 [&_.leaflet-container]:bg-transparent" />
+      <div ref={ref} className="ios-minimap-plain absolute inset-0 z-0 [&_.leaflet-container]:bg-transparent" />
       <span className="pointer-events-none absolute right-2.5 top-2 z-[500] rounded-full bg-white/70 px-1.5 py-0.5 text-[9px] text-black/60 dark:bg-black/50 dark:text-white/60">
-        © OpenStreetMap
+        © OpenStreetMap · CARTO
       </span>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex items-center justify-between gap-2 p-2.5">
         <span className="ios-glass-strong inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold text-[var(--ios-label)]">

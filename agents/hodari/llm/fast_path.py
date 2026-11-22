@@ -39,6 +39,28 @@ def templated_places_sentence(count: int, request: str) -> str:
     return f"Here are {count} {noun} for '{keyword}' near you."
 
 
+def _log_prompt_size(llm_request: Any) -> None:
+    """Size of what is sent to the model, to keep prompts small (speed and free quota)."""
+    try:
+        config = getattr(llm_request, "config", None)
+        system = getattr(config, "system_instruction", None)
+        system_len = len(system) if isinstance(system, str) else len(json.dumps(system, default=str)) if system else 0
+        tools = getattr(config, "tools", None) or []
+        sizes = []
+        for tool in tools:
+            for decl in getattr(tool, "function_declarations", None) or []:
+                sizes.append((len(json.dumps(decl.model_dump(exclude_none=True), default=str)), decl.name))
+        contents = getattr(llm_request, "contents", None) or []
+        contents_len = sum(len(json.dumps(c.model_dump(exclude_none=True), default=str)) for c in contents)
+        biggest = ", ".join(f"{name}={size}" for size, name in sorted(sizes, reverse=True)[:4])
+        logger.info(
+            "[llm] prompt chars system=%d tools=%d (%s) history=%d messages=%d",
+            system_len, sum(size for size, _ in sizes), biggest, contents_len, len(contents),
+        )
+    except Exception:  # never break a turn for a log line
+        pass
+
+
 def _cache_key(request: str) -> str:
     """Typed words + rounded location: the selected-place note never changes the key."""
     loc = parse_user_location(request)
@@ -75,7 +97,7 @@ def _response(payload: dict[str, Any], sentence: str) -> LlmResponse:
 
 async def route_before_model(ctx: Any, llm_request: Any) -> LlmResponse | None:
     """Decide the path in code. Place search returns cards and a template, with no model call."""
-    del llm_request
+    _log_prompt_size(llm_request)
     request = user_text(ctx)
     if not request:
         return None

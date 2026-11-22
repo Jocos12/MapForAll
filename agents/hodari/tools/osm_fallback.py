@@ -206,19 +206,26 @@ def _category_for(tags: dict[str, str], fallback_type: str | None) -> list[str]:
 
 
 def _stock_photo(name: str, categories: list[str]) -> str:
-    """Same themed Kigali photos the website uses when a place has no real picture."""
+    """A category illustration (not a photo) for places without a real picture.
+
+    These SVG tiles are clearly drawings, so nobody takes them for a photo of the
+    place. Real photos come from Wikimedia Commons, owners or the community.
+    """
     text = _fold(f"{name} {' '.join(categories)}")
-    if re.search(r"market|super|shop|store|grocery|duka|mall", text):
-        return "/landing/kigali-market-real.jpg"
-    if re.search(r"caf|coffee|bakery", text):
-        return "/landing/kigali-table.jpg"
-    if re.search(r"pharm|health|hospital|doctor|dentist", text):
-        return "/landing/kigali-street-real.jpg"
-    if re.search(r"hotel|lodg|museum|attraction|university|library|stadium", text):
-        return "/landing/kigali-view-real.jpg"
-    if re.search(r"restaurant|food|bar", text):
-        return "/landing/kigali-city-real.jpg"
-    return "/landing/kigali-hills.jpg"
+    for pattern, icon in (
+        (r"restaurant|fast_food|food_court|food|bar|pub", "restaurant"),
+        (r"caf|coffee|bakery", "cafe"),
+        (r"hotel|lodg|guest|hostel|motel", "hotel"),
+        (r"market|super|shop|store|grocery|duka|mall|clothing|convenience", "market"),
+        (r"pharm|health|hospital|doctor|dentist|clinic", "health"),
+        (r"school|universit|college|library", "education"),
+        (r"bank|atm|finance", "bank"),
+        (r"bus|transit|station|parking|gas_station|fuel", "transport"),
+        (r"park|garden|stadium|gym", "park"),
+    ):
+        if re.search(pattern, text):
+            return f"/place-icons/{icon}.svg"
+    return "/place-icons/place.svg"
 
 
 def normalize_element(el: dict[str, Any], place_type: str | None, origin: tuple[float, float] | None = None) -> dict[str, Any] | None:

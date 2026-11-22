@@ -77,7 +77,6 @@ from .sub_agents.planner import planner_agent
 from .sub_agents.explorer import candidate_dedupe_agent, explorer_agent
 from .sub_agents.itinerary import itinerary_loop
 from .tools.map_control import map_control
-from .tools.maps_mcp import create_maps_toolset
 from .llm import on_model_error_callback, resolve_agent_model
 from .llm.fast_path import route_before_model
 from .tools.community_mcp import community_mcp_enabled, create_community_toolset
@@ -85,6 +84,7 @@ from .tools.fixtures import world_cup_venues
 from .tools.mongo_tools import load_user_profile, list_saved_places, plan_visit, save_place
 from .tools.pipeline_tool import HodariPipelineTool
 from .tools.web_search import create_web_search_tool
+from .tools.weather import lookup_weather
 from .plugins.profiling_plugin import create_profiling_plugin, profiling_enabled
 
 
@@ -499,7 +499,7 @@ _tools = [
     plan_visit,
     list_saved_places,
     world_cup_venues,
-    create_maps_toolset(tools=["lookup_weather"]),
+    lookup_weather,
     create_web_search_tool(),
     HodariPipelineTool(agent=_pipeline),
 ]
@@ -520,6 +520,17 @@ async def _before_tool(tool, args, tool_context):  # noqa: ANN001
     name = getattr(tool, "name", "") or ""
     if name == "web_search" and tool_context.state.get("intent_type") == "LIST_DISCOVERY":
         return {"skipped": "place search does not use web search"}
+    if name == "web_search":
+        # One web search per message: each extra search costs a full model round trip
+        # (about 30 s on the free Gemini plan). Answer from the first result.
+        key = f"web_search_done:{getattr(tool_context, 'invocation_id', '')}"
+        if tool_context.state.get(key):
+            return {
+                "status": "already_searched",
+                "message": "You already searched the web for this message. Answer now with the results "
+                           "you have, and say plainly if something is still uncertain.",
+            }
+        tool_context.state[key] = True
     if name in {"hodari_pipeline", "discover_places"}:
         request = str((args or {}).get("request") or "")
         if tool_context.state.get("pipeline_once") == request and tool_context.state.get("pipeline_result"):

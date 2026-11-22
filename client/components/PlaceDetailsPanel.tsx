@@ -134,7 +134,9 @@ function isCommunityPlaceId(placeId: string): boolean {
 }
 
 function photoList(place: Place): string[] {
-  return placePhotoList(place, 800)
+  // Category illustrations (/place-icons/) are not photos of the place: the hero shows
+  // the street view or the initials instead.
+  return placePhotoList(place, 800).filter((url) => !url.includes('/place-icons/'))
 }
 
 function filled(value?: string | null): string | undefined {
@@ -336,7 +338,8 @@ export function PlaceDetailsPanel({
 
   useEffect(() => {
     let cancelled = false
-    const community = isCommunityPlaceId(placeId) || place?.source === 'community'
+    // Community and OpenStreetMap places already carry their details: no Google lookup.
+    const community = isCommunityPlaceId(placeId) || place?.source === 'community' || place?.source === 'openstreetmap' || placeId.startsWith('osm_')
 
     async function load() {
       setStatus('loading')
@@ -478,6 +481,14 @@ export function PlaceDetailsPanel({
                     </div>
                   </>
                 )}
+              </>
+            ) : place?.street_photo_url ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={place.street_photo_url} alt="" className="absolute inset-0 h-full w-full object-cover" loading="lazy" onError={placePhotoError} />
+                <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white">
+                  {t('placeCard.streetView')}
+                </span>
               </>
             ) : (
               <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#FFB070] to-[#FF6A00]">

@@ -28,6 +28,24 @@ declare global {
 
 export const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
 
+/**
+ * Fast free base map (CARTO, OpenStreetMap data, served from a CDN). A real dark
+ * style replaces the old CSS invert filter on the tiles, which made every pan and
+ * zoom slow. Standard (not retina) tiles: four times lighter on slow connections.
+ */
+export function baseTiles(dark: boolean): { url: string; opts: Record<string, unknown> } {
+  return {
+    url: dark
+      ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png'
+      : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png',
+    opts: { subdomains: 'abcd', maxZoom: 20, attribution: '© OpenStreetMap · © CARTO' },
+  }
+}
+
+export function isDarkTheme(): boolean {
+  return typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+}
+
 let loading: Promise<LeafletNS> | null = null
 
 /** Leaflet is self-hosted under /vendor and loaded once, on demand. */

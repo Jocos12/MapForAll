@@ -99,9 +99,10 @@ def test_mapillary_adds_street_photo_only_when_missing(monkeypatch):
         {"name": "B", "photo_url": "https://upload.wikimedia.org/real.jpg", "coordinates": {"lat": -1.96, "lng": 30.07}},
     ]
     asyncio.run(street_photos.add_street_photos(places))
-    assert places[0]["photo_url"] == "https://img/new.jpg"
-    assert places[0]["photo_source"] == "Street view (Mapillary)"
+    assert places[0]["street_photo_url"] == "https://img/new.jpg"
+    assert places[0]["photo_url"] == "/landing/kigali-hills.jpg"
     assert places[1]["photo_url"] == "https://upload.wikimedia.org/real.jpg"
+    assert "street_photo_url" not in places[1]
 
 
 @pytest.fixture
@@ -127,3 +128,24 @@ def test_web_search_never_breaks_the_reply(monkeypatch, no_gemini):
     monkeypatch.delenv("TAVILY_API_KEY", raising=False)
     out = asyncio.run(web_search.web_search("anything"))
     assert out["status"] == "unavailable"
+
+
+def test_weather_uses_open_meteo(monkeypatch):
+    from hodari.tools import weather
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "geocoding" in str(request.url):
+            return httpx.Response(200, json={"results": [
+                {"name": "Musanze", "country": "Rwanda", "country_code": "RW", "latitude": -1.5, "longitude": 29.6},
+            ]})
+        return httpx.Response(200, json={
+            "current": {"temperature_2m": 19.5, "weather_code": 61, "precipitation": 0.4, "wind_speed_10m": 8},
+            "daily": {"time": ["2026-11-22"], "weather_code": [80], "temperature_2m_max": [24], "temperature_2m_min": [14],
+                      "precipitation_probability_max": [70]},
+        })
+
+    _patch_client(monkeypatch, weather, handler)
+    out = asyncio.run(weather.lookup_weather("Musanze"))
+    assert out["status"] == "ok" and out["location"] == "Musanze, Rwanda"
+    assert out["now"]["conditions"] == "light rain"
+    assert out["next_days"][0]["rain_chance_pct"] == 70

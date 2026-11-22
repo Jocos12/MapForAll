@@ -50,14 +50,17 @@ function humanizeId(id: string): string {
 }
 
 function placeholderFor(label: string): string {
+  // A category illustration, never a stock photo that could pass for the place itself.
   const text = label.toLowerCase()
-  if (/market|super|shop|duka|caplaki|kimironko|nyabugogo|galette|simba|viva|frulep|sawa/.test(text)) {
-    return '/landing/kigali-market-real.jpg'
-  }
-  if (/caf|coffee|java|bourbon|question|joint|ndoli/.test(text)) return '/landing/kigali-table.jpg'
-  if (/pharm/.test(text)) return '/landing/kigali-street-real.jpg'
-  if (/hotel|stadium|memorial|library|centre|center/.test(text)) return '/landing/kigali-view-real.jpg'
-  return '/landing/kigali-hills.jpg'
+  if (/market|super|shop|duka|caplaki|kimironko|nyabugogo|simba|sawa|store/.test(text)) return '/place-icons/market.svg'
+  if (/caf|coffee|java|bourbon|bakery/.test(text)) return '/place-icons/cafe.svg'
+  if (/restaurant|resto|food|grill|kitchen/.test(text)) return '/place-icons/restaurant.svg'
+  if (/pharm|hospital|clinic|health/.test(text)) return '/place-icons/health.svg'
+  if (/hotel|lodge|guest/.test(text)) return '/place-icons/hotel.svg'
+  if (/school|universit|college|library/.test(text)) return '/place-icons/education.svg'
+  if (/bank|atm/.test(text)) return '/place-icons/bank.svg'
+  if (/bus|station|parking/.test(text)) return '/place-icons/transport.svg'
+  return '/place-icons/place.svg'
 }
 
 function storedPhotoUrls(doc: Record<string, unknown>): string[] {

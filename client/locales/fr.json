@@ -221,7 +221,8 @@
     "detailsError": "Impossible de charger ces détails.",
     "retry": "Réessayer",
     "loading": "Chargement des détails…",
-    "photo": "Photo"
+    "photo": "Photo",
+    "streetView": "Vue de la rue à proximité · Mapillary"
   },
   "saved": {
     "title": "Lieux sauvegardés",

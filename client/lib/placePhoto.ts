@@ -6,15 +6,16 @@ export const PHOTO_WIDTH_MAX = 1600
 export const PHOTO_WIDTH_DEFAULT = 600
 export const PLACEHOLDER_PATH = '/place-photo-placeholder.svg'
 
-/** A real photo from the local set, used when a listing has no owner or Google picture yet. */
+/** A category illustration for a listing without an owner or real photo yet (never a stock photo). */
 export function fallbackPlacePhoto(name?: string, categories?: string[]): string {
   const text = `${name ?? ''} ${(categories ?? []).join(' ')}`.toLowerCase()
-  if (/market|super|shop|duka|tomato|vegetable|legume|grocery/.test(text)) return '/landing/kigali-market-real.jpg'
-  if (/caf|coffee|chocolate/.test(text)) return '/landing/kigali-table.jpg'
-  if (/hotel|lodg|auberge/.test(text)) return '/landing/kigali-view-real.jpg'
-  if (/phone|electronic|iphone/.test(text)) return '/landing/kigali-street-real.jpg'
-  if (/restaurant|resto/.test(text)) return '/landing/kigali-city-real.jpg'
-  return '/landing/kigali-hills.jpg'
+  if (/market|super|shop|duka|tomato|vegetable|legume|grocery|store/.test(text)) return '/place-icons/market.svg'
+  if (/caf|coffee|chocolate|bakery/.test(text)) return '/place-icons/cafe.svg'
+  if (/hotel|lodg|auberge/.test(text)) return '/place-icons/hotel.svg'
+  if (/restaurant|resto|food/.test(text)) return '/place-icons/restaurant.svg'
+  if (/pharm|hospital|clinic|health/.test(text)) return '/place-icons/health.svg'
+  if (/school|universit|college/.test(text)) return '/place-icons/education.svg'
+  return '/place-icons/place.svg'
 }
 export const PHOTO_CACHE_CONTROL = 'public, max-age=86400, stale-while-revalidate=604800'
 

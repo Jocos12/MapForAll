@@ -267,6 +267,8 @@ export function ChatPanel({
   const lastMsgId = messages[messages.length - 1]?.id
   const lastMessage = messages[messages.length - 1]
   const showThinking = loading && !streamingStarted && !(lastMessage?.role === 'assistant' && lastMessage.content)
+  // Place-card placeholders only for a place search ("restaurants near me"), not for "Hello" or a question.
+  const expectsPlaces = /\b(find|show me|where|near|nearby|around|restaurants?|resto|hotels?|caf[eé]s?|coffee|bars?|pharmac\w*|hospitals?|clinics?|markets?|march[eé]s?|isoko|supermarkets?|shops?|stores?|banks?|atms?|universit\w*|schools?|ecoles?|museums?|mus[eé]es?|parks?|parcs?|bus|gares?|places?|lieux?)\b/i.test(lastUserMsg?.content ?? '')
   const showWriting = streaming
   const isEmpty = messages.length === 0 && !loading
 
@@ -700,7 +702,7 @@ export function ChatPanel({
                   <div className="ios-glass ios-rise inline-block rounded-[18px] px-3.5 py-2.5">
                     <ThinkingTrace steps={thinkingSteps} />
                   </div>
-                  <div className="ios-carousel mt-3" aria-hidden>
+                  {expectsPlaces && <div className="ios-carousel mt-3" aria-hidden>
                     {[0, 1].map((k) => (
                       <div key={k} className="ios-card h-[250px] w-[248px] animate-pulse motion-reduce:animate-none sm:w-[264px]">
                         <div className="h-[148px] bg-[var(--ios-fill)]" />
@@ -708,7 +710,7 @@ export function ChatPanel({
                         <div className="mx-3.5 h-3 w-1/2 rounded-full bg-[var(--ios-fill)]" />
                       </div>
                     ))}
-                  </div>
+                  </div>}
                 </div>
               </div>
             )}

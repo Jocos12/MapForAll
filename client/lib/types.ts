@@ -33,6 +33,8 @@ export interface Place {
   photo_url?: string
   /** Legacy photo references or absolute URLs */
   photos?: string[]
+  /** Street-level photo taken near the place (Mapillary), shown labelled, never as the place photo. */
+  street_photo_url?: string
   photo_reference?: string
   /** Informal / neighbourhood business (ConnectRwanda AI). */
   local_business?: boolean

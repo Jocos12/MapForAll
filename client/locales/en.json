@@ -221,7 +221,8 @@
     "detailsError": "Couldn't load these details.",
     "retry": "Retry",
     "loading": "Loading details…",
-    "photo": "Photo"
+    "photo": "Photo",
+    "streetView": "Street view nearby · Mapillary"
   },
   "saved": {
     "title": "Saved places",

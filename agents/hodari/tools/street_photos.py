@@ -1,9 +1,11 @@
 """Free street-level photos from Mapillary for places without a real picture.
 
+The photo is stored as `street_photo_url`, never as the place's own photo: it
+shows the street at the place's position, not the business itself. The place
+panel shows it with a "Street view nearby" label.
+
 Mapillary is free (a free account gives an access token, MLY|...). Set
-MAPILLARY_ACCESS_TOKEN in agents/.env. The photo shows the street right at the
-place's position, so it is labelled "Street view (Mapillary)", not presented as
-a photo of the business itself. Without a token nothing changes.
+MAPILLARY_ACCESS_TOKEN in agents/.env. Without a token nothing changes.
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ def access_token() -> str:
 
 def _has_real_photo(place: dict[str, Any]) -> bool:
     url = str(place.get("photo_url") or "")
-    return bool(url) and not url.startswith("/landing/")
+    return bool(url) and not url.startswith(("/landing/", "/place-icons/"))
 
 
 def _coords(place: dict[str, Any]) -> tuple[float, float] | None:
@@ -90,8 +92,6 @@ async def add_street_photos(places: list[dict[str, Any]], limit: int = 8) -> Non
     added = 0
     for (place, _), photo in zip(todo, photos):
         if isinstance(photo, str) and photo:
-            place["photo_url"] = photo
-            place["photos"] = [photo]
-            place["photo_source"] = "Street view (Mapillary)"
+            place["street_photo_url"] = photo
             added += 1
     logger.info("Mapillary street photos added=%d of %d", added, len(todo))

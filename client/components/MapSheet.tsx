@@ -5,6 +5,7 @@ import { Car, ChevronRight, Footprints, Layers, LocateFixed, Map as MapIcon, Min
 import type { Place } from '@/lib/types'
 import type { TravelMode } from '@/lib/routing'
 import { PlaceImage } from './PlaceImage'
+import { baseTiles, isDarkTheme } from '@/lib/leaflet'
 import { useI18n } from './I18nProvider'
 
 type LatLng = { lat: number; lng: number }
@@ -42,7 +43,7 @@ type LayerId = 'plan' | 'satellite' | 'hybrid' | 'relief'
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services'
 const ESRI_ATTR = 'Imagery © Esri, Maxar, Earthstar Geographics'
 const LAYERS: Record<LayerId, { tiles: { url: string; opts: Record<string, unknown> }[] }> = {
-  plan: { tiles: [{ url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opts: { maxZoom: 19, attribution: '© OpenStreetMap' } }] },
+  plan: { tiles: [] }, // CARTO light / dark, chosen from the theme (see baseTiles)
   satellite: { tiles: [{ url: `${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, opts: { maxZoom: 19, maxNativeZoom: 18, attribution: ESRI_ATTR } }] },
   hybrid: {
     tiles: [
@@ -181,14 +182,25 @@ export function MapSheet({
     }
   }, [])
 
+  // Follow the light / dark theme for the plan map.
+  const [dark, setDark] = useState(false)
+  useEffect(() => {
+    const update = () => setDark(isDarkTheme())
+    update()
+    const observer = new MutationObserver(update)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
+    return () => observer.disconnect()
+  }, [])
+
   // Base map style (Plan / Satellite / Hybride / Relief)
   useEffect(() => {
     const L = LRef.current
     if (!ready || !L || !baseLayer.current) return
     baseLayer.current.clearLayers()
-    LAYERS[layer].tiles.forEach(({ url, opts }) => L.tileLayer(url, opts).addTo(baseLayer.current!))
+    const tiles = layer === 'plan' ? [baseTiles(dark)] : LAYERS[layer].tiles
+    tiles.forEach(({ url, opts }) => L.tileLayer(url, { ...opts, updateWhenZooming: false, keepBuffer: 2 }).addTo(baseLayer.current!))
     try { localStorage.setItem(LAYER_KEY, layer) } catch { /* private mode */ }
-  }, [ready, layer])
+  }, [ready, layer, dark])
 
   const padding = () => {
     const bottom = (cardsRef.current?.offsetHeight ?? 0) + 40
@@ -238,7 +250,9 @@ export function MapSheet({
     if (!ready || !map) return
     const hit = pinned.find(({ place, index }) => isActive(place, index))
     if (!hit) return
-    if (!routeTo) map.flyTo([hit.place.coordinates.lat, hit.place.coordinates.lng], Math.max(map.getZoom(), 15), { duration: 0.6 })
+    // A short pan at the current zoom: flyTo zooms out and back in, which downloads
+    // several sets of tiles and feels slow on mobile connections.
+    if (!routeTo) map.setView([hit.place.coordinates.lat, hit.place.coordinates.lng], Math.max(map.getZoom(), 15), { animate: true, duration: 0.35 })
     const card = cardsRef.current?.querySelector<HTMLElement>(`[data-card="${hit.index}"]`)
     card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -305,7 +319,7 @@ export function MapSheet({
 
   const zoom = (delta: number) => mapRef.current?.setZoom((mapRef.current?.getZoom() ?? 13) + delta)
   const locate = () => {
-    if (validCoord(userLocation)) mapRef.current?.flyTo([userLocation.lat, userLocation.lng], 16, { duration: 0.6 })
+    if (validCoord(userLocation)) mapRef.current?.setView([userLocation.lat, userLocation.lng], 16, { animate: true })
     else onRequestLocation?.()
   }
 
@@ -316,7 +330,7 @@ export function MapSheet({
     <div className="ios-sheetmap absolute inset-0">
       {/* Leaflet owns the classes of the inner element: keep its className static,
           or React wipes "leaflet-container" and the tiles collapse to 0 px. */}
-      <div className={`${layer === 'plan' ? 'ios-minimap ' : ''}absolute inset-0 z-0`}>
+      <div className="absolute inset-0 z-0">
         <div ref={el} className="absolute inset-0 bg-[var(--ios-fill)]" />
       </div>
 
