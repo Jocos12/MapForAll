@@ -148,8 +148,10 @@ async def search_places(
         named: list[dict[str, Any]] = []
         if words or not place_type:
             # A name ("Java House", "Kimironko Market") or a free-text ask: the geocoder.
+            # A name is searched across Rwanda, not only in the circle around the person:
+            # "AUCA" (Kimironko) is 9 km from the city centre.
             named = await _get(client, _GEOCODE_URL, {
-                "text": text_query, "filter": circle, "bias": bias, "limit": 10, "format": "json",
+                "text": text_query, "filter": "countrycode:rw", "bias": bias, "limit": 10, "format": "json",
             })
             named = [r for r in named if r.get("name")]
         if place_type:
@@ -157,11 +159,21 @@ async def search_places(
                 "categories": _CATEGORIES[place_type], "filter": circle, "bias": bias, "limit": 40,
             })
 
+        # Safety net for names the geocoder misses: OpenStreetMap's own search (Nominatim),
+        # 30 km around the person, used only when no geocoder hit carries every name word.
+        folded_words = [osm_fallback._fold(w) for w in words]
+        extra: list[dict[str, Any]] = []
+        if folded_words and not any(
+            all(w in osm_fallback._fold(str(r.get("name") or "")) for w in folded_words) for r in named
+        ):
+            extra = await osm_fallback._nominatim(client, " ".join(words), lat, lng, 30000)
+            extra = [el for el in extra if all(w in osm_fallback._fold((el.get("tags") or {}).get("name", "")) for w in folded_words)]
+
+        items = [(_element(p), True) for p in named] + [(el, True) for el in extra] + [(_element(p), False) for p in rows]
         seen: set[str] = set()
         places: list[dict[str, Any]] = []
         photo_jobs: list[tuple[dict[str, Any], dict[str, str]]] = []
-        for props in [*named, *rows]:
-            el = _element(props)
+        for el, is_named in items:
             place = osm_fallback.normalize_element(el, place_type, origin=(lat, lng))
             if not place:
                 continue
@@ -173,13 +185,12 @@ async def search_places(
                 place["address"] = ", ".join(str(el["_address"]).split(", ")[1:4])
             place["source"] = "openstreetmap"
             place["data_provider"] = "Geoapify"
-            place["_named"] = props in named
+            place["_named"] = is_named
             places.append(place)
             if any(k in el["tags"] for k in ("wikidata", "wikimedia_commons", "image")):
                 photo_jobs.append((place, el["tags"]))
         await osm_fallback.add_commons_photos(client, photo_jobs)
 
-    folded_words = [osm_fallback._fold(w) for w in words]
     places.sort(key=lambda p: (
         not p.pop("_named", False) and not any(w in osm_fallback._fold(p["name"]) for w in folded_words),
         p.get("distance_m", 0),
