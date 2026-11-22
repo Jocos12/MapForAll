@@ -741,10 +741,10 @@ async def _maps_for_intent(query: str) -> list[dict[str, Any]]:
 
 
 async def _live_places(
-    intent: Any, request: str, lat: float, lng: float, modifier: str | None
+    intent: Any, request: str, lat: float, lng: float, modifier: str | None, *, query_override: str | None = None,
 ) -> tuple[list[dict[str, Any]], str]:
     """Places API (New) text search: 3000 m, then 8000 m when that circle is empty."""
-    query = _places_text_query(intent, request)
+    query = query_override or _places_text_query(intent, request)
     included = INCLUDED_TYPE.get(intent.category or "")
     # A product word ("tomatoes", "iphone") must not be locked to one Google type.
     if getattr(intent, "query_terms", None) and intent.category in {"market", "phone", "shop"}:
@@ -787,6 +787,45 @@ def _clarify_payload(request: str) -> str:
     })
 
 
+# Local acronyms people type, expanded to the official name so the search finds the right place.
+_ALIASES = {
+    "auca": "Adventist University of Central Africa",
+    "ulk": "Kigali Independent University ULK",
+    "kcc": "Kigali Convention Centre",
+    "ughe": "University of Global Health Equity",
+    "cmu": "Carnegie Mellon University Africa",
+    "cmu-africa": "Carnegie Mellon University Africa",
+    "mku": "Mount Kenya University",
+    "ines": "INES Ruhengeri",
+    "ur": "University of Rwanda",
+    "chuk": "University Teaching Hospital of Kigali CHUK",
+    "kfh": "King Faisal Hospital",
+}
+# Words that say what the person wants to do, not the name of a place.
+_FILLER = {
+    "talking", "talk", "about", "pictures", "picture", "photos", "photo", "images", "image", "see", "show",
+    "tell", "know", "need", "want", "looking", "specifically", "information", "info", "details", "more",
+    "please", "can", "could", "would", "its", "their", "this", "that", "here", "there", "what", "which",
+    "where", "how", "some", "give", "find", "search", "voir", "montre", "montrez", "parle", "parlez",
+    "cherche", "trouve", "photos", "veux", "voudrais", "ndashaka", "nshaka", "kubona",
+}
+
+
+def expand_aliases(text: str) -> str:
+    """'AUCA Gishushu' -> 'Adventist University of Central Africa Gishushu'.
+
+    Short acronyms only count in capitals ("UR", not "ur"), longer ones in any case.
+    """
+    def repl(match: re.Match[str]) -> str:
+        word = match.group(0)
+        full = _ALIASES.get(word.lower())
+        if full and (word.isupper() or len(word) > 3):
+            return full
+        return word
+
+    return re.sub(r"\b[A-Za-z][A-Za-z-]{1,9}\b", repl, text)
+
+
 async def discover_places(request: str, tool_context: ToolContext) -> str:
     """Search the catalog and Maps together, keep only relevant places, no itinerary."""
     started = time.perf_counter()
@@ -794,7 +833,7 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
     # Search only with what the person typed. The location and selected-place
     # lines added by the website stay out of the search words ("user",
     # "location", digits of the coordinates, the tapped place's category).
-    typed = typed_text(request) or request
+    typed = expand_aliases(typed_text(request) or request)
     modifier = modifier_only(typed)
     search_request = typed
     if modifier:
@@ -861,8 +900,18 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
     maps_s = 0.0
     maps_query = intent.maps_query or (category_search_query(category) if category else search_request)
     maps_started = time.perf_counter()
+    # A named place ("Adventist University of Central Africa", "Java House"): search
+    # for the name itself, not only the category, so it comes back first.
+    name_words = [
+        w for w in re.findall(r"[A-Za-zÀ-ÿ'-]{3,}", search_request)
+        if _fold(w) not in _FILLER and _fold(w) not in {"near", "nearby", "around", "kigali", "rwanda", "the", "and", "for"}
+    ]
+    named_query = None
+    category_words = {_fold(str(word)) for word in [*(intent.keywords or []), *(getattr(intent, "product_terms", None) or [])]}
+    if any(_fold(w) not in category_words for w in name_words) and not modifier:
+        named_query = " ".join(name_words)[:120]
     try:
-        live_places, places_http = await _live_places(intent, search_request, lat, lng, modifier)
+        live_places, places_http = await _live_places(intent, search_request, lat, lng, modifier, query_override=named_query)
     except Exception as exc:
         logger.info("Places API search skipped: %s", exc)
         live_places, places_http = [], "error"
@@ -903,7 +952,7 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
     generic = {"restaurant", "restaurants", "resto", "restos", "near", "place", "places", "nearby",
                "cafe", "cafes", "coffee", "shop", "shops", "store", "hotel", "hotels", "market", "markets",
                "pharmacy", "pharmacie", "kigali", "rwanda", "best", "good", "cheap", "open", "show", "find",
-               "where", "what", "with", "some", "want", "need", "please", "around", "close", "here"}
+               "where", "what", "with", "some", "want", "need", "please", "around", "close", "here"} | _FILLER
     category_words = {_fold(str(word)) for word in [*(intent.keywords or []), *(getattr(intent, "product_terms", None) or [])]}
     specific = []
     for word in re.findall(r"[A-Za-zÀ-ÿ']{4,}", search_request):
@@ -939,6 +988,13 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
         open_rows = [place for place in candidates if place.get("open_now") is not False]
         if open_rows:
             candidates = open_rows
+    # Real photos for well-known places (universities, hospitals, landmarks) from Wikipedia.
+    try:
+        from .wiki_photos import add_wikipedia_photos
+
+        await add_wikipedia_photos(candidates)
+    except Exception as exc:
+        logger.info("wikipedia photos skipped: %s", exc)
     logger.info(
         "search top %s",
         [

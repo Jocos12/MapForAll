@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { extractDocs, mcpCall, mcpConnected } from '@/lib/mcp'
 import { proxyPhotoUrl } from '@/lib/placePhoto'
 import { googlePhotosNear, photosAreFresh } from '@/lib/googlePlacePhotos'
+import { expandAliases, freePlacePhotos } from '@/lib/freePhotos'
 
 const DB = process.env.MONGODB_DATABASE ?? 'hodari'
 
@@ -154,23 +155,32 @@ async function newPhotoUrls(placeId: string): Promise<string[]> {
   }
 }
 
+// After Google refuses the key (no billing), go straight to the free photo sources for 30 minutes.
+let googleDownUntil = 0
+
 export async function GET(req: NextRequest) {
   const placeId = req.nextUrl.searchParams.get('placeId')
   const query = req.nextUrl.searchParams.get('q')?.trim() ?? ''
   if (!placeId && !query) {
     return NextResponse.json({ error: 'placeId or q required' }, { status: 400 })
   }
-  if (!KEY) {
-    if (!placeId) {
-      return NextResponse.json({ name: query, photoUrls: [placeholderFor(query)], attribution: '' })
-    }
-    const payload = { name: humanizeId(placeId), photoUrls: [placeholderFor(placeId)], attribution: '' }
-    return NextResponse.json(payload)
-  }
-
   const cacheKey = placeId ? `id:${placeId}` : `q:${query.toLowerCase()}`
   const cached = cachedDetail(cacheKey)
   if (cached) return NextResponse.json(cached)
+
+  // Without a working Google key (no billing), real photos come from Wikipedia /
+  // Wikimedia Commons. No match means no photo: never a stand-in picture.
+  if (!placeId && query && (!KEY || Date.now() < googleDownUntil)) {
+    const name = expandAliases(query)
+    const free = await freePlacePhotos(name)
+    const payload = { name, photoUrls: free.photoUrls, attribution: free.attribution }
+    rememberDetail(cacheKey, payload)
+    return NextResponse.json(payload)
+  }
+  if (!KEY) {
+    const payload = { name: humanizeId(placeId ?? ''), photoUrls: [placeholderFor(placeId ?? '')], attribution: '' }
+    return NextResponse.json(payload)
+  }
 
   if (!placeId && query) {
     const searchUrl =
@@ -183,7 +193,10 @@ export async function GET(req: NextRequest) {
     const hit = (search.results ?? []).find((row: { photos?: PhotoRef[] }) => (row.photos?.length ?? 0) > 0)
       ?? search.results?.[0]
     if (search.status !== 'OK' || !hit) {
-      const payload = { name: query, photoUrls: [placeholderFor(query)], attribution: '' }
+      if (search.status === 'REQUEST_DENIED') googleDownUntil = Date.now() + 30 * 60 * 1000
+      const name = expandAliases(query)
+      const free = await freePlacePhotos(name)
+      const payload = { name, photoUrls: free.photoUrls, attribution: free.attribution }
       rememberDetail(cacheKey, payload)
       return NextResponse.json(payload)
     }
@@ -268,6 +281,11 @@ export async function GET(req: NextRequest) {
             })
           } catch { /* the response still carries the photos */ }
         }
+      }
+      if (!photoUrls.length) {
+        const free = await freePlacePhotos(name)
+        photoUrls = free.photoUrls
+        attribution = free.attribution
       }
       if (!photoUrls.length) photoUrls = [placeholderFor(name)]
       const payload = {

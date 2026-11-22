@@ -1,0 +1,103 @@
+/**
+ * Real photos of well-known places from Wikipedia and Wikimedia Commons (free, no key).
+ * A photo is used only when its page or file title clearly names the same place,
+ * so a picture is never shown for the wrong place.
+ */
+
+const UA = 'ConnectRwandaAI/1.0 (https://github.com/Jocos12/MapForAll)'
+const GENERIC = new Set([
+  'the', 'of', 'and', 'de', 'du', 'des', 'la', 'le', 'les', 'kigali', 'rwanda', 'ltd', 'limited',
+  'university', 'universite', 'college', 'school', 'hotel', 'restaurant', 'cafe', 'hospital', 'centre',
+  'center', 'campus', 'market', 'masters', 'program', 'programme', 'branch', 'office', 'main',
+])
+
+/** Local acronyms people type, expanded to the official name. */
+const ALIASES: Record<string, string> = {
+  auca: 'Adventist University of Central Africa',
+  ulk: 'Kigali Independent University ULK',
+  kcc: 'Kigali Convention Centre',
+  ughe: 'University of Global Health Equity',
+  'cmu-africa': 'Carnegie Mellon University Africa',
+  mku: 'Mount Kenya University',
+  chuk: 'University Teaching Hospital of Kigali',
+  kfh: 'King Faisal Hospital',
+}
+
+export function expandAliases(text: string): string {
+  return text.replace(/\b[A-Za-z][A-Za-z-]{1,9}\b/g, (word) => {
+    const full = ALIASES[word.toLowerCase()]
+    return full && (word === word.toUpperCase() || word.length > 3) ? full : word
+  })
+}
+
+function fold(text: string): string {
+  return text.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+}
+
+function tokens(text: string): Set<string> {
+  return new Set((fold(text).match(/[a-z0-9]+/g) ?? []).filter((w) => w.length >= 3 && !GENERIC.has(w)))
+}
+
+/** All distinctive words of the shorter name appear in the other one. */
+export function samePlace(name: string, title: string): boolean {
+  const a = tokens(name)
+  const b = tokens(title)
+  if (!a.size || !b.size) return false
+  const [small, big] = a.size <= b.size ? [a, b] : [b, a]
+  return [...small].every((w) => big.has(w))
+}
+
+async function getJson(url: string): Promise<Record<string, unknown> | null> {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(5000) })
+    return res.ok ? ((await res.json()) as Record<string, unknown>) : null
+  } catch {
+    return null
+  }
+}
+
+type WikiPage = { index?: number; title?: string; thumbnail?: { source?: string }; imageinfo?: Array<{ thumburl?: string; url?: string; mime?: string }> }
+
+function pagesOf(data: Record<string, unknown> | null): WikiPage[] {
+  const pages = ((data?.query as { pages?: Record<string, WikiPage> } | undefined)?.pages) ?? {}
+  return Object.values(pages).sort((a, b) => (a.index ?? 99) - (b.index ?? 99))
+}
+
+/** Up to `max` real photos and who they come from. Empty when no reliable photo exists. */
+export async function freePlacePhotos(name: string, max = 4): Promise<{ photoUrls: string[]; attribution: string }> {
+  const query = expandAliases(name).trim()
+  if (!query) return { photoUrls: [], attribution: '' }
+  const urls: string[] = []
+  const sources = new Set<string>()
+
+  for (const lang of ['en', 'fr']) {
+    const data = await getJson(
+      `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5` +
+        `&prop=pageimages&piprop=thumbnail&pithumbsize=1000&gsrsearch=${encodeURIComponent(`${query} Rwanda`)}`,
+    )
+    const hit = pagesOf(data).find((p) => p.thumbnail?.source && samePlace(query, p.title ?? ''))
+    if (hit?.thumbnail?.source) {
+      urls.push(hit.thumbnail.source)
+      sources.add('Wikipedia')
+      break
+    }
+  }
+
+  const commons = await getJson(
+    `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20` +
+      `&prop=imageinfo&iiprop=url|mime&iiurlwidth=1000&gsrsearch=${encodeURIComponent(query)}`,
+  )
+  for (const page of pagesOf(commons)) {
+    if (urls.length >= max) break
+    const info = page.imageinfo?.[0]
+    const title = (page.title ?? '').replace(/^File:/, '').replace(/\.(jpe?g|png|webp)$/i, '')
+    if (!info || !/^image\/(jpeg|png|webp)$/.test(info.mime ?? '')) continue
+    if (!samePlace(query, title) || ![...tokens(query)].every((w) => tokens(title).has(w))) continue
+    const url = info.thumburl || info.url
+    if (url && !urls.includes(url)) {
+      urls.push(url)
+      sources.add('Wikimedia Commons')
+    }
+  }
+  return { photoUrls: urls.slice(0, max), attribution: [...sources].join(' · ') }
+}

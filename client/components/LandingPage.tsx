@@ -147,7 +147,7 @@ function namedRoute(text: string): { origin: string; destination: string } | nul
 function placeQueryFromFactRequest(text: string): string {
   const cleaned = text
     .replace(/montre[-\s]?moi/gi, ' ')
-    .replace(/\b(show me|please|s'il te pla[iî]t|stp|the|of|for|pour|les|des|de|du|la|le|un|une|photos?|pictures?|images?|pics?|galerie|avis|reviews?|horaires?|hours|menu|accessibilit\w*|accessible)\b/gi, ' ')
+    .replace(/\b(show me|please|s'il te pla[iî]t|stp|the|of|for|pour|les|des|de|du|la|le|un|une|photos?|pictures?|images?|pics?|galerie|avis|reviews?|horaires?|hours|menu|accessibilit\w*|accessible|i'?m|am|i|talking|about|can|could|see|its|their|this|that|what|tell|me|you|is|are|want|need|to|give|any|some|parle|parlez|voir|veux|je|moi|ses|son|sa)\b/gi, ' ')
     .replace(/[?!.,]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
@@ -1161,7 +1161,8 @@ export default function LandingPage() {
 
       if (wantsPhotos(text)) {
         const data = await photoLookup
-        const photos: string[] = Array.isArray(data?.photoUrls) ? data.photoUrls.filter((u: unknown) => typeof u === 'string' && u) : []
+        // Category illustrations are not photos of the place: without a real photo, say so.
+        const photos: string[] = Array.isArray(data?.photoUrls) ? data.photoUrls.filter((u: unknown) => typeof u === 'string' && u && !u.includes('/place-icons/')) : []
         setMessages((prev) => {
           const ri = [...prev].reverse().findIndex((m) => m.role === 'assistant')
           if (ri === -1) return prev

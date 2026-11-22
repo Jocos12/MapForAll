@@ -9,8 +9,10 @@ providers. Keys live in agents/.env (see .env.example).
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
+import re
 import time
 from typing import Any
 
@@ -44,6 +46,7 @@ def _env(name: str) -> str:
 
 # Seconds to wait for Gemini's first answer before switching to the backup model.
 FIRST_RESPONSE_TIMEOUT_S = float(os.getenv("GEMINI_FIRST_RESPONSE_TIMEOUT_S", "20"))
+GEMINI_BUSY_COOLDOWN_S = float(os.getenv("GEMINI_BUSY_COOLDOWN_S", "300"))
 # Some API gateways (Cloudflare) refuse Python's default "Python-urllib" user agent with 403.
 _UA = "ConnectRwandaAI/1.0 (+https://github.com/Jocos12/MapForAll)"
 
@@ -170,7 +173,10 @@ def _wrap_gemini_primary(model_name: str):
                         if wait is None:
                             break
                         await asyncio.sleep(wait)
-            mark_gemini_cooldown()
+            # Busy (503) or hanging (504): skip Gemini for 5 minutes so the next messages
+            # get the fast backup answer at once instead of waiting 20 s again.
+            busy = status_of(last_error) in (503, 504) if last_error is not None else False
+            mark_gemini_cooldown(GEMINI_BUSY_COOLDOWN_S if busy else None)
             if last_error is not None:
                 raise last_error
             raise APIError(503, {"error": {"message": "Gemini unavailable"}})
@@ -209,6 +215,10 @@ def friendly_overload_text() -> str:
 _BACKUP_SYSTEM = """You are ConnectRwanda AI, a warm, concise assistant for getting around Rwanda
 (Kigali first): places, public transport, accessibility and local businesses. Answer in the
 language of the person (Kinyarwanda, French or English), in a few short sentences.
+Local acronyms: AUCA = Adventist University of Central Africa, ULK = Kigali Independent
+University, UR = University of Rwanda, KCC = Kigali Convention Centre, UGHE = University of
+Global Health Equity, CMU-Africa = Carnegie Mellon University Africa, CHUK = University
+Teaching Hospital of Kigali, KFH = King Faisal Hospital.
 The live map search is busy right now: never invent addresses, prices, opening hours or
 schedules. If the person wants places, give general guidance and invite them to try the
 search again in a moment."""
@@ -224,6 +234,38 @@ def _last_user_text(llm_request: Any) -> str:
     return ""
 
 
+_SMALL_TALK = re.compile(
+    r"^\s*(hi|hello|hey|bonjour|salut|bonsoir|muraho|mwiriwe|amakuru|thanks|thank you|merci|murakoze|ok|okay|cool)\b[\s!.?]*$",
+    re.IGNORECASE,
+)
+
+
+async def _web_facts(question: str) -> str:
+    """Short web results (Tavily) so the backup model answers facts instead of guessing."""
+    typed = question.split("\n[", 1)[0].strip()
+    try:
+        from ..tools.discovery import expand_aliases
+
+        typed = expand_aliases(typed)
+    except Exception:
+        pass
+    if not typed or _SMALL_TALK.match(typed) or not _env("TAVILY_API_KEY"):
+        return ""
+    try:
+        from ..tools.web_search import _tavily_search
+
+        result = await asyncio.wait_for(_tavily_search(f"{typed} Rwanda"), timeout=8)
+    except Exception as exc:
+        logger.info("[llm] backup web facts skipped: %s", exc)
+        return ""
+    if not result:
+        return ""
+    lines = [f"Summary: {result['answer']}"] if result.get("answer") else []
+    for row in result.get("results") or []:
+        lines.append(f"- {row.get('title')} ({row.get('site')}): {row.get('content')}")
+    return "\n".join(lines)[:3000]
+
+
 async def _backup_reply(llm_request: Any) -> str | None:
     """When Gemini is overloaded, answer with a backup model (Groq first) and a small prompt.
 
@@ -235,8 +277,15 @@ async def _backup_reply(llm_request: Any) -> str | None:
     question = _last_user_text(llm_request)
     if not question or not any(_env(k) for k in ("GROQ_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY")):
         return None
+    system = _BACKUP_SYSTEM
+    facts = await _web_facts(question)
+    if facts:
+        system += (
+            "\n\nWeb search results for this question (use them; they are more reliable than memory; "
+            "if they do not answer, say what you are not sure of):\n" + facts
+        )
     try:
-        text, provider = await asyncio.wait_for(call_llm_with_fallback(question, system=_BACKUP_SYSTEM), timeout=25)
+        text, provider = await asyncio.wait_for(call_llm_with_fallback(question, system=system), timeout=25)
     except Exception as exc:
         logger.warning("[llm] backup reply failed: %s", str(exc)[:200])
         return None

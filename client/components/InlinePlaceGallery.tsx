@@ -202,9 +202,9 @@ export function PhotoGallery({
           </button>
         ))}
       </div>
-      <p className="mt-1.5 text-[10px] text-[#8A7364] dark:text-gray-500">
-        {attribution ? `Photo : ${attribution}` : 'Photos : Google'}
-      </p>
+      {attribution && (
+        <p className="mt-1.5 text-[10px] text-[#8A7364] dark:text-gray-500">Photo : {attribution}</p>
+      )}
       {open != null && (
         <div
           className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-6"

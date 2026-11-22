@@ -193,7 +193,7 @@ def test_hanging_gemini_switches_to_backup(monkeypatch):
 
     monkeypatch.setattr(LLMRegistry, "new_llm", staticmethod(lambda name: Slow()))
     monkeypatch.setattr(resolve, "gemini_in_cooldown", lambda: False)
-    monkeypatch.setattr(resolve, "mark_gemini_cooldown", lambda: None)
+    monkeypatch.setattr(resolve, "mark_gemini_cooldown", lambda seconds=None: None)
     model = resolve._wrap_gemini_primary("gemini-test")
 
     async def run():
@@ -206,3 +206,29 @@ def test_hanging_gemini_switches_to_backup(monkeypatch):
         asyncio.run(run())
     assert "504" in str(err.value) or "no answer" in str(err.value)
     assert time.monotonic() - started < 3
+
+
+def test_auca_is_the_adventist_university():
+    from hodari.tools.discovery import expand_aliases
+
+    assert expand_aliases("AUCA Gishushu") == "Adventist University of Central Africa Gishushu"
+    assert expand_aliases("your ur bag") == "your ur bag"
+
+
+def test_wikipedia_photo_only_for_the_same_place(monkeypatch):
+    from hodari.tools import wiki_photos
+
+    wiki_photos._cache.clear()
+    pages = {"query": {"pages": {
+        "1": {"index": 1, "title": "University of Lay Adventists of Kigali", "thumbnail": {"source": "https://upload/unilak.jpg"}},
+        "2": {"index": 2, "title": "Adventist University of Central Africa", "thumbnail": {"source": "https://upload/auca.jpg"},
+              "coordinates": [{"lat": -1.951, "lon": 30.104}]},
+    }}}
+    _patch_client(monkeypatch, wiki_photos, lambda r: httpx.Response(200, json=pages))
+    places = [
+        {"name": "Adventist University of Central Africa", "coordinates": {"lat": -1.950, "lng": 30.103}, "photo_url": "/place-icons/education.svg"},
+        {"name": "Kigali Heights", "coordinates": {"lat": -1.95, "lng": 30.09}},
+    ]
+    asyncio.run(wiki_photos.add_wikipedia_photos(places))
+    assert places[0]["photo_url"] == "https://upload/auca.jpg"
+    assert "photo_url" not in places[1]
