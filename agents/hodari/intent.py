@@ -11,6 +11,23 @@ SIMPLE_SEARCH = LIST_DISCOVERY
 PLAN = ITINERARY_PLANNING
 CHAT = "CHAT"
 
+
+# The website appends context lines to the typed message, for example
+# "[User location: -1.95, 30.06]" or "[Selected place on the map ... category: restaurant ...]".
+# They help the AI but must never decide the route or become search words.
+_CONTEXT_LINE = re.compile(r"\[(?:User location|Selected place|Lieu sélectionné|Current map|Map view)[^\]]*\]", re.IGNORECASE)
+
+
+def typed_text(request: str) -> str:
+    """Only what the person typed: context lines added by the website are removed."""
+    text = _CONTEXT_LINE.sub(" ", request or "")
+    lines = [line for line in text.splitlines() if not (line.strip().startswith("[") and line.strip().endswith("]"))]
+    return re.sub(r"[ \t]+", " ", "\n".join(lines)).strip()
+
+
+def has_selected_place(request: str) -> bool:
+    return "[selected place" in (request or "").lower()
+
 _CHAT_PATTERNS = (
     r"^\s*(hi|hello|hey|thanks|thank you|murakoze|bonjour|salut|bonsoir|mwiriwe|bite)\b",
     r"\b(who are you|what can you do|help)\b",
@@ -46,7 +63,8 @@ _LIST_PATTERNS = (
 
 
 def classify_intent(request: str) -> str:
-    """Return LIST_DISCOVERY or ITINERARY_PLANNING for a user planning request."""
+    """Return LIST_DISCOVERY, ITINERARY_PLANNING or CHAT for what the person typed."""
+    request = typed_text(request)
     lower = request.lower()
 
     for pattern in _ITINERARY_PATTERNS:

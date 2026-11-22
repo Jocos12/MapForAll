@@ -12,7 +12,7 @@ from urllib.parse import quote
 
 from google.adk.tools import ToolContext
 
-from ..intent import LIST_DISCOVERY
+from ..intent import LIST_DISCOVERY, typed_text
 from .category_match import (
     category_search_query,
     empty_category_message,
@@ -791,8 +791,12 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
     """Search the catalog and Maps together, keep only relevant places, no itinerary."""
     started = time.perf_counter()
     last = _read_last(tool_context.state)
-    modifier = modifier_only(request)
-    search_request = request
+    # Search only with what the person typed. The location and selected-place
+    # lines added by the website stay out of the search words ("user",
+    # "location", digits of the coordinates, the tapped place's category).
+    typed = typed_text(request) or request
+    modifier = modifier_only(typed)
+    search_request = typed
     if modifier:
         if not last or not last.get("category"):
             logger.info(
@@ -801,12 +805,9 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
             )
             return _clarify_payload(request)
         search_request = f"{last['category']} {modifier}"
-        loc = parse_user_location(request)
-        if loc:
-            search_request += f"\n[User location: {loc[0]}, {loc[1]}]"
 
     limit = extract_place_limit(search_request, default=8)
-    prefer_local, require_accessible = inclusion_flags(request)
+    prefer_local, require_accessible = inclusion_flags(typed)
     intent = extract_search_intent(search_request)
     if intent.open_query and not intent.keywords and not intent.query_terms:
         logger.info("LIST_DISCOVERY skipped small talk request=%r", request[:120])
@@ -893,13 +894,22 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
         except (TypeError, ValueError):
             return 1e9
 
-    # Specific words in the ask ("burger", "planet", "java") must win over the
-    # generic category: names that match come first, and local listings that
-    # match nothing the user typed are left out instead of topping every search.
-    generic = {"restaurant", "restaurants", "resto", "restos", "user", "location", "near", "place", "places",
+    # Words the person typed that are more precise than the category
+    # ("smart", "java", "planet"): matching names come first. Internet results
+    # (OpenStreetMap / Google) are never thrown away for not matching; only our
+    # own listings that match nothing typed are left out, so they stop topping
+    # every search. Category words and their automatic synonyms ("burger" for
+    # any restaurant search) and numbers do not count as precise words.
+    generic = {"restaurant", "restaurants", "resto", "restos", "near", "place", "places", "nearby",
                "cafe", "cafes", "coffee", "shop", "shops", "store", "hotel", "hotels", "market", "markets",
-               "pharmacy", "pharmacie", "kigali", "rwanda", "selected", "pin", "tapped"}
-    specific = [t for t in (_fold(term) for term in search_terms(search_request, intent)) if len(t) >= 4 and t not in generic]
+               "pharmacy", "pharmacie", "kigali", "rwanda", "best", "good", "cheap", "open", "show", "find",
+               "where", "what", "with", "some", "want", "need", "please", "around", "close", "here"}
+    category_words = {_fold(str(word)) for word in [*(intent.keywords or []), *(getattr(intent, "product_terms", None) or [])]}
+    specific = []
+    for word in re.findall(r"[A-Za-zÀ-ÿ']{4,}", search_request):
+        folded = _fold(word)
+        if folded not in generic and folded not in category_words and folded not in specific:
+            specific.append(folded)
 
     def _blob(place: dict[str, Any]) -> str:
         parts = [place.get("name"), place.get("summary"), place.get("description")]
@@ -920,11 +930,7 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
         return 3
 
     if specific and not modifier:
-        matched = [place for place in pooled if _match(place) < 3]
-        if matched:
-            pooled = matched
-        else:
-            pooled = [place for place in pooled if place.get("local_business") is not True]
+        pooled = [place for place in pooled if _match(place) < 3 or place.get("local_business") is not True]
     pooled.sort(key=lambda place: (_match(place) if specific else 0, 0 if place.get("local_business") is True else 1, _distance_key(place)))
     candidates = dedupe_places(pooled, limit=min(limit, 10))
     if modifier == "cheaper":

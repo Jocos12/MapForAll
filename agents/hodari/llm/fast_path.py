@@ -4,14 +4,15 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 from typing import Any
 
 from google.adk.models.llm_response import LlmResponse
 from google.genai import types
 
-from ..intent import LIST_DISCOVERY, classify_intent
+from ..intent import LIST_DISCOVERY, classify_intent, has_selected_place, typed_text
 from ..tools.discovery import _coarse_query, discover_places
-from ..tools.query_intent import extracted_keyword
+from ..tools.query_intent import extract_search_intent, extracted_keyword, parse_user_location
 from ..tools.response_cache import get_response_cache
 
 logger = logging.getLogger("hodari.llm")
@@ -39,7 +40,18 @@ def templated_places_sentence(count: int, request: str) -> str:
 
 
 def _cache_key(request: str) -> str:
-    return f"search::{_coarse_query(request)}"
+    """Typed words + rounded location: the selected-place note never changes the key."""
+    loc = parse_user_location(request)
+    where = f" {loc[0]:.5f},{loc[1]:.5f}" if loc else ""
+    return f"search::{_coarse_query(typed_text(request).lower() + where)}"
+
+
+# A follow-up about the pin the person just tapped ("is it far?", "c'est accessible ?")
+# goes to the AI, which can answer and search the web, not to the place list.
+_FOLLOW_UP = re.compile(
+    r"\b(it|its|there|this|that|here|ce lieu|cet endroit|y aller|là|ici|c'est|aho|hariya|aha)\b",
+    re.IGNORECASE,
+)
 
 
 def _response(payload: dict[str, Any], sentence: str) -> LlmResponse:
@@ -70,6 +82,10 @@ async def route_before_model(ctx: Any, llm_request: Any) -> LlmResponse | None:
     intent = classify_intent(request)
     state = ctx.state
     if intent != LIST_DISCOVERY:
+        return None
+    typed = typed_text(request)
+    if has_selected_place(request) and _FOLLOW_UP.search(typed) and not extract_search_intent(typed).category:
+        logger.info("[llm] follow-up about the selected place goes to the model: %r", typed[:80])
         return None
 
     # The cards were already sent in this turn. ADK re-runs the model after a
