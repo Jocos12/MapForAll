@@ -203,14 +203,19 @@ async def search_text_places(
     open_now: bool = False,
     page_size: int = 10,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Google Places text search, with a free OpenStreetMap fallback.
+    """Place search: Google Places, then Geoapify, then public OpenStreetMap.
 
-    When Google is unavailable (no key, 403 without billing, quota), the same
-    search runs on OpenStreetMap (Overpass/Nominatim) so the app still works.
+    Google is used when its key works (billing enabled). Without billing it
+    answers 403 and is skipped for 30 minutes. Geoapify (free, 3,000 a day,
+    GEOAPIFY_API_KEY) is the main free source; the public OpenStreetMap
+    services (Overpass/Nominatim) are the last resort. Places without a real
+    picture get a street-level photo from Mapillary when a token is set.
     """
-    global _google_places_down
+    import time
+
+    global _google_places_down_until
     status = 0
-    if not _google_places_down:
+    if time.monotonic() >= _google_places_down_until:
         rows, status = await _google_search_text_places(
             text_query, lat, lng, radius_m,
             included_type=included_type, open_now=open_now, page_size=page_size,
@@ -218,19 +223,28 @@ async def search_text_places(
         if status == 200:
             return rows, status
         if status in (0, 401, 403):
-            # Key missing or not allowed: stop wasting a request on every search.
-            _google_places_down = True
-    from . import osm_fallback
+            # Key missing (0) or not allowed (no billing): stop wasting a request on every search.
+            _google_places_down_until = time.monotonic() + 1800
+        elif status in (-1, 429) or status >= 500:
+            # Network error, timeout or quota: try Google again in a minute.
+            _google_places_down_until = time.monotonic() + 60
+    from . import geoapify, osm_fallback, street_photos
 
-    if not osm_fallback.enabled():
-        return [], status
-    rows = await osm_fallback.search_osm_places(
-        text_query, lat, lng, radius_m, included_type=included_type, page_size=page_size,
-    )
-    return rows, 200 if rows else (status or 204)
+    rows: list[dict[str, Any]] = []
+    if geoapify.enabled():
+        rows = await geoapify.search_places(
+            text_query, lat, lng, radius_m, included_type=included_type, page_size=page_size,
+        )
+    if not rows and osm_fallback.enabled():
+        rows = await osm_fallback.search_osm_places(
+            text_query, lat, lng, radius_m, included_type=included_type, page_size=page_size,
+        )
+    if rows:
+        await street_photos.add_street_photos(rows)
+    return rows, 200 if rows else (status if status > 0 else 204)
 
 
-_google_places_down = False
+_google_places_down_until = 0.0
 
 
 async def _google_search_text_places(
@@ -281,7 +295,7 @@ async def _google_search_text_places(
         )
     except Exception as exc:
         logger.info("Places API searchText HTTP 0 query=%r radius=%s error=%s", text_query, radius_m, exc)
-        return [], 0
+        return [], -1
 
     status = response.status_code
     logger.info(

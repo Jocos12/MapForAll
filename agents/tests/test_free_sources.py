@@ -1,0 +1,129 @@
+"""Free place, photo and web-search sources: Geoapify, Mapillary, Tavily (no network)."""
+
+from __future__ import annotations
+
+import asyncio
+
+import httpx
+import pytest
+
+from hodari.tools import geoapify, maps_client, osm_fallback, street_photos, web_search
+
+
+def _patch_client(monkeypatch, module, handler):
+    real = httpx.AsyncClient
+
+    def factory(*args, **kwargs):
+        kwargs["transport"] = httpx.MockTransport(handler)
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(module.httpx, "AsyncClient", factory)
+
+
+_FEATURES = {
+    "features": [
+        {"properties": {
+            "name": "Java House Kimihurura", "lat": -1.9536, "lon": 30.0921,
+            "formatted": "Java House Kimihurura, KG 7 Ave, Kigali, Rwanda",
+            "datasource": {"raw": {"osm_id": 11, "osm_type": "n", "amenity": "restaurant", "wheelchair": "yes", "opening_hours": "Mo-Su 07:00-22:00"}},
+        }},
+        {"properties": {
+            "name": "Repub Lounge", "lat": -1.9555, "lon": 30.0900,
+            "formatted": "Repub Lounge, Kigali, Rwanda",
+            "datasource": {"raw": {"osm_id": 12, "osm_type": "w", "amenity": "restaurant"}},
+        }},
+    ]
+}
+
+
+def test_geoapify_places_are_normalized(monkeypatch):
+    monkeypatch.setenv("GEOAPIFY_API_KEY", "test")
+    geoapify._cache.clear()
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url)
+        if "/v2/places" in str(request.url):
+            return httpx.Response(200, json=_FEATURES)
+        return httpx.Response(200, json={"results": []})
+
+    _patch_client(monkeypatch, geoapify, handler)
+    rows = asyncio.run(geoapify.search_places("restaurant", -1.9536, 30.0921, 3000, included_type="restaurant"))
+    assert [r["name"] for r in rows] == ["Java House Kimihurura", "Repub Lounge"]
+    first = rows[0]
+    assert first["accessible"] is True
+    assert first["coordinates"] == {"lat": -1.9536, "lng": 30.0921}
+    assert first["data_provider"] == "Geoapify"
+    assert "catering.restaurant" in str(seen[0])
+
+
+def test_geoapify_quota_pauses_it(monkeypatch):
+    monkeypatch.setenv("GEOAPIFY_API_KEY", "test")
+    geoapify._cache.clear()
+    _patch_client(monkeypatch, geoapify, lambda r: httpx.Response(429, json={}))
+    assert asyncio.run(geoapify.search_places("pharmacy", -1.95, 30.06, 3000)) == []
+    assert geoapify.enabled() is False
+    geoapify._down_until = 0.0
+
+
+def test_search_order_uses_geoapify_when_google_has_no_billing(monkeypatch):
+    async def google(*a, **k):
+        return [], 403
+
+    async def geo(*a, **k):
+        return [{"name": "From Geoapify", "photo_url": "/landing/kigali-hills.jpg", "coordinates": {"lat": 1, "lng": 2}}]
+
+    async def osm(*a, **k):  # must not be needed
+        raise AssertionError("OSM should not be called when Geoapify answered")
+
+    monkeypatch.setattr(maps_client, "_google_search_text_places", google)
+    monkeypatch.setattr(maps_client, "_google_places_down_until", 0.0)
+    monkeypatch.setenv("GEOAPIFY_API_KEY", "test")
+    monkeypatch.setattr(geoapify, "search_places", geo)
+    monkeypatch.setattr(osm_fallback, "search_osm_places", osm)
+    monkeypatch.delenv("MAPILLARY_ACCESS_TOKEN", raising=False)
+    rows, status = asyncio.run(maps_client.search_text_places("restaurant", 1, 2, 3000))
+    assert status == 200 and rows[0]["name"] == "From Geoapify"
+
+
+def test_mapillary_adds_street_photo_only_when_missing(monkeypatch):
+    monkeypatch.setenv("MAPILLARY_ACCESS_TOKEN", "MLY|test")
+    street_photos._cache.clear()
+    street_photos._down_until = 0.0
+    _patch_client(monkeypatch, street_photos, lambda r: httpx.Response(200, json={"data": [
+        {"id": "1", "thumb_1024_url": "https://img/old.jpg", "captured_at": 1},
+        {"id": "2", "thumb_1024_url": "https://img/new.jpg", "captured_at": 2},
+    ]}))
+    places = [
+        {"name": "A", "photo_url": "/landing/kigali-hills.jpg", "coordinates": {"lat": -1.95, "lng": 30.06}},
+        {"name": "B", "photo_url": "https://upload.wikimedia.org/real.jpg", "coordinates": {"lat": -1.96, "lng": 30.07}},
+    ]
+    asyncio.run(street_photos.add_street_photos(places))
+    assert places[0]["photo_url"] == "https://img/new.jpg"
+    assert places[0]["photo_source"] == "Street view (Mapillary)"
+    assert places[1]["photo_url"] == "https://upload.wikimedia.org/real.jpg"
+
+
+@pytest.fixture
+def no_gemini(monkeypatch):
+    async def fail(query):
+        return None
+
+    monkeypatch.setattr(web_search, "_gemini_search", fail)
+
+
+def test_web_search_falls_back_to_tavily(monkeypatch, no_gemini):
+    monkeypatch.setenv("TAVILY_API_KEY", "tvly-test")
+    _patch_client(monkeypatch, web_search, lambda r: httpx.Response(200, json={
+        "answer": "Bus fares in Kigali are distance based.",
+        "results": [{"title": "RURA", "url": "https://www.rura.rw/fares", "content": "Fares..."}],
+    }))
+    out = asyncio.run(web_search.web_search("bus fare Kigali"))
+    assert out["status"] == "ok" and out["provider"] == "Tavily"
+    assert out["sources"] == ["rura.rw"]
+
+
+def test_web_search_never_breaks_the_reply(monkeypatch, no_gemini):
+    monkeypatch.delenv("TAVILY_API_KEY", raising=False)
+    out = asyncio.run(web_search.web_search("anything"))
+    assert out["status"] == "unavailable"

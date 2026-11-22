@@ -93,7 +93,7 @@ Maps work **without any paid key**: search, photos and directions fall back to f
 | Layer | Technology |
 |---|---|
 | Website | Next.js 15, React 18, Tailwind CSS, Framer Motion |
-| Map | Leaflet, OpenStreetMap, OSRM routing (Google Maps optional) |
+| Map | Leaflet, OpenStreetMap, OSRM routing, Geoapify places, Mapillary photos (Google Maps optional) |
 | AI agents | Python 3.12, Google Agent Development Kit (ADK) |
 | AI model | Gemini (Vertex AI or free AI Studio key) |
 | Database | MongoDB (local or Atlas), accessed through the MongoDB MCP server |
@@ -159,7 +159,15 @@ For the AI, choose one:
 - **Free:** run `./set-gemini-key.sh` and paste a key from https://aistudio.google.com/apikey.
 - **Google Cloud (Vertex AI):** set `GOOGLE_GENAI_USE_VERTEXAI=TRUE` and `GOOGLE_CLOUD_PROJECT`.
 
-Optional: `./set-maps-key.sh` adds a Google Maps key.
+Free places, photos and web search (recommended, no credit card):
+
+| Setting (in `agents/.env`) | Service | Free limit | Where to get it |
+|---|---|---|---|
+| `GEOAPIFY_API_KEY` | Place search (OpenStreetMap data) | 3,000 requests/day | https://myprojects.geoapify.com |
+| `MAPILLARY_ACCESS_TOKEN` | Street-level photos of places | Free | https://www.mapillary.com/dashboard/developers |
+| `TAVILY_API_KEY` | Web search when Gemini search is over quota | 1,000 searches/month | https://app.tavily.com |
+
+Without them the app still works with the public OpenStreetMap services. Optional: `./set-maps-key.sh` adds a Google Maps key (needs billing).
 
 ## User roles and admin account
 

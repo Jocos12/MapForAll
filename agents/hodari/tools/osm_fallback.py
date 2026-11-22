@@ -380,6 +380,25 @@ async def _photo_for_tags(client: httpx.AsyncClient, tags: dict[str, str]) -> st
     return url
 
 
+async def add_commons_photos(client: httpx.AsyncClient, photo_jobs: list[tuple[dict[str, Any], dict[str, str]]]) -> None:
+    """Real photos from Wikimedia Commons / Wikidata for places whose OSM tags point to one."""
+    if not photo_jobs:
+        return
+    import asyncio
+    try:
+        photos = await asyncio.wait_for(
+            asyncio.gather(*(_photo_for_tags(client, tags) for _, tags in photo_jobs[:12]), return_exceptions=True),
+            timeout=6.0,
+        )
+    except asyncio.TimeoutError:
+        photos = []
+    for (place, _), photo in zip(photo_jobs, photos):
+        if isinstance(photo, str) and photo:
+            place["photo_url"] = photo
+            place["photos"] = [photo]
+            place["photo_source"] = "Wikimedia Commons"
+
+
 async def search_osm_places(
     text_query: str, lat: float, lng: float, radius_m: float,
     *, included_type: str | None = None, page_size: int = 10,
@@ -434,20 +453,7 @@ async def search_osm_places(
             places.append(place)
             if any(k in (el.get("tags") or {}) for k in ("wikidata", "wikimedia_commons", "image")):
                 photo_jobs.append((place, el.get("tags") or {}))
-        if photo_jobs:
-            import asyncio
-            try:
-                photos = await asyncio.wait_for(
-                    asyncio.gather(*(_photo_for_tags(client, tags) for _, tags in photo_jobs[:12]), return_exceptions=True),
-                    timeout=6.0,
-                )
-            except asyncio.TimeoutError:
-                photos = []
-            for (place, _), photo in zip(photo_jobs, photos):
-                if isinstance(photo, str) and photo:
-                    place["photo_url"] = photo
-                    place["photos"] = [photo]
-                    place["photo_source"] = "Wikimedia Commons"
+        await add_commons_photos(client, photo_jobs)
 
     if named_keys:
         places.sort(key=lambda p: (_fold(p["name"]) not in named_keys, p.get("distance_m", 0)))

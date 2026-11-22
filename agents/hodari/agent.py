@@ -445,6 +445,8 @@ Use it for:
   • News or current status ("is the Eiffel Tower open today?", "any delays on the metro?").
   • Today's opening hours or current prices when the user needs them right now and the
     place data doesn't have them.
+  • Any current fact about Rwanda or Kigali you are not sure of: bus fares, rules, prices,
+    who holds a role, recent news. Check instead of guessing.
 
 Do NOT use web_search to discover places to eat/visit — that is hodari_pipeline's job
 (grounded in Maps). Use web_search for the live, in-the-moment layer on top.

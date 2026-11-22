@@ -164,6 +164,7 @@ export function MapSheet({
       const map = L.map(el.current, { zoomControl: false, attributionControl: true, zoomSnap: 0.5 })
       map.attributionControl.setPrefix(false)
       map.attributionControl.setPosition('topright')
+      map.attributionControl.addAttribution('Places <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Powered by Geoapify</a> · Photos Wikimedia, Mapillary')
       baseLayer.current = L.layerGroup().addTo(map)
       map.setView([-1.9441, 30.0619], 13)
       routeLayer.current = L.layerGroup().addTo(map)
