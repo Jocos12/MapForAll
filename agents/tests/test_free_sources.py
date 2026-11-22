@@ -149,3 +149,31 @@ def test_weather_uses_open_meteo(monkeypatch):
     assert out["status"] == "ok" and out["location"] == "Musanze, Rwanda"
     assert out["now"]["conditions"] == "light rain"
     assert out["next_days"][0]["rain_chance_pct"] == 70
+
+
+def test_overload_answers_with_backup_model(monkeypatch):
+    from google.genai import types
+
+    from hodari.llm import resolve
+
+    async def fake(message, *, system=None):
+        assert "AUCA" in message and "ConnectRwanda AI" in system
+        return "AUCA's Gishushu campus is in Remera, Kigali.", "groq"
+
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test")
+    monkeypatch.setattr(resolve, "call_llm_with_fallback", fake)
+
+    class Req:
+        contents = [types.Content(role="user", parts=[types.Part(text="AUCA Gishushu")])]
+
+    out = asyncio.run(resolve.on_model_error_callback(None, Req(), Exception("503 UNAVAILABLE")))
+    assert out.content.parts[0].text.startswith("AUCA's Gishushu")
+
+
+def test_overload_without_backup_key_keeps_friendly_message(monkeypatch):
+    from hodari.llm import resolve
+
+    for key in ("GROQ_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    out = asyncio.run(resolve.on_model_error_callback(None, object(), Exception("503")))
+    assert out.content.parts[0].text == resolve.friendly_overload_text()

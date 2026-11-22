@@ -52,7 +52,7 @@ def _configured_backups() -> list[Any]:
         try:
             from google.adk.models import LiteLlm
 
-            model = _env("GROQ_MODEL") or "llama-3.3-70b-versatile"
+            model = _env("GROQ_MODEL") or "openai/gpt-oss-120b"
             backups.append(LiteLlm(model=f"groq/{model}"))
             logger.info("[llm] Groq backup ready (%s)", model)
         except ImportError as exc:
@@ -189,6 +189,44 @@ def friendly_overload_text() -> str:
     return _FRIENDLY_OVERLOAD
 
 
+_BACKUP_SYSTEM = """You are ConnectRwanda AI, a warm, concise assistant for getting around Rwanda
+(Kigali first): places, public transport, accessibility and local businesses. Answer in the
+language of the person (Kinyarwanda, French or English), in a few short sentences.
+The live map search is busy right now: never invent addresses, prices, opening hours or
+schedules. If the person wants places, give general guidance and invite them to try the
+search again in a moment."""
+
+
+def _last_user_text(llm_request: Any) -> str:
+    for content in reversed(getattr(llm_request, "contents", None) or []):
+        if getattr(content, "role", "") != "user":
+            continue
+        text = "".join(getattr(part, "text", "") or "" for part in (content.parts or [])).strip()
+        if text:
+            return text[:2000]
+    return ""
+
+
+async def _backup_reply(llm_request: Any) -> str | None:
+    """When Gemini is overloaded, answer with a backup model (Groq first) and a small prompt.
+
+    The full assistant prompt is too large for free backup plans (Groq free: about 8,000
+    tokens a minute), so the backup gets a short persona and the last message only.
+    """
+    import asyncio
+
+    question = _last_user_text(llm_request)
+    if not question or not any(_env(k) for k in ("GROQ_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY")):
+        return None
+    try:
+        text, provider = await asyncio.wait_for(call_llm_with_fallback(question, system=_BACKUP_SYSTEM), timeout=25)
+    except Exception as exc:
+        logger.warning("[llm] backup reply failed: %s", str(exc)[:200])
+        return None
+    logger.info("[llm] backup reply from %s", provider)
+    return text or None
+
+
 async def on_model_error_callback(callback_context, llm_request, error):  # noqa: ANN001
     """Turn a total provider failure into a short user-facing reply (no raw 429)."""
     from google.genai import types
@@ -198,6 +236,9 @@ async def on_model_error_callback(callback_context, llm_request, error):  # noqa
     if any(s in detail.lower() for s in ("429", "resource_exhausted", "quota", "rate limit")):
         mark_gemini_cooldown()
     logger.error("[llm] all providers failed: %s", detail[:300])
+    backup = await _backup_reply(llm_request)
+    if backup:
+        return LlmResponse(content=types.Content(role="model", parts=[types.Part(text=backup)]))
     return LlmResponse(
         content=types.Content(
             role="model",
@@ -258,7 +299,7 @@ async def call_llm_with_fallback(
 
     # 2) OpenAI-compatible: Groq then OpenAI
     for name, key_env, url, model_env, default_model in (
-        ("groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "GROQ_MODEL", "llama-3.3-70b-versatile"),
+        ("groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", "GROQ_MODEL", "openai/gpt-oss-120b"),
         ("openai", "OPENAI_API_KEY", "https://api.openai.com/v1/chat/completions", "OPENAI_MODEL", "gpt-4.1-mini"),
     ):
         key = _env(key_env)
