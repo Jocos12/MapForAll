@@ -16,7 +16,7 @@ interface Props {
   onOpen: () => void
 }
 
-// Base tiles: see baseTiles() in lib/leaflet (free CARTO style, light or dark).
+// Base tiles: see baseTiles() in lib/leaflet (free, no key, light or dark).
 
 function ensureLeafletCss() {
   if (document.querySelector('link[data-leaflet]')) return
@@ -54,8 +54,7 @@ export function InlineMapPreview({ pins, label, onOpen }: Props) {
         keyboard: false,
         touchZoom: false,
       })
-      const tiles = baseTiles(isDarkTheme())
-      L.tileLayer(tiles.url, { ...tiles.opts, attribution: undefined }).addTo(map)
+      baseTiles(isDarkTheme()).forEach((tile) => L.tileLayer(tile.url, { ...tile.opts, attribution: undefined }).addTo(map!))
       const latlngs: [number, number][] = valid.map((p) => [p.coordinates.lat, p.coordinates.lng])
       valid.slice(0, 20).forEach((p, i) => {
         const icon = L.divIcon({
@@ -87,7 +86,7 @@ export function InlineMapPreview({ pins, label, onOpen }: Props) {
     >
       <div ref={ref} className="ios-minimap-plain absolute inset-0 z-0 [&_.leaflet-container]:bg-transparent" />
       <span className="pointer-events-none absolute right-2.5 top-2 z-[500] rounded-full bg-white/70 px-1.5 py-0.5 text-[9px] text-black/60 dark:bg-black/50 dark:text-white/60">
-        © OpenStreetMap · CARTO
+        © OpenStreetMap · Esri
       </span>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[500] flex items-center justify-between gap-2 p-2.5">
         <span className="ios-glass-strong inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-semibold text-[var(--ios-label)]">

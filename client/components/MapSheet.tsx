@@ -43,7 +43,7 @@ type LayerId = 'plan' | 'satellite' | 'hybrid' | 'relief'
 const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services'
 const ESRI_ATTR = 'Imagery © Esri, Maxar, Earthstar Geographics'
 const LAYERS: Record<LayerId, { tiles: { url: string; opts: Record<string, unknown> }[] }> = {
-  plan: { tiles: [] }, // CARTO light / dark, chosen from the theme (see baseTiles)
+  plan: { tiles: [] }, // light / dark style chosen from the theme (see baseTiles)
   satellite: { tiles: [{ url: `${ESRI}/World_Imagery/MapServer/tile/{z}/{y}/{x}`, opts: { maxZoom: 19, maxNativeZoom: 18, attribution: ESRI_ATTR } }] },
   hybrid: {
     tiles: [
@@ -197,7 +197,7 @@ export function MapSheet({
     const L = LRef.current
     if (!ready || !L || !baseLayer.current) return
     baseLayer.current.clearLayers()
-    const tiles = layer === 'plan' ? [baseTiles(dark)] : LAYERS[layer].tiles
+    const tiles = layer === 'plan' ? baseTiles(dark) : LAYERS[layer].tiles
     tiles.forEach(({ url, opts }) => L.tileLayer(url, { ...opts, updateWhenZooming: false, keepBuffer: 2 }).addTo(baseLayer.current!))
     try { localStorage.setItem(LAYER_KEY, layer) } catch { /* private mode */ }
   }, [ready, layer, dark])
