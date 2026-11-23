@@ -274,7 +274,13 @@ def _triggered(words: set[str], folded: str, trigger: str) -> bool:
         return True
     if len(token) <= 4:
         return False
-    return any(len(word) > 4 and _edit_distance(token, word) <= 2 for word in words)
+    # Typos only: same first letter, one edit for short words, two for long ones.
+    # ("locate" must not become "tomate", "market" must not match "marked up".)
+    limit = 1 if len(token) <= 7 else 2
+    return any(
+        len(word) > 4 and word[0] == token[0] and _edit_distance(token, word) <= limit
+        for word in words
+    )
 
 
 def extract_search_intent(text: str) -> SearchIntent:

@@ -75,6 +75,12 @@ def classify_intent(request: str) -> str:
         pass
     lower = request.lower()
 
+    # "Locate me", "where am I": the person's own position, not a place search.
+    if re.search(r"\b(locate me|find me|where am i|o[uù] suis[- ]je|localise[- ]moi|ndi he)\b", lower) and not re.search(
+        r"\b(route|directions|near|nearby|around|to go)\b", lower
+    ):
+        return CHAT
+
     for pattern in _ITINERARY_PATTERNS:
         if re.search(pattern, lower):
             return ITINERARY_PLANNING

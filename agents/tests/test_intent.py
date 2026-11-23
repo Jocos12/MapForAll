@@ -55,3 +55,11 @@ def test_looking_for_a_named_place_is_a_place_search():
     for text in ("Am looking for Auca", "Je cherche AUCA", "Where is KCC?", "Ndashaka isoko rya Kimironko"):
         assert classify_intent(text) == LIST_DISCOVERY, text
     assert classify_intent("Muraho") != LIST_DISCOVERY
+
+
+def test_locate_me_is_not_a_place_search():
+    from hodari.intent import CHAT
+    from hodari.tools.query_intent import extract_search_intent
+
+    assert classify_intent("Can you please locate me right now ?") == CHAT
+    assert extract_search_intent("Can you please locate me right now ?").category != "market"

@@ -98,6 +98,15 @@ function isMapShowRequest(text: string): boolean {
   return false
 }
 
+/** "Locate me", "where am I", "montre ma position", "ndi he?": show the person where they are. */
+function isLocateMeRequest(text: string): boolean {
+  const t = text.toLowerCase()
+  return (
+    /\b(locate me|find me|where am i|where i am|my (current )?(location|position)\b(?!.{0,40}\bto\b)|show me on the map|o[uù] suis[- ]je|localise[- ]moi|ma position|je suis o[uù]|ndi he|ndi hehe|aho ndi)\b/.test(t)
+    && !/\b(route|directions|to go|aller|itin[eé]raire|near|nearby|pr[eè]s de|around|hide|don'?t show)\b/.test(t)
+  )
+}
+
 function isHideLocationRequest(text: string): boolean {
   const t = text.toLowerCase()
   return /\b(hide|don't show|do not show|remove)\b.{0,30}\b(my )?(location|gps|position)\b/.test(t)
@@ -718,6 +727,46 @@ export default function LandingPage() {
     routeVerdictRef.current = null
     routePaintedRef.current = false
     pendingRouteClaim.current = false
+    if (isLocateMeRequest(text)) {
+      // Answered here, without the AI: ask the browser for the position, show it on the
+      // map and say the street / neighbourhood in words.
+      const replyId = uid()
+      setMessages((prev) => [
+        ...prev,
+        { id: uid(), role: 'user', content: opts?.display ?? text, fromVoice: opts?.fromVoice },
+        { id: replyId, role: 'assistant', content: t('locate.searching') },
+      ])
+      const setReply = (content: string) =>
+        setMessages((prev) => prev.map((m) => (m.id === replyId ? { ...m, content } : m)))
+      let here = userLocation
+      if (!here) {
+        setLocationPending(true)
+        const res = await requestUserLocationDetailed()
+        setLocationPending(false)
+        if (!res.ok) {
+          setReply(`${t('locate.failed')} ${res.message ?? ''}`.trim())
+          return
+        }
+        here = res.location
+        setUserLocation(res.location)
+        startGeoWatch()
+      }
+      setShowUserOnMap(true)
+      setMapVisible(true)
+      let address: string | null = null
+      try {
+        const r = await fetch(`/api/geocode/reverse?lat=${here.lat}&lng=${here.lng}`)
+        address = r.ok ? ((await r.json()) as { address?: string | null }).address ?? null : null
+      } catch { /* coordinates only */ }
+      const coords = `${here.lat.toFixed(5)}, ${here.lng.toFixed(5)}`
+      const accuracy = typeof here.accuracy === 'number' ? ` (± ${Math.round(here.accuracy)} m)` : ''
+      const reply = address
+        ? t('locate.found').replace('{address}', address).replace('{coords}', coords + accuracy)
+        : t('locate.foundCoords').replace('{coords}', coords + accuracy)
+      setReply(reply)
+      if (opts?.speak && speakRepliesRef.current) speak(reply)
+      return
+    }
     if (isBareRouteFollowUp(text) && activePlaceRef.current) {
       const target = activePlaceRef.current
       const userMsg: ChatMessage = {

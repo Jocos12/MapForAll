@@ -2139,5 +2139,11 @@
       "voiceT": "Ikibazo cy’ijwi cyasubijwe",
       "voiceS": "“Bisi ijya i Kimironko?” · Kinyarwanda"
     }
+  },
+  "locate": {
+    "searching": "Ndashaka aho uri…",
+    "failed": "Sinashoboye kubona aho uri.",
+    "found": "Uri hano: {address} ({coords}). Aho uri hagaragara ku ikarita.",
+    "foundCoords": "Uri hano: {coords}. Aho uri hagaragara ku ikarita."
   }
 }

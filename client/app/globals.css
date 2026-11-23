@@ -6,14 +6,14 @@
 
 /* ── Hodari theme tokens (light default) ───────────────────────────────────── */
 :root {
-  --bg-chat: #F6F0E6;
-  --bg-sidebar: #FFFBF6;
-  --bg-header: #FFFBF6;
+  --bg-chat: #E7EDF5;
+  --bg-sidebar: #F8FAFD;
+  --bg-header: #F8FAFD;
   --text-primary: #08122B;
-  --text-secondary: #5A4E44;
-  --bubble-ai: #FFFBF6;
-  --bubble-user: #FFE4CC;
-  --border: #E2D4C2;
+  --text-secondary: #33435F;
+  --bubble-ai: #FFFFFF;
+  --bubble-user: #D9EBFF;
+  --border: #D3DCE8;
 
   /* ConnectRwanda AI palette (same as the landing page): cool navy and blue. */
   --color-bg:       231 237 245;
@@ -27,14 +27,14 @@
 }
 
 .dark {
-  --bg-chat: #12100E;
+  --bg-chat: #050A16;
   --bg-sidebar: #0C1629;
-  --bg-header: #221E1A;
-  --text-primary: #F6F0E6;
-  --text-secondary: #C4B5A4;
-  --bubble-ai: #221E1A;
+  --bg-header: #0C1629;
+  --text-primary: #EAF1FF;
+  --text-secondary: #9AABCB;
+  --bubble-ai: #111E36;
   --bubble-user: rgba(10, 132, 255, 0.22);
-  --border: #3A322C;
+  --border: #1E2B45;
 
   --color-bg:       5 10 22;
   --color-surface:  12 22 41;
@@ -217,7 +217,7 @@ a:active,
 }
 .mf-gradient-text,
 .mf-gradient-on-dark {
-  background-image: linear-gradient(90deg, #0066CC 0%, #0052A3 35%, #0066CC 65%, #C2451A 100%);
+  background-image: linear-gradient(90deg, #0066CC 0%, #0052A3 35%, #0066CC 65%, #22C47A 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -227,7 +227,7 @@ a:active,
 /* Same accent for text that always sits on a dark photo (login panel). */
 .mf-gradient-on-dark,
 .dark .mf-gradient-text {
-  background-image: linear-gradient(90deg, #5AAEFF 0%, #0066CC 35%, #FFB285 65%, #0066CC 100%);
+  background-image: linear-gradient(90deg, #5AAEFF 0%, #0066CC 35%, #22C47A 65%, #0066CC 100%);
 }
 
 /* Slow drifting glow behind the closing call to action. */
@@ -1015,7 +1015,7 @@ html.biz-theming #biz-scroll * {
   --ios-glass-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.18), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
   --ios-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
 
-  --ios-bubble-user: linear-gradient(180deg, #FF8126 0%, #0A84FF 100%);
+  --ios-bubble-user: linear-gradient(180deg, #2A93FF 0%, #0066CC 100%);
   --ios-bubble-ai: #FFFFFF;
 
   --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
@@ -1026,7 +1026,7 @@ html.biz-theming #biz-scroll * {
   letter-spacing: -0.01em;
   color: var(--ios-label);
   background:
-    radial-gradient(1200px 600px at 12% -10%, rgba(255, 140, 60, 0.16), transparent 60%),
+    radial-gradient(1200px 600px at 12% -10%, rgba(34, 196, 122, 0.10), transparent 60%),
     radial-gradient(900px 500px at 100% 0%, rgba(10, 132, 255, 0.08), transparent 60%),
     var(--ios-bg);
 }
@@ -1057,7 +1057,7 @@ html.biz-theming #biz-scroll * {
   --ios-bubble-ai: #1C1C1E;
 
   background:
-    radial-gradient(1200px 600px at 12% -10%, rgba(255, 120, 30, 0.14), transparent 60%),
+    radial-gradient(1200px 600px at 12% -10%, rgba(34, 196, 122, 0.10), transparent 60%),
     radial-gradient(900px 500px at 100% 0%, rgba(10, 132, 255, 0.1), transparent 60%),
     var(--ios-bg);
 }
@@ -1178,7 +1178,7 @@ html.biz-theming #biz-scroll * {
 .ios-avatar-ai {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
-  background: linear-gradient(145deg, #FF9A3D, #0A84FF 60%, #E04E00);
+  background: linear-gradient(145deg, #21B3F2, #0A84FF 55%, #0052A3);
   color: #fff; font-size: 11px; font-weight: 700; letter-spacing: -0.02em;
   box-shadow: 0 4px 12px -4px rgba(10, 132, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }

@@ -26,9 +26,9 @@ export const colorTokens = [
 export const accents = {
   gold: '#0A84FF',
   goldLight: '#3D9BFF',
-  goldDim: '#7A3500',
-  terracotta: '#C45C26',
-  cream: '#F6F0E6',
+  goldDim: '#003F7F',
+  terracotta: '#0066CC',
+  cream: '#EEF3F9',
   ink: '#08122B',
   green: '#00C47A',
   danger: '#FF5A57',

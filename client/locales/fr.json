@@ -2139,5 +2139,11 @@
       "voiceT": "Question vocale traitée",
       "voiceS": "« Bisi ijya i Kimironko ? » · Kinyarwanda"
     }
+  },
+  "locate": {
+    "searching": "Je cherche votre position…",
+    "failed": "Je n'ai pas pu obtenir votre position.",
+    "found": "Vous êtes ici : {address} ({coords}). Votre position est affichée sur la carte.",
+    "foundCoords": "Vous êtes ici : {coords}. Votre position est affichée sur la carte."
   }
 }
