@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
-import AppleLanding from "@/components/landing/AppleLanding"
+import ConnectRwandaLanding from '@/components/landing/ConnectRwandaLanding'
 
 // Inter for body text, Space Grotesk for headlines (ConnectRwanda AI identity).
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className={`${inter.variable} ${display.variable}`}>
-      <AppleLanding />
+      <ConnectRwandaLanding />
     </div>
   )
 }
