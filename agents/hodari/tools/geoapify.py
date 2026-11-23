@@ -163,11 +163,16 @@ async def search_places(
         # 30 km around the person, used only when no geocoder hit carries every name word.
         folded_words = [osm_fallback._fold(w) for w in words]
         extra: list[dict[str, Any]] = []
-        if folded_words and not any(
-            all(w in osm_fallback._fold(str(r.get("name") or "")) for w in folded_words) for r in named
-        ):
+        def _names_it(name: str) -> bool:
+            # Most of the words: the last one is often a neighbourhood ("... Masoro").
+            hits = sum(w in osm_fallback._fold(name) for w in folded_words)
+            return hits == len(folded_words) or (len(folded_words) >= 3 and hits / len(folded_words) >= 0.6)
+
+        if folded_words and not any(_names_it(str(r.get("name") or "")) for r in named):
             extra = await osm_fallback._nominatim(client, " ".join(words), lat, lng, 30000)
-            extra = [el for el in extra if all(w in osm_fallback._fold((el.get("tags") or {}).get("name", "")) for w in folded_words)]
+            if not extra and len(words) >= 3:
+                extra = await osm_fallback._nominatim(client, " ".join(words[:-1]), lat, lng, 30000)
+            extra = [el for el in extra if _names_it((el.get("tags") or {}).get("name", ""))]
 
         items = [(_element(p), True) for p in named] + [(el, True) for el in extra] + [(_element(p), False) for p in rows]
         seen: set[str] = set()

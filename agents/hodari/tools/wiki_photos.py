@@ -88,8 +88,15 @@ async def find_photo(client: httpx.AsyncClient, name: str, near: tuple[float, fl
             title = str(page.get("title") or "")
             if not thumb or not same_place(name, title):
                 continue
+            # Only a page about this very place: it must have coordinates, near the place
+            # (or at least in Rwanda). An article about a denomination or a chain has none
+            # and must not lend its photo to a local branch.
             coords = (page.get("coordinates") or [None])[0]
-            if near and coords and _distance_km(near, (coords["lat"], coords["lon"])) > 3:
+            if not coords:
+                continue
+            if near and _distance_km(near, (coords["lat"], coords["lon"])) > 3:
+                continue
+            if not (-2.9 < coords["lat"] < -1.0 and 28.8 < coords["lon"] < 31.0):
                 continue
             found = {"url": thumb, "page": f"https://{lang}.wikipedia.org/wiki/{title.replace(' ', '_')}", "source": "Wikipedia"}
             break
@@ -122,6 +129,9 @@ async def _commons_photo(client: httpx.AsyncClient, name: str) -> dict[str, Any]
         info = (page.get("imageinfo") or [{}])[0]
         title = re.sub(r"\.(jpe?g|png|webp)$", "", str(page.get("title") or "").removeprefix("File:"), flags=re.I)
         if info.get("mime") not in ("image/jpeg", "image/png", "image/webp") or not wanted:
+            continue
+        rwanda = re.compile(r"\b(rwanda|kigali|kimironko|nyamirambo|remera|kacyiru|kicukiro|gisozi|nyarutarama|musanze|huye|rubavu|gisenyi|butare|ruhengeri|muhanga|rwamagana|nyanza|kibuye|karongi)\b")
+        if not rwanda.search(_fold(title)) and not rwanda.search(_fold(name)):
             continue
         if wanted <= _tokens(title):
             url = info.get("thumburl") or info.get("url")

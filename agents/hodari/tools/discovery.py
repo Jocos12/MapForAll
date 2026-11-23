@@ -815,6 +815,40 @@ _FILLER = {
 }
 
 
+_TARGET_CUE = re.compile(
+    r"\b(?:looking for|look for|searching for|search for|je cherche|cherche|ndashaka|nshaka|take me to|get to|go to|"
+    r"route to|directions? to|itin[eé]raire (?:vers|pour)|aller [aà]|me rendre [aà]|kugera (?:kuri|ku|i)|"
+    r"from my (?:position|location) to|from here to|jusqu'?[aà]|vers|to)\s+",
+    re.IGNORECASE,
+)
+# Only these make a long sentence about one destination ("close to the airport" is not one).
+_STRONG_CUE = re.compile(
+    r"\b(?:looking for|look for|searching for|je cherche|cherche|ndashaka|nshaka|route|directions?|get to|go to|"
+    r"take me|from my (?:position|location)|from here|itin[eé]raire|aller [aà]|me rendre|kugera|inzira)\b",
+    re.IGNORECASE,
+)
+_CLAUSE_END = re.compile(
+    r"\s*(?:\byou know\b|\bbut\b|\bbecause\b|\bmais\b|\bcar\b|\bparce\b|\bplease\b|\bfrom (?:here|my)\b|"
+    r"\b(?:tomorrow|today|tonight|now|demain|aujourd'?hui|ce soir|maintenant|ejo|uyu munsi)\b|[,.;!?])",
+    re.IGNORECASE,
+)
+
+
+def search_target(text: str) -> str:
+    """The place a long sentence is about: what follows the last 'looking for' / 'to', cut at the next clause.
+
+    'Can you show me the route from my position to AUCA, you know there are 2 campuses
+    but I am looking for AUCA Masoro' -> 'AUCA Masoro'. Short asks are returned as they are.
+    """
+    if len(text.split()) <= 5 or not _STRONG_CUE.search(text):
+        return text
+    cues = [c for c in _TARGET_CUE.finditer(text) if not re.search(r"\b(?:close|next|near)\s*$", text[:c.start()], re.IGNORECASE)]
+    if not cues:
+        return text
+    target = _CLAUSE_END.split(text[cues[-1].end():], maxsplit=1)[0].strip()
+    return target if len(target) >= 2 else text
+
+
 def expand_aliases(text: str) -> str:
     """'AUCA Gishushu' -> 'Adventist University of Central Africa Gishushu'.
 
@@ -837,7 +871,7 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
     # Search only with what the person typed. The location and selected-place
     # lines added by the website stay out of the search words ("user",
     # "location", digits of the coordinates, the tapped place's category).
-    raw_typed = typed_text(request) or request
+    raw_typed = search_target(typed_text(request) or request)
     # Acronyms the person typed ("AUCA"): places named with the acronym ("AUCA Masters
     # Program", the Gishushu campus) belong to the same institution.
     acronyms = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z-]{1,9}", raw_typed) if w.lower() in _ALIASES and (w.isupper() or len(w) > 3)]
@@ -978,7 +1012,12 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
 
     def _match(place: dict[str, Any]) -> int:
         name = _fold(str(place.get("name") or ""))
+        where = name + " " + _fold(str(place.get("address") or ""))
         if specific and all(t in name for t in specific):
+            return 0
+        # Most of the words match ("Adventist University of Central Africa" for "AUCA
+        # Masoro"): the extra word is often a neighbourhood that is not in the name.
+        if specific and len(specific) >= 3 and sum(t in where for t in specific) / len(specific) >= 0.6:
             return 0
         if acronyms and any(re.search(rf"\b{re.escape(a)}\b", name) for a in acronyms):
             return 1

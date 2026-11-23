@@ -77,7 +77,20 @@ async function getJson(url: string): Promise<Record<string, unknown> | null> {
   }
 }
 
-type WikiPage = { index?: number; title?: string; thumbnail?: { source?: string }; imageinfo?: Array<{ thumburl?: string; url?: string; mime?: string }> }
+type WikiPage = {
+  index?: number
+  title?: string
+  thumbnail?: { source?: string }
+  coordinates?: Array<{ lat?: number; lon?: number }>
+  imageinfo?: Array<{ thumburl?: string; url?: string; mime?: string }>
+}
+
+function inRwanda(c?: { lat?: number; lon?: number }): boolean {
+  return !!c && typeof c.lat === 'number' && typeof c.lon === 'number' && c.lat > -2.9 && c.lat < -1.0 && c.lon > 28.8 && c.lon < 31.0
+}
+
+/** Rwandan places named in a file title ("Kimironko Market, Kigali.jpg"). */
+const RWANDA_WORDS = /\b(rwanda|kigali|kimironko|nyamirambo|remera|kacyiru|kicukiro|gisozi|nyarutarama|musanze|huye|rubavu|gisenyi|butare|ruhengeri|muhanga|rwamagana|nyanza|kibuye|karongi)\b/
 
 function pagesOf(data: Record<string, unknown> | null): WikiPage[] {
   const pages = ((data?.query as { pages?: Record<string, WikiPage> } | undefined)?.pages) ?? {}
@@ -136,9 +149,11 @@ export async function freePlacePhotos(name: string, max = 4): Promise<{ photoUrl
   for (const lang of ['en', 'fr']) {
     const data = await getJson(
       `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5` +
-        `&prop=pageimages&piprop=thumbnail&pithumbsize=1000&gsrsearch=${encodeURIComponent(`${query} Rwanda`)}`,
+        `&prop=pageimages|coordinates&piprop=thumbnail&pithumbsize=1000&gsrsearch=${encodeURIComponent(`${query} Rwanda`)}`,
     )
-    const hit = pagesOf(data).find((p) => p.thumbnail?.source && samePlace(query, p.title ?? ''))
+    // Only a page about this very place in Rwanda (its coordinates are in Rwanda): an article
+    // about a church denomination or a chain must not lend its photo to a local branch.
+    const hit = pagesOf(data).find((p) => p.thumbnail?.source && samePlace(query, p.title ?? '') && inRwanda(p.coordinates?.[0]))
     if (hit?.thumbnail?.source) {
       urls.push(hit.thumbnail.source)
       sources.add('Wikipedia')
@@ -156,6 +171,8 @@ export async function freePlacePhotos(name: string, max = 4): Promise<{ photoUrl
     const title = (page.title ?? '').replace(/^File:/, '').replace(/\.(jpe?g|png|webp)$/i, '')
     if (!info || !/^image\/(jpeg|png|webp)$/.test(info.mime ?? '')) continue
     if (!samePlace(query, title) || ![...tokens(query)].every((w) => tokens(title).has(w))) continue
+    // The file must also say it is in Rwanda, unless the name already does.
+    if (!RWANDA_WORDS.test(fold(title)) && !RWANDA_WORDS.test(fold(query))) continue
     const url = info.thumburl || info.url
     if (url && !urls.includes(url)) {
       urls.push(url)

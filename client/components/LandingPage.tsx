@@ -108,8 +108,8 @@ function wantsRouteFromUser(text: string): boolean {
   if (/\b(do not|don't|not)\b.{0,25}\b(route|from me|from my)\b/.test(t)) return false
   if (/\b(without|ignore)\b.{0,15}\b(my (location|gps)|routing from me)\b/.test(t)) return false
   return (
-    /\b(route|directions|how (do|to) (i )?get|how to go|plan my (route|way)|navigate)\b/.test(t)
-    || /\b(from my (location|actual location)|using my location|from where i am)\b/.test(t)
+    /\b(route|directions|how (do|to) (i )?get|how to go|plan my (route|way)|navigate|take me to|itin[eé]raire|comment (aller|me rendre)|inzira|kugera)\b/.test(t)
+    || /\b(from my (location|actual location|position|place)|using my location|from where i am|from here|de (chez moi|ma position|ici))\b/.test(t)
     || /\b(go there|get there|show me how)\b/.test(t)
     || /\bdistance\b/.test(t)
     || /\broute from me\b/.test(t)
@@ -947,7 +947,8 @@ export default function LandingPage() {
         setItinerary(null)
         setMapZoomFocus(false)
         setMapVisible(ranked.length > 0)
-        setActiveStop(null)
+        // A route request ("from my position to AUCA"): the first result is the destination.
+        setActiveStop(routeRequest && ranked.length > 0 ? 0 : null)
         if (!routeRequest) { setRouteFromUser(false); setRouteInfo(null) }
         if (placeAsk) placeReply = replyFromPlaces(ranked, text)
         setMessages((prev) => {

@@ -232,3 +232,14 @@ def test_wikipedia_photo_only_for_the_same_place(monkeypatch):
     asyncio.run(wiki_photos.add_wikipedia_photos(places))
     assert places[0]["photo_url"] == "https://upload/auca.jpg"
     assert "photo_url" not in places[1]
+
+
+def test_long_sentence_searches_its_destination():
+    from hodari.tools.discovery import search_target
+
+    long_ask = ("Can you show me the from my position to AUCA you know there is 2 campuses of AUCA "
+                "but am looking for AUCA Masoro")
+    assert search_target(long_ask) == "AUCA Masoro"
+    assert search_target("How do I get to Kimironko market from here?") == "Kimironko market"
+    assert search_target("Show me hotels close to the airport please") == "Show me hotels close to the airport please"
+    assert search_target("restaurants near me") == "restaurants near me"

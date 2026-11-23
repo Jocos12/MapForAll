@@ -5,6 +5,7 @@ import type { SyntheticEvent } from 'react'
 import type { Place } from '@/lib/types'
 import {
   clampPhotoWidth,
+  fallbackPlacePhoto,
   placePhotoList,
 } from '@/lib/placePhoto'
 
@@ -64,21 +65,6 @@ export function placePhotoError(event: SyntheticEvent<HTMLImageElement>) {
   el.style.visibility = 'hidden'
 }
 
-function categoryTone(name: string, categories?: string[]): { bg: string; fg: string; label: string } {
-  const text = `${name} ${categories?.join(' ') ?? ''}`.toLowerCase()
-  if (/market|shop|tomato|vegetable|grocery|duka/.test(text)) return { bg: '#E7F2E4', fg: '#2F6B3A', label: 'Market' }
-  if (/caf|coffee/.test(text)) return { bg: '#F6E7D8', fg: '#8A4B2F', label: 'Cafe' }
-  if (/hotel|lodg|auberge/.test(text)) return { bg: '#E4EEF8', fg: '#2C4C7C', label: 'Hotel' }
-  if (/phone|electronic/.test(text)) return { bg: '#EEEAF8', fg: '#4C3D78', label: 'Shop' }
-  return { bg: '#F3EDE6', fg: '#6B5344', label: 'Place' }
-}
-
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/).slice(0, 2)
-  const letters = parts.map((part) => part[0]?.toUpperCase() ?? '').join('')
-  return letters || '?'
-}
-
 function photoSource(
   place: Props['place'],
   src: string | undefined,
@@ -120,7 +106,6 @@ export function PlaceImage({ place, src, className, width, height, loading = 'la
   }, [place, src, requestWidth])
   const resolved = list[index] ?? null
   const categories = 'categories' in place ? (place as { categories?: string[] }).categories : undefined
-  const tone = categoryTone(place.name, categories)
   const notifiedRef = useRef(false)
 
   useEffect(() => {
@@ -183,18 +168,14 @@ export function PlaceImage({ place, src, className, width, height, loading = 'la
       style={{ aspectRatio: `${boxW} / ${boxH}` }}
       aria-label={place.name}
     >
-      <div
-        className="absolute inset-0 flex flex-col items-center justify-center gap-1"
-        style={{ background: tone.bg, color: tone.fg }}
-      >
-        <span className="text-[22px] font-semibold leading-none">{initials(place.name)}</span>
-        <span className="text-[11px] font-medium tracking-wide">{tone.label}</span>
-        {allowAddPhotos && !display && (
-          <a href={addPhotosHref} className="mt-1 text-[11px] underline">
-            Add photos
-          </a>
-        )}
-      </div>
+      {/* No photo (or it failed to load): the category illustration, never a blank tile. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={fallbackPlacePhoto(place.name, categories)} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+      {allowAddPhotos && !display && (
+        <a href={addPhotosHref} className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/45 px-2.5 py-1 text-[11px] text-white underline">
+          Add photos
+        </a>
+      )}
       {display && (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img
