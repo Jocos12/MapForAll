@@ -193,7 +193,7 @@ export default function AdminDashboardPage() {
               onClick={() => setRange(key)}
               className={
                 range === key
-                  ? 'rounded-full bg-[#E8672A] px-3 py-1.5 text-[12px] font-medium text-white'
+                  ? 'rounded-full bg-[#0066CC] px-3 py-1.5 text-[12px] font-medium text-white'
                   : 'rounded-full border border-black/10 px-3 py-1.5 text-[12px] font-medium dark:border-white/15'
               }
             >
@@ -204,7 +204,7 @@ export default function AdminDashboardPage() {
             type="button"
             disabled={demoBusy}
             onClick={() => void startDemo()}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E8672A]/45 px-3 py-1.5 text-[12px] font-medium text-[#E8672A] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/45 px-3 py-1.5 text-[12px] font-medium text-[#0066CC] disabled:opacity-60"
           >
             <Sparkles size={14} /> {demoBusy ? t('admin.demo.starting') : t('admin.demo.start')}
           </button>
@@ -234,7 +234,7 @@ export default function AdminDashboardPage() {
           <button
             type="button"
             onClick={() => void load()}
-            className="rounded-full bg-[#E8672A] px-3 py-1.5 text-[12px] font-medium text-white"
+            className="rounded-full bg-[#0066CC] px-3 py-1.5 text-[12px] font-medium text-white"
           >
             {t('admin.dashboard.range.apply')}
           </button>
@@ -251,7 +251,7 @@ export default function AdminDashboardPage() {
       {loading && slow && !error && (
         <div className="rounded-2xl border border-black/10 bg-white px-4 py-4 text-[13px] dark:border-white/10 dark:bg-white/5" role="status">
           <p className="font-semibold">{t('biz.load.slowTitle')}</p>
-          <p className="mt-1 text-[#6E5B50] dark:text-white/55">{t('biz.load.slowBody')}</p>
+          <p className="mt-1 text-[#33435F] dark:text-white/55">{t('biz.load.slowBody')}</p>
           <button type="button" onClick={() => void load()} className="mt-3 min-h-11 rounded-full border border-black/10 px-4 text-[13px] font-medium dark:border-white/15">{t('biz.retry')}</button>
         </div>
       )}
@@ -288,7 +288,7 @@ export default function AdminDashboardPage() {
             <ul className="mt-3 space-y-2 text-[13px]">
               <li className="flex justify-between"><span>{t('admin.dashboard.healthDb')}</span><span className="font-medium text-[#1F8A5B]">{t('admin.dashboard.healthOk')}</span></li>
               <li className="flex justify-between"><span>{t('admin.dashboard.healthSmtp')}</span><span className={data.health.smtp === 'ok' ? 'font-medium text-[#1F8A5B]' : 'font-medium text-[#854D0E]'}>{data.health.smtp === 'ok' ? t('admin.dashboard.healthOk') : t('admin.dashboard.healthCheck')}</span></li>
-              <li className="flex justify-between"><span>{t('admin.dashboard.healthBackup')}</span><span className="font-medium text-[#6E5B50] dark:text-white/50">{data.health.lastBackup ?? t('admin.dashboard.healthNone')}</span></li>
+              <li className="flex justify-between"><span>{t('admin.dashboard.healthBackup')}</span><span className="font-medium text-[#33435F] dark:text-white/50">{data.health.lastBackup ?? t('admin.dashboard.healthNone')}</span></li>
               <li className="flex justify-between"><span>{t('admin.dashboard.approvalRate')}</span><span className="font-medium">{stats?.approvalRate ?? 0}%</span></li>
             </ul>
           </div>
@@ -311,14 +311,14 @@ function QueueCol({
 }) {
   return (
     <div>
-      <p className="text-[12px] font-semibold uppercase tracking-wide text-[#6E5B50] dark:text-white/50">{title}</p>
+      <p className="text-[12px] font-semibold uppercase tracking-wide text-[#33435F] dark:text-white/50">{title}</p>
       {items.length === 0 ? (
-        <p className="mt-2 text-[13px] text-[#6E5B50] dark:text-white/45">{empty}</p>
+        <p className="mt-2 text-[13px] text-[#33435F] dark:text-white/45">{empty}</p>
       ) : (
         <ul className="mt-2 space-y-1.5">
           {items.map((item) => (
             <li key={item.id}>
-              <Link href={item.href} className="text-[13px] font-medium text-[#E8672A] hover:underline">
+              <Link href={item.href} className="text-[13px] font-medium text-[#0066CC] hover:underline">
                 {item.label}
               </Link>
             </li>

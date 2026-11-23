@@ -39,7 +39,7 @@ export function AdminNavProgress() {
       className="pointer-events-none fixed left-0 right-0 top-0 z-[60] h-[2px] overflow-hidden"
       aria-hidden
     >
-      <div className="admin-nav-progress h-full w-full bg-[#E8672A]" />
+      <div className="admin-nav-progress h-full w-full bg-[#0066CC]" />
     </div>
   )
 }

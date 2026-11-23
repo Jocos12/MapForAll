@@ -19,7 +19,7 @@ const CategoryBody = z.object({
   name_en: z.string().min(1).max(80),
   name_rw: z.string().min(1).max(80),
   icon: z.string().min(1).max(40).optional().default('map-pin'),
-  color: z.string().min(4).max(20).optional().default('#E8672A'),
+  color: z.string().min(4).max(20).optional().default('#0066CC'),
 })
 
 const PatchBody = z.union([

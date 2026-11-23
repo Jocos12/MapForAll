@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { Check } from 'lucide-react'
 import { useI18n } from '@/components/I18nProvider'
 
-const DOT_TONES = ['#FFA94D', '#FF8C2F', '#F56A00']
+const DOT_TONES = ['#FFA94D', '#3D9BFF', '#0A84FF']
 
 /** Three bouncing brand-orange dots — the wave animation reused below. */
 function WaveDots() {

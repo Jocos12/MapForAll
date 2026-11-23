@@ -54,7 +54,7 @@ export default function AdminTranslationsPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-semibold">{t('admin.nav.translations')}</h1>
-        <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.translations.subtitle')}</p>
+        <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.translations.subtitle')}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -65,10 +65,10 @@ export default function AdminTranslationsPage() {
           className="min-w-[200px] flex-1 rounded-full border border-black/10 px-4 py-2 text-[13px] dark:border-white/10 dark:bg-white/5"
         />
         <label className="flex items-center gap-2 text-[13px]">
-          <input type="checkbox" checked={incompleteOnly} onChange={(e) => setIncompleteOnly(e.target.checked)} className="accent-[#E8672A]" />
+          <input type="checkbox" checked={incompleteOnly} onChange={(e) => setIncompleteOnly(e.target.checked)} className="accent-[#0066CC]" />
           {t('admin.translations.incompleteOnly')}
         </label>
-        <button type="button" onClick={() => void load()} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] text-white">
+        <button type="button" onClick={() => void load()} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] text-white">
           {t('admin.translations.refresh')}
         </button>
       </div>
@@ -78,7 +78,7 @@ export default function AdminTranslationsPage() {
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.04]">
           <table className="min-w-full text-left text-[12px]">
-            <thead className="border-b border-black/5 bg-[#F7F1E8]/50 text-[11px] uppercase tracking-wide dark:border-white/10 dark:bg-white/5">
+            <thead className="border-b border-black/5 bg-[#F2F6FB]/50 text-[11px] uppercase tracking-wide dark:border-white/10 dark:bg-white/5">
               <tr>
                 <th className="px-3 py-2">{t('admin.translations.place')}</th>
                 <th className="px-3 py-2">FR</th>
@@ -92,7 +92,7 @@ export default function AdminTranslationsPage() {
                 <tr key={row.place_id} className="border-b border-black/5 align-top dark:border-white/5">
                   <td className="px-3 py-3">
                     <p className="font-medium">{row.name}</p>
-                    <p className="font-mono text-[10px] text-[#6E5B50]">{row.place_id}</p>
+                    <p className="font-mono text-[10px] text-[#33435F]">{row.place_id}</p>
                   </td>
                   {(['fr', 'en', 'rw'] as const).map((lang) => (
                     <td key={lang} className="px-3 py-3">
@@ -107,13 +107,13 @@ export default function AdminTranslationsPage() {
                       />
                     </td>
                   ))}
-                  <td className="px-3 py-3 font-semibold text-[#E8672A]">{row.completeness.overall}%</td>
+                  <td className="px-3 py-3 font-semibold text-[#0066CC]">{row.completeness.overall}%</td>
                 </tr>
               ))}
             </tbody>
           </table>
           {items.length === 0 && (
-            <p className="px-4 py-8 text-center text-[13px] text-[#6E5B50]">{t('admin.translations.empty')}</p>
+            <p className="px-4 py-8 text-center text-[13px] text-[#33435F]">{t('admin.translations.empty')}</p>
           )}
         </div>
       )}

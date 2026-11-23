@@ -258,14 +258,14 @@ export default function SavedPage() {
         <div className="ml-auto flex items-center gap-2">
           <button
             onClick={() => setTab('places')}
-            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors ${tab === 'places' ? 'bg-[#E8672A] text-white' : 'border border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-white/10 dark:text-neutral-300'}`}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors ${tab === 'places' ? 'bg-[#0066CC] text-white' : 'border border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-white/10 dark:text-neutral-300'}`}
           >
             <Bookmark className="h-4 w-4" strokeWidth={1.75} />
             {t('saved.places')}
           </button>
           <button
             onClick={() => setTab('calendar')}
-            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors ${tab === 'calendar' ? 'bg-[#E8672A] text-white' : 'border border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-white/10 dark:text-neutral-300'}`}
+            className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors ${tab === 'calendar' ? 'bg-[#0066CC] text-white' : 'border border-neutral-200 text-neutral-600 hover:bg-neutral-50 dark:border-white/10 dark:text-neutral-300'}`}
           >
             <Calendar className="h-4 w-4" strokeWidth={1.75} />
             {t('saved.plan')}

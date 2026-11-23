@@ -4,8 +4,8 @@
   "description": "Bus en temps réel, commerces locaux et lieux accessibles au Rwanda.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0C0B0A",
-  "theme_color": "#0C0C0E",
+  "background_color": "#050A16",
+  "theme_color": "#050A16",
   "icons": [
     { "src": "/api/pwa-icon?size=192", "sizes": "192x192", "type": "image/png" },
     { "src": "/api/pwa-icon?size=512", "sizes": "512x512", "type": "image/png" }

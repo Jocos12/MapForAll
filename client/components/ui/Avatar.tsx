@@ -31,7 +31,7 @@ function initials(name: string) {
 }
 
 const AVATAR_TONES = [
-  'bg-[#E8672A]/20 text-[#C2410C]',
+  'bg-[#0066CC]/20 text-[#0052A3]',
   'bg-sky-500/20 text-sky-800 dark:text-sky-300',
   'bg-emerald-500/20 text-emerald-800 dark:text-emerald-300',
   'bg-violet-500/20 text-violet-800 dark:text-violet-300',

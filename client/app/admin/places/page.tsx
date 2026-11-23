@@ -403,13 +403,13 @@ export default function AdminPlacesPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-[26px] font-semibold tracking-tight">{t('admin.nav.places')}</h1>
-          <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.places.subtitle')}</p>
+          <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.places.subtitle')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-[13px] dark:border-white/15">
             <Download size={16} /> {t('admin.places.export')}
           </button>
-          <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white">
+          <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white">
             <Plus size={16} /> {t('admin.places.create')}
           </button>
         </div>
@@ -440,7 +440,7 @@ export default function AdminPlacesPage() {
               onClick={() => setQuery((q) => ({ ...q, status: value || undefined, page: 1 }))}
               className={cn(
                 'rounded-full border px-3 py-1.5 text-[12px]',
-                (query.status ?? '') === value ? 'border-[#E8672A] bg-[#E8672A]/10 text-[#E8672A]' : 'border-black/10 dark:border-white/15',
+                (query.status ?? '') === value ? 'border-[#0066CC] bg-[#0066CC]/10 text-[#0066CC]' : 'border-black/10 dark:border-white/15',
               )}
             >
               {label} <span className="tabular-nums">{count}</span>
@@ -498,7 +498,7 @@ export default function AdminPlacesPage() {
       {(error || (slow && !data)) && (
         <div className="flex items-center justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px]">
           <span>{t('admin.shell.loadError')}</span>
-          <button type="button" onClick={() => void reload()} className="rounded-full bg-[#E8672A] px-3 py-1.5 text-white">{t('accountPanel.retry')}</button>
+          <button type="button" onClick={() => void reload()} className="rounded-full bg-[#0066CC] px-3 py-1.5 text-white">{t('accountPanel.retry')}</button>
         </div>
       )}
 
@@ -511,12 +511,12 @@ export default function AdminPlacesPage() {
           </div>
         )}
         {data && items.length === 0 && !loading && (
-          <EmptyState title={t('admin.places.empty')} action={<button type="button" onClick={openCreate} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] text-white">{t('admin.places.create')}</button>} />
+          <EmptyState title={t('admin.places.empty')} action={<button type="button" onClick={openCreate} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] text-white">{t('admin.places.create')}</button>} />
         )}
         {data && items.length > 0 && (
           <div className={cn('overflow-x-auto', loading && 'opacity-70')}>
             <table className="w-full min-w-[860px] text-left text-[13px]">
-              <thead className="border-b border-black/5 bg-black/[0.02] text-[11px] uppercase tracking-wide text-[#6E5B50] dark:border-white/10">
+              <thead className="border-b border-black/5 bg-black/[0.02] text-[11px] uppercase tracking-wide text-[#33435F] dark:border-white/10">
                 <tr>
                   <th className="px-3 py-2.5">
                     <input
@@ -538,7 +538,7 @@ export default function AdminPlacesPage() {
                 {items.map((row) => (
                   <tr
                     key={row.place_id}
-                    className="group border-b border-black/5 transition-colors hover:bg-[#E8672A]/[0.04] dark:border-white/5 dark:hover:bg-white/[0.03]"
+                    className="group border-b border-black/5 transition-colors hover:bg-[#0066CC]/[0.04] dark:border-white/5 dark:hover:bg-white/[0.03]"
                   >
                     <td className="px-3 py-2.5">
                       <input type="checkbox" aria-label={row.name} checked={selected.includes(row.place_id)} onChange={(e) => setSelected((cur) => e.target.checked ? [...cur, row.place_id] : cur.filter((id) => id !== row.place_id))} />
@@ -565,7 +565,7 @@ export default function AdminPlacesPage() {
                         ))}
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-[#6E5B50] dark:text-white/55">{row.sector ?? '—'}</td>
+                    <td className="px-3 py-2.5 text-[#33435F] dark:text-white/55">{row.sector ?? '—'}</td>
                     <td className="px-3 py-2.5 tabular-nums">{row.views ?? 0}</td>
                     <td className="px-3 py-2.5">
                       <div className="flex justify-end gap-1">
@@ -579,12 +579,12 @@ export default function AdminPlacesPage() {
                             <X size={16} />
                           </button>
                         )}
-                        <button type="button" title={t('admin.places.delete')} aria-label={t('admin.places.delete')} disabled={!!rowBusy} onClick={() => { setDeleteFor(row); setDeleteConfirm(''); setDeleteForever(false) }} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#6E5B50] disabled:opacity-40">
+                        <button type="button" title={t('admin.places.delete')} aria-label={t('admin.places.delete')} disabled={!!rowBusy} onClick={() => { setDeleteFor(row); setDeleteConfirm(''); setDeleteForever(false) }} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#33435F] disabled:opacity-40">
                           <Trash2 size={16} />
                         </button>
                         <details className="relative">
                           <summary className="inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg" aria-label={t('admin.places.more')}><MoreHorizontal size={16} /></summary>
-                          <div className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-black/10 bg-white p-1 text-[13px] shadow-lg dark:border-white/10 dark:bg-[#1A1614]">
+                          <div className="absolute right-0 z-10 mt-1 w-40 rounded-xl border border-black/10 bg-white p-1 text-[13px] shadow-lg dark:border-white/10 dark:bg-[#08122B]">
                             <button type="button" className="block w-full rounded-lg px-2 py-2 text-left" onClick={() => openEdit(row)}>{t('admin.places.edit')}</button>
                             <button type="button" className="block w-full rounded-lg px-2 py-2 text-left" onClick={() => void fetch('/api/admin/places', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: row.paused ? 'unpause' : 'pause', place_id: row.place_id }) }).then(() => reload())}>{row.paused ? t('admin.places.unpause') : t('admin.places.pause')}</button>
                             <button type="button" className="block w-full rounded-lg px-2 py-2 text-left" onClick={() => setConfirmArchive(row.place_id)}>{t('admin.places.archive')}</button>
@@ -615,9 +615,9 @@ export default function AdminPlacesPage() {
         <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 border-b border-black/5 px-4 py-3 dark:border-white/10">
           <div>
             <h2 className="flex items-center gap-2 text-[15px] font-semibold">
-              <Upload size={16} className="text-[#E8672A]" /> {t('admin.places.importTitle')}
+              <Upload size={16} className="text-[#0066CC]" /> {t('admin.places.importTitle')}
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#6E5B50] dark:text-white/50">{t('admin.places.importHint')}</p>
+            <p className="mt-0.5 text-[12px] text-[#33435F] dark:text-white/50">{t('admin.places.importHint')}</p>
           </div>
           <div className="flex rounded-full border border-black/10 p-0.5 dark:border-white/15">
             {(['json', 'csv'] as const).map((tab) => (
@@ -627,7 +627,7 @@ export default function AdminPlacesPage() {
                 onClick={(e) => { e.preventDefault(); setImportTab(tab); setImportRows([]); setImportText('') }}
                 className={cn(
                   'rounded-full px-3 py-1 text-[12px] font-medium',
-                  importTab === tab ? 'bg-[#E8672A] text-white' : 'text-[#6E5B50] dark:text-white/55',
+                  importTab === tab ? 'bg-[#0066CC] text-white' : 'text-[#33435F] dark:text-white/55',
                 )}
               >
                 {tab === 'json' ? t('admin.places.importTabJson') : t('admin.places.importTabCsv')}
@@ -643,10 +643,10 @@ export default function AdminPlacesPage() {
               const f = e.dataTransfer.files?.[0]
               if (f) void onDropFile(f)
             }}
-            className="rounded-xl border border-dashed border-black/15 bg-black/[0.015] px-3 py-4 text-center text-[12px] text-[#6E5B50] dark:border-white/20 dark:bg-white/[0.02] dark:text-white/50"
+            className="rounded-xl border border-dashed border-black/15 bg-black/[0.015] px-3 py-4 text-center text-[12px] text-[#33435F] dark:border-white/20 dark:bg-white/[0.02] dark:text-white/50"
           >
             {t('admin.places.importDrop')}
-            <button type="button" className="ml-1 font-medium text-[#E8672A]" onClick={() => fileRef.current?.click()}>
+            <button type="button" className="ml-1 font-medium text-[#0066CC]" onClick={() => fileRef.current?.click()}>
               {t('admin.places.importBrowse')}
             </button>
             <input
@@ -672,7 +672,7 @@ export default function AdminPlacesPage() {
           {importRows.length > 0 && (
             <div className="overflow-hidden rounded-xl border border-black/10 dark:border-white/10">
               <table className="w-full text-left text-[12px]">
-                <thead className="bg-black/[0.02] text-[10px] uppercase tracking-wide text-[#6E5B50] dark:bg-white/[0.03]">
+                <thead className="bg-black/[0.02] text-[10px] uppercase tracking-wide text-[#33435F] dark:bg-white/[0.03]">
                   <tr>
                     <th className="px-2 py-1.5">#</th>
                     <th className="px-2 py-1.5">{t('admin.places.colName')}</th>
@@ -691,7 +691,7 @@ export default function AdminPlacesPage() {
                   ))}
                 </tbody>
               </table>
-              <p className="border-t border-black/5 px-2 py-1.5 text-[11px] text-[#6E5B50] dark:border-white/10">
+              <p className="border-t border-black/5 px-2 py-1.5 text-[11px] text-[#33435F] dark:border-white/10">
                 {t('admin.places.importPreview')
                   .replace('{valid}', String(validImportCount))
                   .replace('{invalid}', String(importRows.length - validImportCount))}
@@ -710,7 +710,7 @@ export default function AdminPlacesPage() {
       </details>
 
       {selected.length > 0 && (
-        <div className="sticky bottom-3 z-20 flex flex-wrap items-center gap-2 rounded-2xl border border-black/10 bg-white px-3 py-2 shadow-lg dark:border-white/10 dark:bg-[#1A1614]">
+        <div className="sticky bottom-3 z-20 flex flex-wrap items-center gap-2 rounded-2xl border border-black/10 bg-white px-3 py-2 shadow-lg dark:border-white/10 dark:bg-[#08122B]">
           <span className="text-[13px]">{t('admin.places.selected').replace('{n}', String(selected.length))}</span>
           <button type="button" className="rounded-full bg-[#0F6E56] px-3 py-2 text-[13px] text-white" onClick={() => void runModerate(selected, 'validated')}>{t('admin.places.bulkApprove')}</button>
           <button type="button" className="rounded-full border border-red-500/40 px-3 py-2 text-[13px] text-red-700" onClick={() => { setRejectFor(selected); setRejectText('') }}>{t('admin.places.bulkReject')}</button>
@@ -720,9 +720,9 @@ export default function AdminPlacesPage() {
       )}
 
       {undo && (
-        <div className="fixed bottom-4 left-4 z-30 flex items-center gap-3 rounded-xl bg-[#1A1614] px-3 py-2 text-[13px] text-white">
+        <div className="fixed bottom-4 left-4 z-30 flex items-center gap-3 rounded-xl bg-[#08122B] px-3 py-2 text-[13px] text-white">
           <span>{t('admin.places.undo')}</span>
-          <button type="button" className="rounded-full bg-white px-3 py-1 text-[#1A1614]" onClick={() => {
+          <button type="button" className="rounded-full bg-white px-3 py-1 text-[#08122B]" onClick={() => {
             for (const [id, prev] of Object.entries(undo.previous)) {
               void fetch('/api/admin/places', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'revert', place_id: id, status: prev }) })
               patchStatus([id], prev)
@@ -735,7 +735,7 @@ export default function AdminPlacesPage() {
 
       {rejectFor && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-5 dark:bg-[#1A1614]">
+          <div className="w-full max-w-md rounded-2xl bg-white p-5 dark:bg-[#08122B]">
             <h2 className="text-lg font-semibold">{t('admin.places.reject')}</h2>
             <select value={rejectPreset} onChange={(e) => setRejectPreset(e.target.value)} className="mt-3 w-full rounded-xl border border-black/10 bg-transparent px-3 py-2 text-[13px]">
               <option value="duplicate">{t('admin.places.reasonDuplicate')}</option>
@@ -755,7 +755,7 @@ export default function AdminPlacesPage() {
 
       {bulkDelete && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-5 dark:bg-[#1A1614]">
+          <div className="w-full max-w-md rounded-2xl bg-white p-5 dark:bg-[#08122B]">
             <h2 className="text-lg font-semibold">{t('admin.places.bulkDelete')}</h2>
             <p className="mt-2 text-[13px]">{t('admin.places.selected').replace('{n}', String(selected.length))}</p>
             <p className="mt-2 text-[13px]">{t('admin.places.deleteBody')}</p>
@@ -774,9 +774,9 @@ export default function AdminPlacesPage() {
 
       {deleteFor && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-md rounded-2xl bg-white p-5 dark:bg-[#1A1614]">
+          <div className="w-full max-w-md rounded-2xl bg-white p-5 dark:bg-[#08122B]">
             <h2 className="text-lg font-semibold">{t('admin.places.deleteTitle')}</h2>
-            <p className="mt-2 text-[13px] text-[#6E5B50]">{deleteFor.name}</p>
+            <p className="mt-2 text-[13px] text-[#33435F]">{deleteFor.name}</p>
             <p className="mt-2 text-[13px]">{t('admin.places.deleteBody')}</p>
             <input value={deleteConfirm} onChange={(e) => setDeleteConfirm(e.target.value)} placeholder={t('admin.places.deleteConfirm')} className="mt-3 w-full rounded-xl border border-black/10 bg-transparent px-3 py-2 text-[13px]" />
             <label className="mt-2 flex items-center gap-2 text-[12px]"><input type="checkbox" checked={deleteOverride} onChange={(e) => setDeleteOverride(e.target.checked)} />{t('admin.places.override')}</label>
@@ -795,7 +795,7 @@ export default function AdminPlacesPage() {
 
       {panelOpen && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-black/10 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-[#1A1614]">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-black/10 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-[#08122B]">
             <h2 className="font-display text-xl font-semibold">{form.place_id ? t('admin.places.editPlace') : t('admin.places.createPlace')}</h2>
             <div className="mt-4 space-y-3">
               <label className="block text-[12px]">{t('admin.places.fieldName')}
@@ -834,7 +834,7 @@ export default function AdminPlacesPage() {
             </div>
             <div className="mt-5 flex justify-end gap-2">
               <button type="button" onClick={() => setPanelOpen(false)} className="rounded-full px-4 py-2 text-[13px]">{t('admin.places.cancel')}</button>
-              <button type="button" disabled={busy} onClick={() => void saveForm()} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">{busy ? '…' : t('admin.places.save')}</button>
+              <button type="button" disabled={busy} onClick={() => void saveForm()} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">{busy ? '…' : t('admin.places.save')}</button>
             </div>
           </div>
         </div>
@@ -842,7 +842,7 @@ export default function AdminPlacesPage() {
 
       {confirmArchive && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#1A1614]">
+          <div className="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#08122B]">
             <p className="text-[14px]">{t('admin.places.archiveConfirm')}</p>
             <div className="mt-4 flex justify-end gap-2">
               <button type="button" onClick={() => setConfirmArchive(null)} className="rounded-full px-4 py-2 text-[13px]">{t('admin.places.cancel')}</button>

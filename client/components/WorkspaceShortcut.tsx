@@ -15,7 +15,7 @@ export interface WorkspaceLink {
 }
 
 const iconButton =
-  'relative flex h-9 w-9 items-center justify-center rounded-full text-[#6E5B50] transition-colors duration-150 hover:bg-black/[0.04] active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8672A]/60 dark:text-gray-300 dark:hover:bg-white/10'
+  'relative flex h-9 w-9 items-center justify-center rounded-full text-[#33435F] transition-colors duration-150 hover:bg-black/[0.04] active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066CC]/60 dark:text-gray-300 dark:hover:bg-white/10'
 
 export function WorkspaceShortcut({ workspace }: { workspace: WorkspaceLink }) {
   const { t } = useI18n()
@@ -52,7 +52,7 @@ export function WorkspaceShortcut({ workspace }: { workspace: WorkspaceLink }) {
   const face = (
     <>
       <Store className="h-4 w-4" strokeWidth={2} aria-hidden />
-      <span className="pointer-events-none absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#F56A00] ring-2 ring-[#FBF6EE] dark:ring-[#141210]" aria-hidden />
+      <span className="pointer-events-none absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#0A84FF] ring-2 ring-[#FBF6EE] dark:ring-[#141210]" aria-hidden />
     </>
   )
 
@@ -78,7 +78,7 @@ export function WorkspaceShortcut({ workspace }: { workspace: WorkspaceLink }) {
       {!open && (
         <span
           role="tooltip"
-          className={`pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-50 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#1A1614] px-2 py-1 text-[11px] font-medium text-white shadow-lg transition-opacity duration-150 dark:bg-white dark:text-[#1A1614] ${
+          className={`pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-50 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#08122B] px-2 py-1 text-[11px] font-medium text-white shadow-lg transition-opacity duration-150 dark:bg-white dark:text-[#08122B] ${
             tapTip ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
           }`}
         >
@@ -90,10 +90,10 @@ export function WorkspaceShortcut({ workspace }: { workspace: WorkspaceLink }) {
         <div
           role="menu"
           aria-label={t('header.workspace.pick')}
-          className="absolute right-0 top-[calc(100%+8px)] z-50 w-64 overflow-hidden rounded-xl border border-black/10 bg-white py-1 shadow-[0_8px_24px_rgba(26,22,20,0.12)] dark:border-white/10 dark:bg-[#1C1916]"
+          className="absolute right-0 top-[calc(100%+8px)] z-50 w-64 overflow-hidden rounded-xl border border-black/10 bg-white py-1 shadow-[0_8px_24px_rgba(8,18,43,0.12)] dark:border-white/10 dark:bg-[#0C1629]"
         >
-          <p className="flex items-center gap-1.5 px-3 pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-wider text-[#8A7364] dark:text-gray-400">
-            <Store className="h-3.5 w-3.5 text-[#E8672A]" aria-hidden />
+          <p className="flex items-center gap-1.5 px-3 pb-1.5 pt-2 text-[11px] font-semibold uppercase tracking-wider text-[#4F607C] dark:text-gray-400">
+            <Store className="h-3.5 w-3.5 text-[#0066CC]" aria-hidden />
             {workspace.label}
           </p>
           {places.map((place) => (
@@ -101,7 +101,7 @@ export function WorkspaceShortcut({ workspace }: { workspace: WorkspaceLink }) {
               key={place.place_id}
               role="menuitem"
               href={`/business/dashboard?place=${encodeURIComponent(place.place_id)}`}
-              className="flex items-center gap-2 px-3 py-2 text-[13px] text-[#1A1614] transition-colors hover:bg-[#FBF3E7] dark:text-gray-100 dark:hover:bg-white/5"
+              className="flex items-center gap-2 px-3 py-2 text-[13px] text-[#08122B] transition-colors hover:bg-[#EEF3F9] dark:text-gray-100 dark:hover:bg-white/5"
             >
               <span className="min-w-0 flex-1 truncate">{place.name}</span>
               {place.status === 'pending' && (
@@ -109,7 +109,7 @@ export function WorkspaceShortcut({ workspace }: { workspace: WorkspaceLink }) {
                   {t('badges.pending')}
                 </span>
               )}
-              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#8A7364]" aria-hidden />
+              <ChevronRight className="h-3.5 w-3.5 shrink-0 text-[#4F607C]" aria-hidden />
             </a>
           ))}
         </div>

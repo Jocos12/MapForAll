@@ -40,8 +40,8 @@ export function SectorMap({ points }: { points: SectorPoint[] }) {
         const r = 8 + (p.count / max) * 28
         L.circleMarker([p.lat, p.lng], {
           radius: r,
-          color: '#E8672A',
-          fillColor: '#E8672A',
+          color: '#0066CC',
+          fillColor: '#0066CC',
           fillOpacity: 0.35,
           weight: 2,
         })
@@ -57,7 +57,7 @@ export function SectorMap({ points }: { points: SectorPoint[] }) {
   }, [points])
 
   if (points.length === 0) {
-    return <div className="flex h-[260px] items-center justify-center text-[13px] text-[#6E5B50]">—</div>
+    return <div className="flex h-[260px] items-center justify-center text-[13px] text-[#33435F]">—</div>
   }
 
   return <div ref={ref} className="h-[260px] w-full overflow-hidden rounded-xl" />

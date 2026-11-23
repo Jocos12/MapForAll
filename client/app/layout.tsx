@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
-import { DM_Mono, Outfit, Playfair_Display } from 'next/font/google'
+import { DM_Mono, Inter, Space_Grotesk } from 'next/font/google'
 import { I18nProvider, type Lang } from '@/components/I18nProvider'
 import './globals.css'
 
 // Self-hosted by next/font at build time: no blocking request to Google on page load.
-const playfair = Playfair_Display({ subsets: ['latin'], weight: ['400', '600', '700'], style: ['normal', 'italic'], variable: '--font-playfair', display: 'swap' })
+// Same typefaces as the landing page in every portal: Inter for text, Space Grotesk for
+// titles. (The CSS variables keep their historical names, used across globals.css.)
+const playfair = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-playfair', display: 'swap' })
 const dmMono = DM_Mono({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-dm-mono', display: 'swap' })
-const outfit = Outfit({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-outfit', display: 'swap' })
+const outfit = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-outfit', display: 'swap' })
 
 export const metadata: Metadata = {
   title: 'ConnectRwanda AI',
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0C0C0E',
+  themeColor: '#050A16',
   width: 'device-width',
   initialScale: 1,
   // Stops iOS Safari's zoom-on-input-focus (inputs also use >=16px font on

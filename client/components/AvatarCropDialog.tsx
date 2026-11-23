@@ -96,7 +96,7 @@ export function AvatarCropDialog({
 
   return (
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="avatar-crop-title">
-      <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl dark:bg-[#1A1614]">
+      <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl dark:bg-[#08122B]">
         <h2 id="avatar-crop-title" className="font-display text-[20px] font-semibold">{t('greet.cropTitle')}</h2>
         <p className="mt-1 text-[13px] text-[#52525B] dark:text-white/55">{t('greet.cropHint')}</p>
         <div className="relative mx-auto mt-4 h-[280px] w-[280px] overflow-hidden rounded-full bg-[#F4F4F5]">
@@ -127,7 +127,7 @@ export function AvatarCropDialog({
           <button type="button" onClick={onCancel} className="min-h-11 rounded-full border border-black/10 px-4 text-[13px] font-medium dark:border-white/15">
             {t('biz.profile.cancel')}
           </button>
-          <button type="button" onClick={confirm} disabled={!ready} className="min-h-11 rounded-full bg-[#E8672A] px-4 text-[13px] font-medium text-white disabled:opacity-60">
+          <button type="button" onClick={confirm} disabled={!ready} className="min-h-11 rounded-full bg-[#0066CC] px-4 text-[13px] font-medium text-white disabled:opacity-60">
             {t('greet.cropSave')}
           </button>
         </div>

@@ -44,7 +44,7 @@ export default function AdminCategoriesPage() {
     name_en: '',
     name_rw: '',
     icon: 'map-pin',
-    color: '#E8672A',
+    color: '#0066CC',
   })
 
   const load = useCallback(async () => {
@@ -98,7 +98,7 @@ export default function AdminCategoriesPage() {
       return
     }
     toast({ title: t('admin.categories.created'), tone: 'success' })
-    setForm({ slug: '', name_fr: '', name_en: '', name_rw: '', icon: 'map-pin', color: '#E8672A' })
+    setForm({ slug: '', name_fr: '', name_en: '', name_rw: '', icon: 'map-pin', color: '#0066CC' })
     await load()
   }
 
@@ -154,7 +154,7 @@ export default function AdminCategoriesPage() {
     <div className="space-y-8">
       <div>
         <h1 className="font-display text-2xl font-semibold">{t('admin.nav.categories')}</h1>
-        <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.categories.subtitle')}</p>
+        <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.categories.subtitle')}</p>
       </div>
 
       <div className="flex gap-2">
@@ -180,7 +180,7 @@ export default function AdminCategoriesPage() {
                 key={c.category_id}
                 className="flex flex-wrap items-center gap-2 rounded-2xl border border-black/10 bg-white p-3 dark:border-white/10 dark:bg-white/5"
               >
-                <GripVertical size={16} className="text-[#6E5B50]" aria-hidden />
+                <GripVertical size={16} className="text-[#33435F]" aria-hidden />
                 <span className="h-4 w-4 rounded-full" style={{ background: c.color }} />
                 <input
                   value={c.slug}
@@ -195,7 +195,7 @@ export default function AdminCategoriesPage() {
                   }}
                   className="min-w-[120px] flex-1 rounded-lg border border-black/10 px-2 py-1 text-[13px] dark:border-white/10"
                 />
-                <span className="text-[12px] text-[#6E5B50]">
+                <span className="text-[12px] text-[#33435F]">
                   {t('admin.categories.placesCount').replace('{n}', String(c.place_count ?? 0))}
                 </span>
                 <div className="flex gap-1">
@@ -205,7 +205,7 @@ export default function AdminCategoriesPage() {
                   <button type="button" onClick={() => void reorderCategories(index, 1)} className="rounded-lg p-1 hover:bg-black/5">
                     <ChevronDown size={16} />
                   </button>
-                  <button type="button" onClick={() => void saveCategory(c)} className="rounded-lg px-2 py-1 text-[12px] text-[#E8672A]">
+                  <button type="button" onClick={() => void saveCategory(c)} className="rounded-lg px-2 py-1 text-[12px] text-[#0066CC]">
                     {t('admin.places.save')}
                   </button>
                   <button type="button" onClick={() => void deleteCategory(c.category_id)} className="rounded-lg p-1 text-red-600">
@@ -254,7 +254,7 @@ export default function AdminCategoriesPage() {
           <button
             type="button"
             onClick={() => void createCategory()}
-            className="mt-3 inline-flex items-center gap-1 rounded-xl bg-[#E8672A] px-3 py-2 text-[13px] text-white"
+            className="mt-3 inline-flex items-center gap-1 rounded-xl bg-[#0066CC] px-3 py-2 text-[13px] text-white"
           >
             <Plus size={14} /> {t('admin.categories.add')}
           </button>
@@ -320,7 +320,7 @@ function ExpansionEditor() {
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-semibold">Search words</h2>
-      <p className="text-[13px] text-[#6E5B50]">
+      <p className="text-[13px] text-[#33435F]">
         Related words in English, French, and Kinyarwanda. A place must match one of these to appear.
       </p>
       <textarea
@@ -330,7 +330,7 @@ function ExpansionEditor() {
         rows={12}
         className="w-full rounded-xl border border-black/10 bg-white p-3 font-mono text-[12px] dark:border-white/10 dark:bg-white/5"
       />
-      <button type="button" onClick={() => void save()} className="rounded-xl bg-[#E8672A] px-3 py-2 text-[13px] text-white">
+      <button type="button" onClick={() => void save()} className="rounded-xl bg-[#0066CC] px-3 py-2 text-[13px] text-white">
         Save search words
       </button>
     </section>

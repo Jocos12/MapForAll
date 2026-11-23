@@ -36,15 +36,15 @@ const DEFAULT_ICONS: Record<string, string> = {
 }
 
 const DEFAULT_COLORS: Record<string, string> = {
-  market: '#E8672A',
-  restaurant: '#C2410C',
+  market: '#0066CC',
+  restaurant: '#0052A3',
   cafe: '#92400E',
   shop: '#B45309',
   pharmacy: '#059669',
   hotel: '#2563EB',
   clinic: '#0D9488',
   attraction: '#7C3AED',
-  other: '#6E5B50',
+  other: '#33435F',
 }
 
 function slugTitle(slug: string): string {
@@ -59,7 +59,7 @@ export function defaultCategories(): Omit<AdminCategory, 'place_count'>[] {
     name_fr: slugTitle(slug),
     name_rw: slugTitle(slug),
     icon: DEFAULT_ICONS[slug] ?? 'map-pin',
-    color: DEFAULT_COLORS[slug] ?? '#E8672A',
+    color: DEFAULT_COLORS[slug] ?? '#0066CC',
     order: index,
   }))
 }
@@ -75,7 +75,7 @@ export function toAdminCategory(doc: Record<string, unknown>): AdminCategory | n
     name_en: typeof doc.name_en === 'string' ? doc.name_en : slug,
     name_rw: typeof doc.name_rw === 'string' ? doc.name_rw : slug,
     icon: typeof doc.icon === 'string' ? doc.icon : 'map-pin',
-    color: typeof doc.color === 'string' ? doc.color : '#E8672A',
+    color: typeof doc.color === 'string' ? doc.color : '#0066CC',
     order: typeof doc.order === 'number' ? doc.order : 0,
     place_count: typeof doc.place_count === 'number' ? doc.place_count : undefined,
   }

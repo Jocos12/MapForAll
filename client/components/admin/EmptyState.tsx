@@ -22,11 +22,11 @@ export function EmptyState({
         className,
       )}
     >
-      <span className="mb-3 rounded-2xl bg-[#E8672A]/12 p-3 text-[#E8672A]">
+      <span className="mb-3 rounded-2xl bg-[#0066CC]/12 p-3 text-[#0066CC]">
         <Inbox size={22} />
       </span>
       <p className="text-[15px] font-semibold">{title}</p>
-      {body && <p className="mt-1 max-w-sm text-[13px] text-[#6E5B50] dark:text-white/55">{body}</p>}
+      {body && <p className="mt-1 max-w-sm text-[13px] text-[#33435F] dark:text-white/55">{body}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
   )

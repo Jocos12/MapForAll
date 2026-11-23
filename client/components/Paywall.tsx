@@ -104,7 +104,7 @@ export default function Paywall({ gate, onClose }: { gate: GateState | null; onC
 
         <div className="p-6">
           <div className="mb-4 flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-orange-500/15 text-orange-400">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-blue-500/15 text-blue-400">
               <Sparkles size={18} />
             </span>
             <h2 className="text-lg font-semibold">
@@ -122,7 +122,7 @@ export default function Paywall({ gate, onClose }: { gate: GateState | null; onC
           {isLogin ? (
             <a
               href="/api/auth/google"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-600"
             >
               <LogIn size={16} /> Continue with Google
             </a>
@@ -137,16 +137,16 @@ export default function Paywall({ gate, onClose }: { gate: GateState | null; onC
                   key={p.id}
                   disabled={busy !== null}
                   onClick={() => buy(p.id)}
-                  className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left transition hover:border-orange-400/50 hover:bg-white/10 disabled:opacity-50"
+                  className="flex w-full items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left transition hover:border-blue-400/50 hover:bg-white/10 disabled:opacity-50"
                 >
                   <span>
                     <span className="block text-sm font-semibold">{p.label}</span>
                     <span className="flex items-center gap-1 text-xs text-white/60">
-                      <Check size={12} className="text-orange-400" /> {p.credits} generations
+                      <Check size={12} className="text-blue-400" /> {p.credits} generations
                     </span>
                   </span>
                   <span className="flex items-center gap-2">
-                    <span className="text-base font-bold text-orange-400">{p.priceDisplay}</span>
+                    <span className="text-base font-bold text-blue-400">{p.priceDisplay}</span>
                     {busy === p.id && <Loader2 size={16} className="animate-spin text-white/60" />}
                   </span>
                 </button>

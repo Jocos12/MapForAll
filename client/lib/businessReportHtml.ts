@@ -1,5 +1,5 @@
-const ORANGE = '#E8672A'
-const INK = '#1A1614'
+const ORANGE = '#0066CC'
+const INK = '#08122B'
 
 export type BusinessReportStats = {
   place_id: string
@@ -25,9 +25,9 @@ export function businessReportHtml(stats: BusinessReportStats, title = 'ConnectR
   <style>
     body { font-family: system-ui, sans-serif; color: ${INK}; margin: 32px; }
     h1 { color: ${ORANGE}; font-size: 22px; }
-    .meta { color: #6E5B50; font-size: 13px; margin-bottom: 24px; }
+    .meta { color: #33435F; font-size: 13px; margin-bottom: 24px; }
     table { border-collapse: collapse; width: 100%; max-width: 480px; }
-    th { text-align: left; background: #F7F1E8; padding: 8px 12px; }
+    th { text-align: left; background: #F2F6FB; padding: 8px 12px; }
     .kpi { display: inline-block; margin-right: 24px; margin-bottom: 12px; }
     .kpi strong { font-size: 28px; display: block; color: ${ORANGE}; }
   </style>

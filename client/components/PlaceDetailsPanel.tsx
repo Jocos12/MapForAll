@@ -503,7 +503,7 @@ export function PlaceDetailsPanel({
                 </span>
               </>
             ) : (
-              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#FFB070] to-[#FF6A00]">
+              <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#7CC0FF] to-[#0A84FF]">
                 <span className="text-[44px] font-bold tracking-[-0.03em] text-white/90">
                   {displayName.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase()}
                 </span>
@@ -869,7 +869,7 @@ export function PlaceDetailsPanel({
               type="button"
               aria-label="Previous photo"
               onClick={(e) => { e.stopPropagation(); lbPrev() }}
-              className="absolute left-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-[#F56A00] disabled:opacity-30"
+              className="absolute left-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-[#0A84FF] disabled:opacity-30"
             >
               <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
                 <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
@@ -883,7 +883,7 @@ export function PlaceDetailsPanel({
               type="button"
               aria-label="Next photo"
               onClick={(e) => { e.stopPropagation(); lbNext() }}
-              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-[#F56A00] disabled:opacity-30"
+              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-sm transition-colors hover:bg-[#0A84FF] disabled:opacity-30"
             >
               <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current">
                 <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
@@ -906,7 +906,7 @@ export function PlaceDetailsPanel({
                   onClick={(e) => { e.stopPropagation(); setLbIndex(i) }}
                   className={`h-14 w-20 shrink-0 cursor-pointer rounded-lg object-cover transition-opacity motion-reduce:transition-none ${
                     i === lbIndex
-                      ? 'ring-2 ring-[#F56A00] opacity-100'
+                      ? 'ring-2 ring-[#0A84FF] opacity-100'
                       : 'opacity-50 hover:opacity-80'
                   }`}
                   loading="lazy"

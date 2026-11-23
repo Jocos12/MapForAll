@@ -9,40 +9,41 @@
   --bg-chat: #F6F0E6;
   --bg-sidebar: #FFFBF6;
   --bg-header: #FFFBF6;
-  --text-primary: #1A1614;
+  --text-primary: #08122B;
   --text-secondary: #5A4E44;
   --bubble-ai: #FFFBF6;
   --bubble-user: #FFE4CC;
   --border: #E2D4C2;
 
-  --color-bg:       246 240 230;
-  --color-surface:  255 251 246;
-  --color-surface2: 243 234 220;
-  --color-surface3: 230 217 200;
-  --color-text:     26 22 20;
-  --color-text2:    90 78 68;
-  --color-text3:    138 122 108;
-  --color-border:   226 212 194;
+  /* ConnectRwanda AI palette (same as the landing page): cool navy and blue. */
+  --color-bg:       231 237 245;
+  --color-surface:  255 255 255;
+  --color-surface2: 242 246 251;
+  --color-surface3: 221 230 241;
+  --color-text:     8 18 43;
+  --color-text2:    51 67 95;
+  --color-text3:    79 96 124;
+  --color-border:   211 220 232;
 }
 
 .dark {
   --bg-chat: #12100E;
-  --bg-sidebar: #1C1916;
+  --bg-sidebar: #0C1629;
   --bg-header: #221E1A;
   --text-primary: #F6F0E6;
   --text-secondary: #C4B5A4;
   --bubble-ai: #221E1A;
-  --bubble-user: rgba(245, 106, 0, 0.22);
+  --bubble-user: rgba(10, 132, 255, 0.22);
   --border: #3A322C;
 
-  --color-bg:       18 16 14;
-  --color-surface:  28 25 22;
-  --color-surface2: 36 31 27;
-  --color-surface3: 58 50 44;
-  --color-text:     246 240 230;
-  --color-text2:    196 181 164;
-  --color-text3:    140 124 108;
-  --color-border:   58 50 44;
+  --color-bg:       5 10 22;
+  --color-surface:  12 22 41;
+  --color-surface2: 17 30 54;
+  --color-surface3: 30 43 69;
+  --color-text:     234 241 255;
+  --color-text2:    154 171 203;
+  --color-text3:    115 135 171;
+  --color-border:   30 43 69;
 }
 
 /* ── Page shell ─────────────────────────────────────────────────────────── */
@@ -164,7 +165,7 @@ body::before {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: #E8672A;
+  background: #0066CC;
   border: 2px solid #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
 }
@@ -216,7 +217,7 @@ a:active,
 }
 .mf-gradient-text,
 .mf-gradient-on-dark {
-  background-image: linear-gradient(90deg, #E8672A 0%, #B8441A 35%, #E8672A 65%, #C2451A 100%);
+  background-image: linear-gradient(90deg, #0066CC 0%, #0052A3 35%, #0066CC 65%, #C2451A 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -226,7 +227,7 @@ a:active,
 /* Same accent for text that always sits on a dark photo (login panel). */
 .mf-gradient-on-dark,
 .dark .mf-gradient-text {
-  background-image: linear-gradient(90deg, #FF9A63 0%, #E8672A 35%, #FFB285 65%, #E8672A 100%);
+  background-image: linear-gradient(90deg, #5AAEFF 0%, #0066CC 35%, #FFB285 65%, #0066CC 100%);
 }
 
 /* Slow drifting glow behind the closing call to action. */
@@ -271,7 +272,7 @@ a:active,
 .mf-route-comet {
   stroke-dasharray: 4 100;
   animation: mf-route-comet 2.6s cubic-bezier(0.45, 0, 0.55, 1) 1.2s infinite both;
-  filter: drop-shadow(0 0 3px rgba(232, 103, 42, 0.9));
+  filter: drop-shadow(0 0 3px rgba(0, 102, 204, 0.9));
 }
 
 /* Login panel slideshow: each photo zooms out slowly while it is shown, and
@@ -293,7 +294,7 @@ a:active,
 .mf-landing a:focus-visible,
 .mf-landing button:focus-visible,
 .mf-landing [tabindex]:focus-visible {
-  outline: 2.5px solid #E8672A;
+  outline: 2.5px solid #0066CC;
   outline-offset: 3px;
 }
 
@@ -362,7 +363,7 @@ a:active,
 .chat-scroll::-webkit-scrollbar { width: 5px; }
 .chat-scroll::-webkit-scrollbar-track { background: transparent; }
 .chat-scroll::-webkit-scrollbar-thumb {
-  background: #F56A00;
+  background: #0A84FF;
   border-radius: 99px;
 }
 .dark .chat-scroll::-webkit-scrollbar-thumb {
@@ -394,7 +395,7 @@ a:active,
   background-clip: padding-box;
 }
 .admin-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(232, 103, 42, 0.55);
+  background: rgba(0, 102, 204, 0.55);
   border: 2px solid transparent;
   background-clip: padding-box;
 }
@@ -407,7 +408,7 @@ a:active,
   background-clip: padding-box;
 }
 .dark .admin-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(232, 103, 42, 0.65);
+  background: rgba(0, 102, 204, 0.65);
   border: 2px solid transparent;
   background-clip: padding-box;
 }
@@ -589,7 +590,7 @@ a:active,
    sidebar and the Impact card are dark in both themes. `:where()` keeps each
    rule at utility specificity so hover/focus variants still win. Orange and
    green fills keep the brand values; orange/green/red TEXT is lightened
-   because #C2410C / #1F6B43 / #B91C1C fall under 4.5:1 on #2A2A2D. */
+   because #0052A3 / #1F6B43 / #B91C1C fall under 4.5:1 on #2A2A2D. */
 :root {
   --biz-grid: #E4E4E7;
   --biz-ink: #18181B;
@@ -627,9 +628,9 @@ html.biz-theming #biz-scroll * {
 :where(html.biz-dark .biz-surface) .text-\[\#A1A1AA\]:not(:where(.biz-native, .biz-native *)) { color: #8B8B93; }
 :where(html.biz-dark .biz-surface) .placeholder\:text-\[\#A1A1AA\]::placeholder { color: #7C7C85; }
 
-:where(html.biz-dark .biz-surface) :is(.text-\[\#C2410C\], .text-\[\#9A3412\]):not(:where(.biz-native, .biz-native *)) { color: #FF9D66; }
-:where(html.biz-dark .biz-surface) .hover\:text-\[\#C2410C\]:hover { color: #FF9D66; }
-:where(html.biz-dark .biz-surface) :is(.bg-\[\#FDE8DC\], .bg-\[\#FFF7F2\]):not(:where(.biz-native, .biz-native *)) { background-color: rgb(232 103 42 / 0.16); }
+:where(html.biz-dark .biz-surface) :is(.text-\[\#0052A3\], .text-\[\#003F7F\]):not(:where(.biz-native, .biz-native *)) { color: #FF9D66; }
+:where(html.biz-dark .biz-surface) .hover\:text-\[\#0052A3\]:hover { color: #FF9D66; }
+:where(html.biz-dark .biz-surface) :is(.bg-\[\#E3EEFB\], .bg-\[\#FFF7F2\]):not(:where(.biz-native, .biz-native *)) { background-color: rgb(232 103 42 / 0.16); }
 :where(html.biz-dark .biz-surface) .hover\:bg-\[\#FFF7F2\]:hover { background-color: rgb(232 103 42 / 0.16); }
 :where(html.biz-dark .biz-surface) :is(.text-\[\#1F6B43\], .text-\[\#2E8B57\]):not(:where(.biz-native, .biz-native *)) { color: #6FD39B; }
 :where(html.biz-dark .biz-surface) .bg-\[\#2E8B57\]\/10 { background-color: rgb(46 139 87 / 0.2); }
@@ -661,7 +662,7 @@ html.biz-theming #biz-scroll * {
   width: 20px;
   height: 3px;
   border-radius: 999px;
-  background: rgba(245, 106, 0, 0.16);
+  background: rgba(10, 132, 255, 0.16);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -670,7 +671,7 @@ html.biz-theming #biz-scroll * {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: #F56A00;
+  background: #0A84FF;
   transform-origin: left center;
   animation: route-draw 1.4s var(--ease-glide) infinite;
 }
@@ -703,7 +704,7 @@ html.biz-theming #biz-scroll * {
 
 .prose-hodari ul { margin: 0.5rem 0; padding: 0; list-style: none; }
 .prose-hodari ul > li { display: flex; gap: 0.5rem; font-size: 0.8125rem; line-height: 1.6; margin-bottom: 0.3rem; color: var(--text-primary); }
-.prose-hodari ul > li > .bullet { color: rgba(245, 106, 0, 0.55); flex-shrink: 0; font-size: 1em; line-height: 1.6; }
+.prose-hodari ul > li > .bullet { color: rgba(10, 132, 255, 0.55); flex-shrink: 0; font-size: 1em; line-height: 1.6; }
 .prose-hodari ul > li:last-child { margin-bottom: 0; }
 
 .prose-hodari ol { margin: 0.65rem 0; padding-left: 1.5rem; list-style: decimal; text-align: left; }
@@ -720,7 +721,7 @@ html.biz-theming #biz-scroll * {
 }
 .prose-hodari h1 { font-size: 1rem; }
 .prose-hodari h2 { font-size: 0.9375rem; }
-.prose-hodari h3 { font-size: 0.8125rem; font-family: var(--font-dm-mono), 'DM Mono', Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #F56A00; font-weight: 500; }
+.prose-hodari h3 { font-size: 0.8125rem; font-family: var(--font-dm-mono), 'DM Mono', Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #0A84FF; font-weight: 500; }
 
 .prose-hodari code {
   font-family: var(--font-dm-mono), 'DM Mono', Menlo, monospace;
@@ -728,11 +729,11 @@ html.biz-theming #biz-scroll * {
   background: rgb(var(--color-surface2));
   border-radius: 0.25rem;
   padding: 0.125rem 0.375rem;
-  color: rgba(245, 106, 0, 0.85);
+  color: rgba(10, 132, 255, 0.85);
   border: 1px solid var(--border);
 }
 .prose-hodari blockquote {
-  border-left: 2px solid rgba(245, 106, 0, 0.3);
+  border-left: 2px solid rgba(10, 132, 255, 0.3);
   padding-left: 0.75rem;
   font-style: italic;
   color: var(--text-secondary);
@@ -743,7 +744,7 @@ html.biz-theming #biz-scroll * {
   border-top: 1px solid var(--border);
   margin: 0.75rem 0;
 }
-.prose-hodari a { color: #F56A00; text-decoration: none; }
+.prose-hodari a { color: #0A84FF; text-decoration: none; }
 .prose-hodari a:hover { text-decoration: underline; }
 
 /* ── Glassmorphism ────────────────────────────────────────────────────────── */
@@ -760,8 +761,8 @@ html.biz-theming #biz-scroll * {
   box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.70);
 }
 .glass-active {
-  border-color: rgba(245, 106, 0, 0.55);
-  box-shadow: 0 14px 40px -10px rgba(245, 106, 0, 0.30), 0 0 0 1px rgba(245, 106, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  border-color: rgba(10, 132, 255, 0.55);
+  box-shadow: 0 14px 40px -10px rgba(10, 132, 255, 0.30), 0 0 0 1px rgba(10, 132, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.10);
 }
 
 /* ── Streaming caret ──────────────────────────────────────────────────────── */
@@ -772,7 +773,7 @@ html.biz-theming #biz-scroll * {
   margin-left: 3px;
   vertical-align: -2px;
   border-radius: 1px;
-  background: #F56A00;
+  background: #0A84FF;
   animation: caret-blink 1s steps(1, end) infinite;
 }
 
@@ -927,7 +928,7 @@ html.biz-theming #biz-scroll * {
 }
 .hodari-pin .hodari-glow-marker__dot {
   background: #fff;
-  color: var(--mk, #F56A00);
+  color: var(--mk, #0A84FF);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 .hodari-pin__badge {
@@ -991,14 +992,14 @@ html.biz-theming #biz-scroll * {
    Light + dark, SF system font, translucent glass bars and cards.
    ══════════════════════════════════════════════════════════════════════════ */
 .ios-chat {
-  --ios-tint: #FF6A00;
-  --ios-tint-pressed: #E85F00;
-  --ios-tint-soft: rgba(255, 106, 0, 0.12);
+  --ios-tint: #0A84FF;
+  --ios-tint-pressed: #0070E0;
+  --ios-tint-soft: rgba(10, 132, 255, 0.12);
   --ios-green: #34C759;
   --ios-red: #FF3B30;
   --ios-blue: #0A84FF;
 
-  --ios-bg: #F2F2F7;
+  --ios-bg: #E7EDF5;
   --ios-bg-elevated: #FFFFFF;
   --ios-fill: rgba(120, 120, 128, 0.12);
   --ios-fill-strong: rgba(120, 120, 128, 0.2);
@@ -1014,7 +1015,7 @@ html.biz-theming #biz-scroll * {
   --ios-glass-shadow: 0 10px 40px -12px rgba(0, 0, 0, 0.18), 0 2px 6px -2px rgba(0, 0, 0, 0.06);
   --ios-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
 
-  --ios-bubble-user: linear-gradient(180deg, #FF8126 0%, #FF6A00 100%);
+  --ios-bubble-user: linear-gradient(180deg, #FF8126 0%, #0A84FF 100%);
   --ios-bubble-ai: #FFFFFF;
 
   --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
@@ -1031,14 +1032,14 @@ html.biz-theming #biz-scroll * {
 }
 
 .dark .ios-chat {
-  --ios-tint: #FF8A2A;
-  --ios-tint-pressed: #FF7A12;
-  --ios-tint-soft: rgba(255, 138, 42, 0.18);
+  --ios-tint: #3D9BFF;
+  --ios-tint-pressed: #2A8FFF;
+  --ios-tint-soft: rgba(61, 155, 255, 0.18);
   --ios-green: #30D158;
   --ios-red: #FF453A;
 
-  --ios-bg: #000000;
-  --ios-bg-elevated: #1C1C1E;
+  --ios-bg: #050A16;
+  --ios-bg-elevated: #0C1629;
   --ios-fill: rgba(118, 118, 128, 0.24);
   --ios-fill-strong: rgba(118, 118, 128, 0.36);
   --ios-label: #FFFFFF;
@@ -1172,14 +1173,14 @@ html.biz-theming #biz-scroll * {
 .ios-bubble-user {
   background: var(--ios-bubble-user); color: #fff;
   border-radius: 22px 22px 6px 22px;
-  box-shadow: 0 4px 14px -6px rgba(255, 106, 0, 0.55);
+  box-shadow: 0 4px 14px -6px rgba(10, 132, 255, 0.55);
 }
 .ios-avatar-ai {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
-  background: linear-gradient(145deg, #FF9A3D, #FF6A00 60%, #E04E00);
+  background: linear-gradient(145deg, #FF9A3D, #0A84FF 60%, #E04E00);
   color: #fff; font-size: 11px; font-weight: 700; letter-spacing: -0.02em;
-  box-shadow: 0 4px 12px -4px rgba(255, 106, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 12px -4px rgba(10, 132, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* Cards (place results, map preview) */
@@ -1193,7 +1194,7 @@ html.biz-theming #biz-scroll * {
 }
 .ios-card:hover { box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.04); }
 .ios-card:active { transform: scale(0.985); }
-.ios-card[data-active='true'] { box-shadow: 0 0 0 2px var(--ios-tint), 0 14px 34px -14px rgba(255, 106, 0, 0.45); }
+.ios-card[data-active='true'] { box-shadow: 0 0 0 2px var(--ios-tint), 0 14px 34px -14px rgba(10, 132, 255, 0.45); }
 
 .ios-carousel {
   display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -1227,7 +1228,7 @@ html.biz-theming #biz-scroll * {
 .ios-map-pin span {
   display: flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; border-radius: 999px;
-  background: var(--ios-tint, #FF6A00); color: #fff; font: 700 11px/1 -apple-system, system-ui, sans-serif;
+  background: var(--ios-tint, #0A84FF); color: #fff; font: 700 11px/1 -apple-system, system-ui, sans-serif;
   border: 2px solid #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -1244,7 +1245,7 @@ html.biz-theming #biz-scroll * {
 .ios-pin {
   display: flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 999px;
-  background: #FF6A00; color: #fff;
+  background: #0A84FF; color: #fff;
   font: 700 13px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   border: 2.5px solid #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
@@ -1253,8 +1254,8 @@ html.biz-theming #biz-scroll * {
 .ios-pin:hover { transform: scale(1.1); }
 .ios-pin-active {
   width: 40px; height: 40px; font-size: 15px;
-  background: #1C1C1E; border-color: #FF6A00; border-width: 3px;
-  box-shadow: 0 0 0 6px rgba(255, 106, 0, 0.25), 0 8px 20px rgba(0, 0, 0, 0.35);
+  background: #1C1C1E; border-color: #0A84FF; border-width: 3px;
+  box-shadow: 0 0 0 6px rgba(10, 132, 255, 0.25), 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 .ios-me {
   display: block; width: 22px; height: 22px; border-radius: 999px;

@@ -31,7 +31,7 @@ export function ChartCard({
       <div className="mb-4">
         <h2 className="text-[15px] font-semibold tracking-tight">{title}</h2>
         {subtitle && (
-          <p className="mt-0.5 text-[12px] text-[#6E5B50] dark:text-white/50">{subtitle}</p>
+          <p className="mt-0.5 text-[12px] text-[#33435F] dark:text-white/50">{subtitle}</p>
         )}
       </div>
       <div className="min-h-[220px]">{children}</div>

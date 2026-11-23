@@ -37,7 +37,7 @@ export function ChartEmpty({ icon: Icon, title, body, height = 208 }: { icon: Lu
       <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full" aria-hidden>
         <path d="M0,50 C40,46 60,30 100,34 S160,52 200,28 S260,18 300,22" fill="none" style={{ stroke: 'var(--biz-grid)' }} strokeWidth="2" strokeDasharray="6 6" vectorEffect="non-scaling-stroke" />
       </svg>
-      <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#FDE8DC] text-[#C2410C]" aria-hidden>
+      <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#E3EEFB] text-[#0052A3]" aria-hidden>
         <Icon size={20} />
       </span>
       <p className="relative mt-3 text-[13.5px] font-semibold text-[#18181B]">{title}</p>
@@ -90,7 +90,7 @@ export function ViewsLineChart({
           <span>0</span>
         </div>
         <div
-          className="relative h-[180px] flex-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#E8672A]"
+          className="relative h-[180px] flex-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-[#0066CC]"
           tabIndex={0}
           role="img"
           aria-label={`${title}. ${t('biz.charts.keyboardHint')}`}
@@ -130,7 +130,7 @@ export function ViewsLineChart({
           {point && active != null && (
             <>
               <span
-                className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#E8672A] shadow"
+                className="pointer-events-none absolute h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-[#0066CC] shadow"
                 style={{ left: `${(active / n) * 100}%`, top: `${(y(point.count) / H) * 100}%` }}
               />
               <span

@@ -39,7 +39,7 @@ export function AdminTablePagination({
   if (totalPages <= 1 && total === 0) return null
   return (
     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/5 px-3 py-2.5 text-[12px] dark:border-white/10">
-      <span className="text-[#6E5B50] dark:text-white/50">
+      <span className="text-[#33435F] dark:text-white/50">
         {pageLabel.replace('{page}', String(page)).replace('{total}', String(totalPages)).replace('{count}', String(total))}
       </span>
       <div className="flex gap-2">
@@ -88,7 +88,7 @@ export function IconAction({
         'inline-flex h-8 w-8 items-center justify-center rounded-lg border transition disabled:opacity-50',
         tone === 'danger'
           ? 'border-red-500/25 text-red-600 hover:bg-red-500/10'
-          : 'border-black/10 text-[#6E5B50] hover:border-[#E8672A]/40 hover:text-[#E8672A] dark:border-white/15 dark:text-white/60',
+          : 'border-black/10 text-[#33435F] hover:border-[#0066CC]/40 hover:text-[#0066CC] dark:border-white/15 dark:text-white/60',
       )}
     >
       {children}

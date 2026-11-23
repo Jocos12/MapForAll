@@ -110,7 +110,7 @@ export function CollapsibleMessage({ content, streaming = false, showCaret = fal
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="mt-2 flex items-center gap-1 text-[11px] font-medium text-[#F56A00] transition-colors hover:text-[#D45400] dark:text-[#FF8C2F] dark:hover:text-[#FFA94D]"
+          className="mt-2 flex items-center gap-1 text-[11px] font-medium text-[#0A84FF] transition-colors hover:text-[#D45400] dark:text-[#3D9BFF] dark:hover:text-[#FFA94D]"
         >
           {expanded ? 'Show less' : 'Show more'}
           <ChevronDown className={`h-3 w-3 transition-transform ${expanded ? 'rotate-180' : ''}`} />
@@ -136,13 +136,13 @@ export function CollapsedReply({ content, loading, streaming, onOpen, hideOpenCh
   return (
     <div className="pointer-events-auto absolute left-4 top-4 z-20 w-[340px] max-w-[80vw] animate-fade-up overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-header)]/95 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-md dark:shadow-[0_8px_30px_rgba(0,0,0,0.5)]">
       <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5">
-        <span className="text-[11px] font-medium tracking-wide text-[#E8672A] dark:text-[#FF8C2F]">ConnectRwanda AI</span>
+        <span className="text-[11px] font-medium tracking-wide text-[#0066CC] dark:text-[#3D9BFF]">ConnectRwanda AI</span>
         {!hideOpenChat && (
           <button
             type="button"
             onClick={onOpen}
             title="Open full chat"
-            className="text-[11px] text-gray-500 transition-colors hover:text-[#F56A00] dark:text-gray-400 dark:hover:text-[#FF8C2F]"
+            className="text-[11px] text-gray-500 transition-colors hover:text-[#0A84FF] dark:text-gray-400 dark:hover:text-[#3D9BFF]"
           >
             Open chat
           </button>

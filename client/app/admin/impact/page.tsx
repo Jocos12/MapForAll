@@ -14,7 +14,7 @@ const SectorMap = dynamic(
   { ssr: false, loading: () => <Skeleton className="h-[260px] rounded-xl" /> },
 )
 
-const BRAND = '#E8672A'
+const BRAND = '#0066CC'
 
 type ImpactPayload = {
   inclusionScore: number
@@ -61,7 +61,7 @@ export default function AdminImpactPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-semibold">{t('admin.nav.impact')}</h1>
-          <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.impact.subtitle')}</p>
+          <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.impact.subtitle')}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {(['7', '30', '90'] as const).map((r) => (
@@ -69,14 +69,14 @@ export default function AdminImpactPage() {
               key={r}
               type="button"
               onClick={() => setRange(r)}
-              className={`rounded-full px-3 py-1.5 text-[12px] ${range === r ? 'bg-[#E8672A] text-white' : 'border border-black/10 dark:border-white/10'}`}
+              className={`rounded-full px-3 py-1.5 text-[12px] ${range === r ? 'bg-[#0066CC] text-white' : 'border border-black/10 dark:border-white/10'}`}
             >
               {t(`admin.dashboard.range.${r}`)}
             </button>
           ))}
           <a
             href="/api/admin/impact/pdf"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E8672A]/40 px-3 py-1.5 text-[12px] font-medium text-[#E8672A]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/40 px-3 py-1.5 text-[12px] font-medium text-[#0066CC]"
           >
             <Download size={14} /> {t('admin.impact.exportPdf')}
           </a>
@@ -113,9 +113,9 @@ export default function AdminImpactPage() {
         <ul className="mt-3 space-y-2">
           {(data?.sdg ?? []).map((s) => (
             <li key={s.id} className="flex flex-wrap items-center gap-2 text-[13px]">
-              <span className="rounded-full bg-[#E8672A]/15 px-2 py-0.5 text-[11px] font-semibold text-[#E8672A]">SDG {s.id}</span>
+              <span className="rounded-full bg-[#0066CC]/15 px-2 py-0.5 text-[11px] font-semibold text-[#0066CC]">SDG {s.id}</span>
               <span>{s.relevance}</span>
-              <a href={s.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#E8672A] hover:underline">
+              <a href={s.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#0066CC] hover:underline">
                 {s.title} <ExternalLink size={12} />
               </a>
             </li>
@@ -129,7 +129,7 @@ export default function AdminImpactPage() {
           {(data?.undercovered ?? []).slice(0, 8).map((s) => (
             <li key={s.sector}>
               <strong>{s.sector}</strong> — {s.count} {t('admin.impact.places')}
-              {s.suggestion && <span className="text-[#6E5B50] dark:text-white/50"> · {s.suggestion}</span>}
+              {s.suggestion && <span className="text-[#33435F] dark:text-white/50"> · {s.suggestion}</span>}
             </li>
           ))}
         </ul>

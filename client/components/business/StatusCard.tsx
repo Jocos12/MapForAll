@@ -13,7 +13,7 @@ const TONES: Record<OwnerBadge, { icon: typeof CheckCircle2; badge: string; ring
   validated: { icon: CheckCircle2, badge: 'bg-[#2E8B57] text-white', ring: 'border-[#2E8B57]/35 bg-[#2E8B57]/[0.06]' },
   in_review: { icon: Clock, badge: 'bg-[#F5C542] text-[#422006]', ring: 'border-[#E0A800]/45 bg-[#FFF8E1]' },
   draft: { icon: Clock, badge: 'bg-[#E4E4E7] text-[#3F3F46]', ring: 'border-[#D4D4D8] bg-[#FAFAFA]' },
-  changes_requested: { icon: AlertTriangle, badge: 'bg-[#C2410C] text-white', ring: 'border-[#C2410C]/35 bg-[#FFF7ED]' },
+  changes_requested: { icon: AlertTriangle, badge: 'bg-[#0052A3] text-white', ring: 'border-[#0052A3]/35 bg-[#EEF5FF]' },
   rejected: { icon: XCircle, badge: 'bg-[#DC2626] text-white', ring: 'border-[#DC2626]/35 bg-[#FEF2F2]' },
   paused: { icon: PauseCircle, badge: 'bg-[#52525B] text-white', ring: 'border-[#A1A1AA]/60 bg-[#F4F4F5]' },
   archived: { icon: PauseCircle, badge: 'bg-[#3F3F46] text-white', ring: 'border-[#A1A1AA]/60 bg-[#F4F4F5]' },

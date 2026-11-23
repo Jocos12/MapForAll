@@ -66,7 +66,7 @@ export function AccessConfirm({ place }: { place: Place }) {
           type="button"
           aria-pressed={mine === 'no'}
           onClick={() => void vote('no')}
-          className={`rounded-full px-3 py-1 text-[12px] font-medium ${mine === 'no' ? 'bg-[#9a3412] text-white' : 'border border-[var(--border)] text-[var(--text-primary)]'}`}
+          className={`rounded-full px-3 py-1 text-[12px] font-medium ${mine === 'no' ? 'bg-[#003f7f] text-white' : 'border border-[var(--border)] text-[var(--text-primary)]'}`}
         >
           {t('access.no')}
         </button>

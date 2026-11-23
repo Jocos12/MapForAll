@@ -38,8 +38,8 @@ export const MODELS: ModelConfig[] = [
     name: 'Claude Opus 4',
     provider: 'Anthropic',
     tag: 'Soon',
-    color: '#F56A00',
-    dot: 'bg-[#F56A00]',
+    color: '#0A84FF',
+    dot: 'bg-[#0A84FF]',
     available: false,
   },
 ]

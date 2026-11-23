@@ -24,12 +24,12 @@ export const colorTokens = [
 
 /** Fixed accents — identical in both themes. */
 export const accents = {
-  gold: '#F56A00',
-  goldLight: '#FF8C2F',
+  gold: '#0A84FF',
+  goldLight: '#3D9BFF',
   goldDim: '#7A3500',
   terracotta: '#C45C26',
   cream: '#F6F0E6',
-  ink: '#1A1614',
+  ink: '#08122B',
   green: '#00C47A',
   danger: '#FF5A57',
 } as const
@@ -65,7 +65,7 @@ export const typeScale = {
 
 export const shadow = {
   card: '0 12px 32px -12px rgba(0,0,0,0.60)',
-  pop: '0 14px 40px -10px rgba(245,106,0,0.30)',
+  pop: '0 14px 40px -10px rgba(10,132,255,0.30)',
 } as const
 
 /** z-index layers — keep overlays ordered. */

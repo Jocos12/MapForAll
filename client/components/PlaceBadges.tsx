@@ -26,7 +26,7 @@ export function PlaceBadges({
   return (
     <span className={`inline-flex flex-wrap items-center gap-1 ${className}`}>
       {place.local_business && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-terracotta/15 px-1.5 py-0.5 text-[10px] font-medium text-terracotta dark:text-[#FF8C2F]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-terracotta/15 px-1.5 py-0.5 text-[10px] font-medium text-terracotta dark:text-[#3D9BFF]">
           <Store className="h-3 w-3" aria-hidden />
           {t('badges.local')}
         </span>
@@ -45,7 +45,7 @@ export function PlaceBadges({
         </span>
       )}
       {place.prioritized && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#FDE8DC] px-1.5 py-0.5 text-[10px] font-medium text-[#E8672A]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#E3EEFB] px-1.5 py-0.5 text-[10px] font-medium text-[#0066CC]">
           <TrendingUp className="h-3 w-3" strokeWidth={1.75} aria-hidden />
           {t('badges.prioritized')}
         </span>

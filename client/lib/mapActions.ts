@@ -33,7 +33,7 @@ const ANNOTATION_COLORS: Record<string, string> = {
   black: '#1F2430',
   yellow: '#F5B800',
   pink: '#E64980',
-  orange: '#F56A00',
+  orange: '#0A84FF',
 }
 
 /** Map a color name (or #hex) to a hex string; defaults to a clear green. */

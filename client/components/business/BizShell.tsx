@@ -197,7 +197,7 @@ function NotificationsBell({
       >
         <Bell size={19} />
         {unread > 0 && (
-          <span className="absolute right-1.5 top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#E8672A] px-1 text-[10.5px] font-bold text-[#1A1614] ring-2 ring-white">
+          <span className="absolute right-1.5 top-1.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#0066CC] px-1 text-[10.5px] font-bold text-[#08122B] ring-2 ring-white">
             {unread}
           </span>
         )}
@@ -227,7 +227,7 @@ function NotificationsBell({
                           </span>
                         )}
                       </span>
-                      {row.unread && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#E8672A]" aria-label={t('biz.notifications.new')} />}
+                      {row.unread && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#0066CC]" aria-label={t('biz.notifications.new')} />}
                     </button>
                   </li>
                 )
@@ -292,7 +292,7 @@ function PlaceSwitcher({
             })}
           </ul>
           {places.length < 5 && (
-            <a href="/business/onboarding?new=1" className={`flex items-center gap-2 border-t border-[#F4F4F5] px-4 py-3 text-[13px] font-semibold text-[#C2410C] hover:bg-[#FFF7F2] ${BIZ.focus}`}>
+            <a href="/business/onboarding?new=1" className={`flex items-center gap-2 border-t border-[#F4F4F5] px-4 py-3 text-[13px] font-semibold text-[#0052A3] hover:bg-[#FFF7F2] ${BIZ.focus}`}>
               <Plus size={15} aria-hidden />
               {t('biz.places.add')}
             </a>
@@ -384,11 +384,11 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
         {t('biz.header.skip')}
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-[#1A1614] text-[#E7E5E4] md:flex" aria-label={t('biz.nav.kicker')}>
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-60 flex-col bg-[#08122B] text-[#E7E5E4] md:flex" aria-label={t('biz.nav.kicker')}>
         <div className="flex h-16 items-center gap-2 border-b border-white/10 px-5">
-          <MapPin size={17} className="text-[#E8672A]" aria-hidden />
+          <MapPin size={17} className="text-[#0066CC]" aria-hidden />
           <span className="text-[15px] font-semibold tracking-tight text-white">ConnectRwanda AI</span>
-          <span className="rounded-md bg-[#E8672A] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1A1614]">Business</span>
+          <span className="rounded-md bg-[#0066CC] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#08122B]">Business</span>
         </div>
         <nav className="flex flex-1 flex-col gap-1 px-3 py-4">
           <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#A8A29E]">{t('biz.nav.kicker')}</p>
@@ -400,15 +400,15 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
                 type="button"
                 onClick={() => onSection(id)}
                 aria-current={active ? 'page' : undefined}
-                className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13.5px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8672A] ${
-                  active ? 'bg-[#E8672A]/15 font-semibold text-[#FFB38A]' : 'text-[#D6D3D1] hover:bg-white/[0.06] hover:text-white'
+                className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[13.5px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC] ${
+                  active ? 'bg-[#0066CC]/15 font-semibold text-[#FFB38A]' : 'text-[#D3DBE6] hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
-                {active && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-[#E8672A]" aria-hidden />}
-                <Icon size={17} aria-hidden className={active ? 'text-[#E8672A]' : ''} />
+                {active && <span className="absolute inset-y-1.5 left-0 w-[3px] rounded-r bg-[#0066CC]" aria-hidden />}
+                <Icon size={17} aria-hidden className={active ? 'text-[#0066CC]' : ''} />
                 <span className="flex-1">{t(`biz.nav.${id}`)}</span>
                 {id === 'reviews' && unanswered > 0 && (
-                  <span className="rounded-full bg-[#E8672A] px-1.5 text-[10.5px] font-bold text-[#1A1614]" aria-label={t('biz.overview.unanswered').replace('{n}', String(unanswered))}>
+                  <span className="rounded-full bg-[#0066CC] px-1.5 text-[10.5px] font-bold text-[#08122B]" aria-label={t('biz.overview.unanswered').replace('{n}', String(unanswered))}>
                     {unanswered}
                   </span>
                 )}
@@ -417,7 +417,7 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
           })}
         </nav>
         <div className="border-t border-white/10 p-3">
-          <a href="/chat" className="flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] text-[#D6D3D1] hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8672A]">
+          <a href="/chat" className="flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] text-[#D3DBE6] hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
             <MapPin size={16} aria-hidden />{t('biz.nav.map')}
           </a>
         </div>
@@ -426,8 +426,8 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
       <header className="biz-surface sticky top-0 z-30 border-b border-[#E4E4E7] bg-white/95 backdrop-blur md:ml-60">
         <div className="flex h-16 items-center gap-3 px-3 sm:px-6">
           <span className="flex shrink-0 items-center gap-1.5 md:hidden">
-            <MapPin size={16} className="text-[#E8672A]" aria-hidden />
-            <span className="rounded-md bg-[#1A1614] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Pro</span>
+            <MapPin size={16} className="text-[#0066CC]" aria-hidden />
+            <span className="rounded-md bg-[#08122B] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Pro</span>
           </span>
           <div className="min-w-0 flex-1">
             {(activeId || placesLoading) && (
@@ -464,7 +464,7 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
       </main>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-white/10 bg-[#1A1614] pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-6 border-t border-white/10 bg-[#08122B] pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label={t('biz.nav.kicker')}
       >
         {MOBILE_SECTIONS.map(({ id, icon: Icon }) => {
@@ -475,15 +475,15 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
               type="button"
               onClick={() => onSection(id)}
               aria-current={active ? 'page' : undefined}
-              className={`relative flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#E8672A] ${
-                active ? 'text-[#FFB38A]' : 'text-[#D6D3D1]'
+              className={`relative flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#0066CC] ${
+                active ? 'text-[#FFB38A]' : 'text-[#D3DBE6]'
               }`}
             >
-              {active && <span className="absolute inset-x-3 top-0 h-[3px] rounded-b bg-[#E8672A]" aria-hidden />}
-              <Icon size={19} aria-hidden className={active ? 'text-[#E8672A]' : ''} />
+              {active && <span className="absolute inset-x-3 top-0 h-[3px] rounded-b bg-[#0066CC]" aria-hidden />}
+              <Icon size={19} aria-hidden className={active ? 'text-[#0066CC]' : ''} />
               <span className="max-w-full truncate px-0.5">{t(`biz.nav.short.${id}`)}</span>
               {id === 'reviews' && unanswered > 0 && (
-                <span className="absolute right-[18%] top-1 h-2 w-2 rounded-full bg-[#E8672A]" aria-hidden />
+                <span className="absolute right-[18%] top-1 h-2 w-2 rounded-full bg-[#0066CC]" aria-hidden />
               )}
             </button>
           )

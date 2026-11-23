@@ -117,7 +117,7 @@ export default function AdminSettingsPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-semibold">{t('admin.nav.settings')}</h1>
-        <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.settings.subtitle')}</p>
+        <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.settings.subtitle')}</p>
       </div>
 
       <section className="rounded-2xl border border-black/[0.06] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
@@ -138,18 +138,18 @@ export default function AdminSettingsPage() {
           {t('admin.settings.threshold')}
           <input type="number" min={1} max={50} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} className="mt-1 w-full rounded-xl border border-black/10 px-3 py-2 dark:border-white/10 dark:bg-white/5" />
         </label>
-        <p className="mt-2 text-[12px] text-[#6E5B50]">
+        <p className="mt-2 text-[12px] text-[#33435F]">
           SMTP: {data?.smtpConfigured ? t('admin.dashboard.healthOk') : t('admin.dashboard.healthCheck')}
         </p>
       </section>
 
       <section className="rounded-2xl border border-black/[0.06] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
         <h2 className="text-[15px] font-semibold">{t('admin.settings.emailTitle')}</h2>
-        <p className="mt-1 text-[12px] text-[#6E5B50]">{t('admin.settings.emailHint')}</p>
+        <p className="mt-1 text-[12px] text-[#33435F]">{t('admin.settings.emailHint')}</p>
         <div className="mt-4 space-y-3">
           {EMAIL_KEYS.map((key) => (
             <label key={key} className="block text-[12px]">
-              <span className="font-mono text-[11px] text-[#6E5B50]">{key}</span>
+              <span className="font-mono text-[11px] text-[#33435F]">{key}</span>
               <textarea
                 value={email[key] ?? ''}
                 onChange={(e) => setEmail((prev) => ({ ...prev, [key]: e.target.value }))}
@@ -162,7 +162,7 @@ export default function AdminSettingsPage() {
       </section>
 
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => void save()} disabled={saving} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">
+        <button type="button" onClick={() => void save()} disabled={saving} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">
           {saving ? t('admin.settings.saving') : t('admin.settings.save')}
         </button>
         <button type="button" onClick={() => void exportData()} className="rounded-full border border-black/10 px-4 py-2 text-[13px] dark:border-white/10">
@@ -172,12 +172,12 @@ export default function AdminSettingsPage() {
           type="button"
           onClick={() => void startDemo()}
           disabled={demoBusy}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E8672A]/50 px-4 py-2 text-[13px] font-medium text-[#E8672A] disabled:opacity-60"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/50 px-4 py-2 text-[13px] font-medium text-[#0066CC] disabled:opacity-60"
         >
           <Sparkles size={14} /> {demoBusy ? t('admin.demo.starting') : t('admin.demo.start')}
         </button>
       </div>
-      {message && <p className="text-[13px] text-[#E8672A]">{message}</p>}
+      {message && <p className="text-[13px] text-[#0066CC]">{message}</p>}
     </div>
   )
 }

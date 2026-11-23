@@ -64,16 +64,16 @@ export const StatCard = memo(function StatCard({
       transition={{ delay: reduced ? 0 : index * 0.06, duration: reduced ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
       title={hint}
       className={cn(
-        'rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(26,22,20,0.04)]',
+        'rounded-2xl border border-black/[0.06] bg-white p-4 shadow-[0_1px_2px_rgba(8,18,43,0.04)]',
         'dark:border-white/10 dark:bg-white/[0.04]',
-        href && 'transition duration-200 hover:-translate-y-0.5 hover:border-[#E8672A]/35',
+        href && 'transition duration-200 hover:-translate-y-0.5 hover:border-[#0066CC]/35',
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[12px] font-medium uppercase tracking-wide text-[#6E5B50] dark:text-white/50">
+        <p className="text-[12px] font-medium uppercase tracking-wide text-[#33435F] dark:text-white/50">
           {label}
         </p>
-        <span className="rounded-xl bg-[#E8672A]/12 p-2 text-[#E8672A]">
+        <span className="rounded-xl bg-[#0066CC]/12 p-2 text-[#0066CC]">
           <Icon size={16} />
         </span>
       </div>
@@ -106,7 +106,7 @@ function TrendLine({
       ? (value > 0 && trendPct <= -100 ? { kind: 'none' } : { kind: 'pct', pct: trendPct })
       : null)
   if (!resolved || resolved.kind === 'none') {
-    return <p className="mt-2 text-[12px] font-medium text-[#6E5B50] dark:text-white/50">—{label ? ` ${label}` : ''}</p>
+    return <p className="mt-2 text-[12px] font-medium text-[#33435F] dark:text-white/50">—{label ? ` ${label}` : ''}</p>
   }
   if (resolved.kind === 'new') {
     return <p className="mt-2 text-[12px] font-medium text-[#1F8A5B]">{newLabel}{label ? ` ${label}` : ''}</p>
@@ -118,7 +118,7 @@ function TrendLine({
         'mt-2 text-[12px] font-medium',
         pct > 0 && 'text-[#1F8A5B]',
         pct < 0 && 'text-red-600',
-        pct === 0 && 'text-[#6E5B50] dark:text-white/50',
+        pct === 0 && 'text-[#33435F] dark:text-white/50',
       )}
     >
       {pct > 0 ? '+' : ''}

@@ -297,7 +297,7 @@ export function MapSheet({
         const coords: [number, number][] = (best?.geometry?.coordinates ?? []).map((c: [number, number]) => [c[1], c[0]])
         if (!best || coords.length < 2) throw new Error('no route')
         L.polyline(coords, { color: '#FFFFFF', weight: 10, opacity: 0.95, lineCap: 'round', lineJoin: 'round' }).addTo(routeLayer.current!)
-        L.polyline(coords, { color: '#FF6A00', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' }).addTo(routeLayer.current!)
+        L.polyline(coords, { color: '#0A84FF', weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' }).addTo(routeLayer.current!)
         map.fitBounds(L.latLngBounds(coords), { ...padding(), maxZoom: 17 })
         setRoute({ distance: best.distance, duration: best.duration })
         onRouteInfo?.({ distance: fmtDistance(best.distance), duration: fmtDuration(best.duration), destinationName: routeTo.name })
@@ -306,7 +306,7 @@ export function MapSheet({
         if (err?.name === 'AbortError') return
         // Fallback: straight dashed line so the user still sees direction.
         const line: [number, number][] = [[userLocation.lat, userLocation.lng], [routeTo.lat, routeTo.lng]]
-        L.polyline(line, { color: '#FF6A00', weight: 4, dashArray: '2 10', lineCap: 'round' }).addTo(routeLayer.current!)
+        L.polyline(line, { color: '#0A84FF', weight: 4, dashArray: '2 10', lineCap: 'round' }).addTo(routeLayer.current!)
         map.fitBounds(L.latLngBounds(line), { ...padding(), maxZoom: 16 })
         setRouteFailed(true)
         const d = haversine(userLocation, routeTo)
@@ -339,7 +339,7 @@ export function MapSheet({
         <div className="ios-glass-strong pointer-events-auto relative grid grid-cols-4 rounded-full p-1" role="radiogroup" aria-label={tr('Style de carte', 'Map style')}>
           <span
             aria-hidden
-            className="absolute bottom-1 left-1 top-1 w-[calc(25%-2px)] rounded-full bg-[var(--ios-tint)] shadow-[0_3px_10px_rgba(255,106,0,0.4)] transition-transform duration-300 ease-[var(--ios-spring)]"
+            className="absolute bottom-1 left-1 top-1 w-[calc(25%-2px)] rounded-full bg-[var(--ios-tint)] shadow-[0_3px_10px_rgba(10,132,255,0.4)] transition-transform duration-300 ease-[var(--ios-spring)]"
             style={{ transform: `translateX(${(['plan', 'satellite', 'hybrid', 'relief'] as LayerId[]).indexOf(layer) * 100}%)` }}
           />
           {([

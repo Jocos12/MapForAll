@@ -81,15 +81,15 @@ export default function BusinessOnboarding() {
 
   return (
     <div id={BIZ_SCROLL_ID} className={`${BIZ_SCROLL} ${BIZ.bg} text-[#18181B]`}>
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#1A1614]">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#08122B]">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
           <span className="flex items-center gap-2">
-            <MapPin size={16} className="text-[#E8672A]" aria-hidden />
+            <MapPin size={16} className="text-[#0066CC]" aria-hidden />
             <span className="text-[14.5px] font-semibold text-white">ConnectRwanda AI</span>
-            <span className="rounded-md bg-[#E8672A] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1A1614]">Business</span>
+            <span className="rounded-md bg-[#0066CC] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#08122B]">Business</span>
           </span>
           {hasPlaces && (
-            <a href="/business/dashboard" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[12.5px] text-[#D6D3D1] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8672A]">
+            <a href="/business/dashboard" className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[12.5px] text-[#D3DBE6] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
               <ArrowLeft size={14} aria-hidden />
               {t('biz.poster.back')}
             </a>
@@ -98,7 +98,7 @@ export default function BusinessOnboarding() {
       </header>
       <main className="px-4 py-8 pb-28">
         <div className="mx-auto w-full max-w-3xl">
-          <p className="text-[12px] font-semibold uppercase tracking-wide text-[#C2410C]">{hasPlaces ? t('biz.places.addKicker') : t('business.kicker')}</p>
+          <p className="text-[12px] font-semibold uppercase tracking-wide text-[#0052A3]">{hasPlaces ? t('biz.places.addKicker') : t('business.kicker')}</p>
           <h1 className="mt-2 font-display text-[28px] font-semibold tracking-tight sm:text-[32px]">{hasPlaces ? t('biz.places.addTitle') : t('business.onboardTitle')}</h1>
           <p className="mb-6 mt-2 text-[14px] leading-relaxed text-[#3F3F46]">{t('business.onboardBody')}</p>
           <BusinessForm

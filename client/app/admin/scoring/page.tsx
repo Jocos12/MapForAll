@@ -6,7 +6,7 @@ import { useI18n } from '@/components/I18nProvider'
 import { ChartCard } from '@/components/admin/ChartCard'
 import { Skeleton } from '@/components/ui/Skeleton'
 
-const BRAND = '#E8672A'
+const BRAND = '#0066CC'
 
 type Payload = {
   weights: { local_bonus: number; accessible_bonus: number; confirmation_threshold: number }
@@ -87,7 +87,7 @@ export default function AdminScoringPage() {
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-semibold">{t('admin.nav.scoring')}</h1>
-        <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.scoring.subtitle')}</p>
+        <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.scoring.subtitle')}</p>
       </div>
 
       {loading ? (
@@ -95,17 +95,17 @@ export default function AdminScoringPage() {
       ) : (
         <section className="rounded-2xl border border-black/[0.06] bg-white p-5 dark:border-white/10 dark:bg-white/[0.04]">
           <h2 className="text-[15px] font-semibold">{t('admin.scoring.weightsTitle')}</h2>
-          <p className="mt-1 text-[12px] text-[#6E5B50] dark:text-white/50">{t('admin.scoring.weightsHint')}</p>
+          <p className="mt-1 text-[12px] text-[#33435F] dark:text-white/50">{t('admin.scoring.weightsHint')}</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             <label className="block text-[13px]">
               <span className="font-medium">{t('admin.scoring.localBonus')}</span>
-              <input type="range" min={0} max={1} step={0.01} value={localBonus} onChange={(e) => setLocalBonus(Number(e.target.value))} className="mt-2 w-full accent-[#E8672A]" />
-              <span className="text-[#E8672A]">{localBonus.toFixed(2)}</span>
+              <input type="range" min={0} max={1} step={0.01} value={localBonus} onChange={(e) => setLocalBonus(Number(e.target.value))} className="mt-2 w-full accent-[#0066CC]" />
+              <span className="text-[#0066CC]">{localBonus.toFixed(2)}</span>
             </label>
             <label className="block text-[13px]">
               <span className="font-medium">{t('admin.scoring.accessBonus')}</span>
-              <input type="range" min={0} max={1} step={0.01} value={accessibleBonus} onChange={(e) => setAccessibleBonus(Number(e.target.value))} className="mt-2 w-full accent-[#E8672A]" />
-              <span className="text-[#E8672A]">{accessibleBonus.toFixed(2)}</span>
+              <input type="range" min={0} max={1} step={0.01} value={accessibleBonus} onChange={(e) => setAccessibleBonus(Number(e.target.value))} className="mt-2 w-full accent-[#0066CC]" />
+              <span className="text-[#0066CC]">{accessibleBonus.toFixed(2)}</span>
             </label>
             <label className="block text-[13px]">
               <span className="font-medium">{t('admin.scoring.threshold')}</span>
@@ -113,14 +113,14 @@ export default function AdminScoringPage() {
             </label>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => void save()} disabled={saving} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">
+            <button type="button" onClick={() => void save()} disabled={saving} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">
               {saving ? t('admin.scoring.saving') : t('admin.scoring.save')}
             </button>
             <button type="button" onClick={() => void load()} className="rounded-full border border-black/10 px-4 py-2 text-[13px] dark:border-white/10">
               {t('admin.scoring.rerun')}
             </button>
           </div>
-          {message && <p className="mt-3 text-[13px] text-[#E8672A]">{message}</p>}
+          {message && <p className="mt-3 text-[13px] text-[#0066CC]">{message}</p>}
         </section>
       )}
 
@@ -145,7 +145,7 @@ export default function AdminScoringPage() {
       {data && data.simulation.sets.length > 0 && (
         <div className="overflow-x-auto rounded-2xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.04]">
           <table className="min-w-full text-left text-[13px]">
-            <thead className="border-b border-black/5 text-[11px] uppercase tracking-wide text-[#6E5B50] dark:border-white/10">
+            <thead className="border-b border-black/5 text-[11px] uppercase tracking-wide text-[#33435F] dark:border-white/10">
               <tr>
                 <th className="px-4 py-3">{t('admin.scoring.set')}</th>
                 <th className="px-4 py-3">{t('admin.scoring.category')}</th>
@@ -159,7 +159,7 @@ export default function AdminScoringPage() {
                   <td className="px-4 py-2 font-mono text-[12px]">{row.id}</td>
                   <td className="px-4 py-2">{row.category}</td>
                   <td className="px-4 py-2">{Math.round(row.visibilityBefore.local * 100)}%</td>
-                  <td className="px-4 py-2 text-[#E8672A]">{Math.round(row.visibilityAfter.local * 100)}%</td>
+                  <td className="px-4 py-2 text-[#0066CC]">{Math.round(row.visibilityAfter.local * 100)}%</td>
                 </tr>
               ))}
             </tbody>

@@ -99,7 +99,7 @@ export function StatsSection({
         {kpis.map(({ icon: Icon, label, value, extra }) => (
           <div key={label} className={`${BIZ.card} p-4`}>
             <dt className="flex items-center gap-1.5 text-[12px] font-medium text-[#52525B]">
-              <Icon size={14} className="text-[#E8672A]" aria-hidden />
+              <Icon size={14} className="text-[#0066CC]" aria-hidden />
               {label}
             </dt>
             <dd className="mt-1.5 flex flex-wrap items-center gap-2">
@@ -112,7 +112,7 @@ export function StatsSection({
 
       <section className={`${BIZ.card} p-5`}>
         <h2 className={BIZ.cardTitle}>
-          <BarChart3 size={16} className="text-[#E8672A]" aria-hidden />
+          <BarChart3 size={16} className="text-[#0066CC]" aria-hidden />
           {title}
         </h2>
         <p className="mt-0.5 text-[12.5px] text-[#52525B]">
@@ -127,12 +127,12 @@ export function StatsSection({
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={`${BIZ.card} p-5`}>
           <h2 className={BIZ.cardTitle}>
-            <Link2 size={16} className="text-[#E8672A]" aria-hidden />
+            <Link2 size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.stats.sourcesTitle')}
           </h2>
           <ul className="mt-4 flex flex-col gap-3">
             {[
-              { label: t('biz.stats.sourceAppLong'), value: app, color: 'bg-[#E8672A]' },
+              { label: t('biz.stats.sourceAppLong'), value: app, color: 'bg-[#0066CC]' },
               { label: t('biz.stats.sourceLinkLong'), value: link, color: 'bg-[#2E8B57]' },
             ].map((row) => {
               const pct = total ? Math.round((row.value / total) * 100) : 0
@@ -158,7 +158,7 @@ export function StatsSection({
 
         <section className={`${BIZ.card} p-5`}>
           <h2 className={BIZ.cardTitle}>
-            <CalendarDays size={16} className="text-[#E8672A]" aria-hidden />
+            <CalendarDays size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.stats.weekdayTitle')}
           </h2>
           <div className="mt-4 flex h-[120px] items-end gap-2" role="img" aria-label={t('biz.stats.weekdayTitle')}>
@@ -166,7 +166,7 @@ export function StatsSection({
               <div key={day} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
                 <span className="text-[11px] tabular-nums text-[#52525B]">{weekdays[i] || ''}</span>
                 <div
-                  className={`w-full rounded-t-md ${i === bestIndex ? 'bg-[#E8672A]' : 'bg-[var(--biz-empty-bar)]'}`}
+                  className={`w-full rounded-t-md ${i === bestIndex ? 'bg-[#0066CC]' : 'bg-[var(--biz-empty-bar)]'}`}
                   style={{ height: `${Math.max(4, (weekdays[i] / weekdayMax) * 80)}px` }}
                 />
                 <span className={`text-[11px] ${i === bestIndex ? 'font-semibold text-[#18181B]' : 'text-[#52525B]'}`}>{t(`biz.days.short.${day}`)}</span>
@@ -184,7 +184,7 @@ export function StatsSection({
       <section className={`${BIZ.card} p-5`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className={BIZ.cardTitle}>
-            <Star size={16} className="text-[#E8672A]" aria-hidden />
+            <Star size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.stats.starsTitle')}
           </h2>
           {stats.average != null && (

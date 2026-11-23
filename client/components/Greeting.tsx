@@ -99,8 +99,8 @@ export function Greeting({
       animate={{ opacity: 1, y: 0 }}
       transition={motionTransition(!!reduced, motionTokens.duration.fast)}
     >
-      <p className="flex items-center gap-2 font-display text-[26px] font-semibold tracking-tight text-[#18181B] dark:text-[#FBF3E7] md:text-[30px]">
-        <Icon size={22} className="shrink-0 text-[#E8672A]" aria-hidden />
+      <p className="flex items-center gap-2 font-display text-[26px] font-semibold tracking-tight text-[#18181B] dark:text-[#EEF3F9] md:text-[30px]">
+        <Icon size={22} className="shrink-0 text-[#0066CC]" aria-hidden />
         <span>{title}</span>
       </p>
       <p className="mt-1 min-h-[20px] text-[13.5px] text-[#52525B] dark:text-white/55">

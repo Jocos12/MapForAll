@@ -113,7 +113,7 @@ function CompletionCard({ data, jump, style }: { data: OwnerDashboard; jump: (an
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="min-w-0 flex-1">
           <h2 id="completion-title" className={BIZ.cardTitle}>
-            {complete ? <CheckCircle2 size={16} className="text-[#2E8B57]" aria-hidden /> : <Gauge size={16} className="text-[#E8672A]" aria-hidden />}
+            {complete ? <CheckCircle2 size={16} className="text-[#2E8B57]" aria-hidden /> : <Gauge size={16} className="text-[#0066CC]" aria-hidden />}
             {t('biz.completion.title')}
           </h2>
           <p className="mt-0.5 text-[12.5px] text-[#52525B]">
@@ -153,7 +153,7 @@ function CompletionCard({ data, jump, style }: { data: OwnerDashboard; jump: (an
       </div>
       {next && (
         <p className="mt-2 text-[12px] text-[#52525B]">
-          {t('biz.completion.next')} <button type="button" onClick={() => jump(next.target)} className={`font-semibold text-[#C2410C] underline-offset-2 hover:underline ${BIZ.focus}`}>{label(next)}</button>
+          {t('biz.completion.next')} <button type="button" onClick={() => jump(next.target)} className={`font-semibold text-[#0052A3] underline-offset-2 hover:underline ${BIZ.focus}`}>{label(next)}</button>
         </p>
       )}
     </section>
@@ -170,11 +170,11 @@ function TodoCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; jum
     <section className={`${BIZ.card} flex animate-fade-up flex-col gap-3 p-5`} style={style} aria-labelledby="todo-title">
       <div className="flex items-center justify-between gap-2">
         <h2 id="todo-title" className={BIZ.cardTitle}>
-          <ListChecks size={16} className="text-[#E8672A]" aria-hidden />
+          <ListChecks size={16} className="text-[#0066CC]" aria-hidden />
           {t('biz.overview.todo')}
         </h2>
         {tasks.length > 0 && (
-          <span className="rounded-full bg-[#FDE8DC] px-2 py-0.5 text-[11.5px] font-semibold text-[#9A3412]">
+          <span className="rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[11.5px] font-semibold text-[#003F7F]">
             {t('biz.todo.count').replace('{n}', String(tasks.length))}
           </span>
         )}
@@ -198,12 +198,12 @@ function TodoCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; jum
                   type="button"
                   onClick={task.run}
                   className={`group flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
-                    task.urgent ? 'border-red-200 bg-red-50/60 hover:border-red-300' : 'border-[#E4E4E7] hover:border-[#E8672A]'
+                    task.urgent ? 'border-red-200 bg-red-50/60 hover:border-red-300' : 'border-[#E4E4E7] hover:border-[#0066CC]'
                   } ${BIZ.focus}`}
                 >
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                      task.urgent ? 'bg-red-100 text-[#B91C1C]' : 'bg-[#FDE8DC] text-[#C2410C]'
+                      task.urgent ? 'bg-red-100 text-[#B91C1C]' : 'bg-[#E3EEFB] text-[#0052A3]'
                     }`}
                     aria-hidden
                   >
@@ -229,7 +229,7 @@ function TodoCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; jum
         className={`mt-auto flex items-center justify-between gap-2 rounded-xl bg-[#F7F7F8] px-3 py-2.5 text-left text-[12.5px] transition-colors hover:bg-[#F1F1F3] ${BIZ.focus}`}
       >
         <span className="font-medium text-[#18181B]">{t('biz.todo.fullList')}</span>
-        <span className="flex items-center gap-1 font-semibold text-[#C2410C]">
+        <span className="flex items-center gap-1 font-semibold text-[#0052A3]">
           {more > 0 && t('biz.todo.more').replace('{n}', String(more))}
           <ArrowRight size={13} aria-hidden />
         </span>
@@ -254,11 +254,11 @@ function ImpactCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; j
 
   return (
     <section
-      className="relative animate-fade-up overflow-hidden rounded-2xl bg-[#1A1614] p-6 text-white sm:p-7"
+      className="relative animate-fade-up overflow-hidden rounded-2xl bg-[#08122B] p-6 text-white sm:p-7"
       style={style}
       aria-labelledby="impact-title"
     >
-      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#E8672A]/25 blur-3xl" aria-hidden />
+      <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[#0066CC]/25 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-[#2E8B57]/25 blur-3xl" aria-hidden />
       <div className="relative grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <div>
@@ -268,17 +268,17 @@ function ImpactCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; j
           </p>
           <h2 className="mt-2 font-display text-[22px] font-semibold leading-snug sm:text-[26px]">{t('biz.impact.headline')}</h2>
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold ${local ? 'bg-[#E8672A] text-[#1A1614]' : 'bg-white/10 text-[#D6D3D1]'}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold ${local ? 'bg-[#0066CC] text-[#08122B]' : 'bg-white/10 text-[#D3DBE6]'}`}>
               <Store size={14} aria-hidden />{t('badges.local')}
             </span>
             <span aria-hidden className="text-[#A8A29E]">+</span>
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold ${accessible ? 'bg-[#2E8B57] text-white' : 'bg-white/10 text-[#D6D3D1]'}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold ${accessible ? 'bg-[#2E8B57] text-white' : 'bg-white/10 text-[#D3DBE6]'}`}>
               <Accessibility size={14} aria-hidden />{t('badges.accessible')}
             </span>
           </div>
-          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-[#D6D3D1]">{t('biz.impact.how')}</p>
+          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-[#D3DBE6]">{t('biz.impact.how')}</p>
           {!accessible && (
-            <button type="button" onClick={() => jump('biz-access')} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FFB38A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8672A]">
+            <button type="button" onClick={() => jump('biz-access')} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FFB38A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
               {t('biz.impact.addAccess')}<ArrowRight size={14} aria-hidden />
             </button>
           )}
@@ -295,7 +295,7 @@ function ImpactCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; j
           ) : (
             <>
               <p className="text-[15px] font-semibold text-white">{t('biz.impact.emptyTitle')}</p>
-              <p className="mt-1.5 text-[13px] leading-relaxed text-[#D6D3D1]">{t('biz.impact.emptyBody')}</p>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-[#D3DBE6]">{t('biz.impact.emptyBody')}</p>
             </>
           )}
           <dl className="mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-4 text-center">
@@ -307,10 +307,10 @@ function ImpactCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; j
               <div key={text}>
                 <dt className="sr-only">{text}</dt>
                 <dd>
-                  <button type="button" onClick={() => go(to)} className="w-full rounded-lg px-1 py-1 transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E8672A]">
+                  <button type="button" onClick={() => go(to)} className="w-full rounded-lg px-1 py-1 transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
                     <Icon size={14} className="mx-auto text-[#FFB38A]" aria-hidden />
                     <span className="mt-1 block text-[18px] font-semibold tabular-nums text-white">{value}</span>
-                    <span className="block text-[11px] leading-tight text-[#D6D3D1]" aria-hidden>{text}</span>
+                    <span className="block text-[11px] leading-tight text-[#D3DBE6]" aria-hidden>{text}</span>
                   </button>
                 </dd>
               </div>
@@ -381,7 +381,7 @@ function AttendanceStrip({ placeId }: { placeId: string }) {
   return (
     <section className={`${BIZ.card} p-4 sm:p-5`} aria-labelledby="attendance-title">
       <h2 id="attendance-title" className={BIZ.cardTitle}>
-        <Users size={16} className="text-[#E8672A]" aria-hidden />
+        <Users size={16} className="text-[#0066CC]" aria-hidden />
         {t('biz.overview.attendance')}
       </h2>
       {state === 'load' && <p className="mt-2 text-[13px] text-[#52525B]">{t('biz.loading')}</p>}
@@ -418,7 +418,7 @@ export function OverviewSection({ data, go, jump }: { data: OwnerDashboard; go: 
         <button
           type="button"
           onClick={() => jump('biz-photos')}
-          className="rounded-xl border border-[#E8672A]/40 bg-[#FDE8DC] px-4 py-3 text-left text-[13px] font-medium text-[#9A3412]"
+          className="rounded-xl border border-[#0066CC]/40 bg-[#E3EEFB] px-4 py-3 text-left text-[13px] font-medium text-[#003F7F]"
         >
           {t('biz.checklist.items.photos').replace('{n}', '3')} This listing has no photo yet.
         </button>
@@ -430,7 +430,7 @@ export function OverviewSection({ data, go, jump }: { data: OwnerDashboard; go: 
         <section className={`${BIZ.card} animate-fade-up p-5 lg:col-span-2`} style={at(5)}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className={BIZ.cardTitle}>
-              <BarChart3 size={16} className="text-[#E8672A]" aria-hidden />
+              <BarChart3 size={16} className="text-[#0066CC]" aria-hidden />
               {t('biz.charts.views30')}
             </h2>
             <div className="flex gap-1">
@@ -439,7 +439,7 @@ export function OverviewSection({ data, go, jump }: { data: OwnerDashboard; go: 
                   key={days}
                   type="button"
                   onClick={() => setSpan(days)}
-                  className={`min-h-11 rounded-full px-3 text-[12.5px] font-semibold ${span === days ? 'bg-[#E8672A] text-white' : 'text-[#52525B]'} ${BIZ.focus}`}
+                  className={`min-h-11 rounded-full px-3 text-[12.5px] font-semibold ${span === days ? 'bg-[#0066CC] text-white' : 'text-[#52525B]'} ${BIZ.focus}`}
                 >
                   {t('biz.stats.days').replace('{n}', String(days))}
                 </button>
@@ -470,7 +470,7 @@ export function OverviewSection({ data, go, jump }: { data: OwnerDashboard; go: 
       <div className="grid gap-5 lg:grid-cols-3">
         <section className={`${BIZ.card} animate-fade-up p-5 lg:col-span-2`} style={at(7)}>
           <h2 className={BIZ.cardTitle}>
-            <Star size={16} className="text-[#E8672A]" aria-hidden />
+            <Star size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.stats.starsTitle')}
           </h2>
           <div className="mt-4">

@@ -126,7 +126,7 @@ export function AddPlaceSheet({
       <form onSubmit={submit} className="flex flex-col gap-3">
         <label className="text-[12px] text-[var(--text-secondary)]">
           {t('add.name')}
-          <input required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 text-[14px] text-[var(--text-primary)] outline-none focus:border-[#F56A00]" />
+          <input required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 text-[14px] text-[var(--text-primary)] outline-none focus:border-[#0A84FF]" />
         </label>
         <label className="text-[12px] text-[var(--text-secondary)]">
           {t('add.category')}
@@ -140,7 +140,7 @@ export function AddPlaceSheet({
           <span className="text-[var(--text-secondary)]">{t('add.lat')} {lat || '—'}</span>
           <span className="text-[var(--text-secondary)]">{t('add.lng')} {lng || '—'}</span>
         </div>
-        <button type="button" onClick={onUseLocation} className="self-start rounded-full border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--text-primary)] hover:border-[#F56A00]/45">
+        <button type="button" onClick={onUseLocation} className="self-start rounded-full border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--text-primary)] hover:border-[#0A84FF]/45">
           {t('add.useLocation')}
         </button>
         <p className="text-[11px] text-[var(--text-secondary)]">{t('add.tap')}</p>
@@ -172,7 +172,7 @@ export function AddPlaceSheet({
         {photoError && <p className="text-[12px] text-red-500">{photoError}</p>}
         {error && <p className="text-[12px] text-red-500">{error}</p>}
         {message && <p className="text-[13px] font-medium text-[#0F6E56]">{message}</p>}
-        <button type="submit" disabled={busy || !lat || !lng} className="rounded-full bg-[#F56A00] px-4 py-2 text-[13px] font-medium text-white hover:bg-terracotta disabled:opacity-40">
+        <button type="submit" disabled={busy || !lat || !lng} className="rounded-full bg-[#0A84FF] px-4 py-2 text-[13px] font-medium text-white hover:bg-terracotta disabled:opacity-40">
           {busy ? t('add.submitting') : t('add.submit')}
         </button>
       </form>

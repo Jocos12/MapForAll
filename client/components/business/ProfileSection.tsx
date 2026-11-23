@@ -118,7 +118,7 @@ function IdentityCard({ account, onSaved }: { account: OwnerAccount; onSaved: (n
   return (
     <section className={`${BIZ.card} animate-fade-up p-5 lg:col-span-2`} aria-labelledby="profile-identity">
       <h2 id="profile-identity" className={BIZ.cardTitle}>
-        <UserRound size={16} className="text-[#E8672A]" aria-hidden />
+        <UserRound size={16} className="text-[#0066CC]" aria-hidden />
         {t('biz.profile.identity')}
       </h2>
 
@@ -157,7 +157,7 @@ function IdentityCard({ account, onSaved }: { account: OwnerAccount; onSaved: (n
 
         <form onSubmit={submit} className="grid min-w-0 flex-1 gap-4 sm:grid-cols-2" noValidate>
           <div className="sm:col-span-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#FDE8DC] px-3 py-1.5 text-[12.5px] font-semibold text-[#9A3412]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#E3EEFB] px-3 py-1.5 text-[12.5px] font-semibold text-[#003F7F]">
               <ShieldCheck size={14} aria-hidden />
               {t('biz.profile.roleLabel')} {t(`biz.profile.roles.${roleKey}`)}
             </span>
@@ -240,7 +240,7 @@ function PasswordCard({ hasPassword }: { hasPassword: boolean }) {
   return (
     <section className={`${BIZ.card} animate-fade-up p-5`} style={{ animationDelay: '60ms' }} aria-labelledby="profile-password">
       <h2 id="profile-password" className={BIZ.cardTitle}>
-        <KeyRound size={16} className="text-[#E8672A]" aria-hidden />
+        <KeyRound size={16} className="text-[#0066CC]" aria-hidden />
         {t('biz.profile.password')}
       </h2>
       {!hasPassword ? (
@@ -309,7 +309,7 @@ export function ProfileSection({ account, places, activeId, onAccount, onOpenPla
 
       <section className={`${BIZ.card} animate-fade-up p-5 lg:col-span-2`} style={{ animationDelay: '120ms' }} aria-labelledby="profile-places">
         <h2 id="profile-places" className={BIZ.cardTitle}>
-          <Store size={16} className="text-[#E8672A]" aria-hidden />
+          <Store size={16} className="text-[#0066CC]" aria-hidden />
           {t('biz.profile.places')}
           <span className="ml-auto text-[12px] font-normal text-[#52525B]">{places.length}/5</span>
         </h2>
@@ -335,7 +335,7 @@ export function ProfileSection({ account, places, activeId, onAccount, onOpenPla
                         {active && <> · {t('biz.profile.current')}</>}
                       </span>
                     </span>
-                    <span className="text-[12.5px] font-semibold text-[#C2410C] opacity-80 group-hover:opacity-100">{t('biz.profile.open')}</span>
+                    <span className="text-[12.5px] font-semibold text-[#0052A3] opacity-80 group-hover:opacity-100">{t('biz.profile.open')}</span>
                     <ChevronRight size={16} className="text-[#71717A] transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </button>
                 </li>
@@ -352,7 +352,7 @@ export function ProfileSection({ account, places, activeId, onAccount, onOpenPla
 
       <section className={`${BIZ.card} animate-fade-up p-5`} style={{ animationDelay: '180ms' }} aria-labelledby="profile-session">
         <h2 id="profile-session" className={BIZ.cardTitle}>
-          <LogOut size={16} className="text-[#E8672A]" aria-hidden />
+          <LogOut size={16} className="text-[#0066CC]" aria-hidden />
           {t('biz.profile.session')}
         </h2>
         <p className="mt-1 text-[12.5px] text-[#52525B]">{t('biz.profile.sessionHint')}</p>

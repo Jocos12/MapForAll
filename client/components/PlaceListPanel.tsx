@@ -35,7 +35,7 @@ export function PlaceListPanel({ places, activeIndex, onSelect, onShowDetails, o
   return (
     <div className="flex min-h-0 flex-1 flex-col border-t border-border bg-surface/80 backdrop-blur-sm">
       <div className="shrink-0 px-3 py-2.5">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F56A00]/10 px-3 py-1 text-[11px] font-medium tracking-wide text-[#F56A00] dark:bg-[#F56A00]/15 dark:text-[#FF8C2F]">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A84FF]/10 px-3 py-1 text-[11px] font-medium tracking-wide text-[#0A84FF] dark:bg-[#0A84FF]/15 dark:text-[#3D9BFF]">
           <MapPin className="h-3 w-3" />
           Places · {unique.length}
         </span>
@@ -60,14 +60,14 @@ export function PlaceListPanel({ places, activeIndex, onSelect, onShowDetails, o
                 <div
                   className={`w-full overflow-hidden rounded-2xl border text-left transition-all duration-200 motion-reduce:transition-none motion-reduce:transform-none ${
                     isActive
-                      ? 'border-[#F56A00]/60 bg-[#F56A00]/[0.06] shadow-[0_6px_20px_rgba(245,106,0,0.16)] ring-1 ring-[#F56A00]/50 dark:bg-[#F56A00]/10'
-                      : 'border-border bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.06)] [@media(hover:hover)]:hover:-translate-y-0.5 hover:border-[#F56A00]/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.6)]'
+                      ? 'border-[#0A84FF]/60 bg-[#0A84FF]/[0.06] shadow-[0_6px_20px_rgba(10,132,255,0.16)] ring-1 ring-[#0A84FF]/50 dark:bg-[#0A84FF]/10'
+                      : 'border-border bg-surface shadow-[0_2px_12px_rgba(0,0,0,0.06)] [@media(hover:hover)]:hover:-translate-y-0.5 hover:border-[#0A84FF]/40 hover:shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_2px_12px_rgba(0,0,0,0.5)] dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.6)]'
                   }`}
                 >
                   <button type="button" onClick={() => onSelect(i)} className="block w-full text-left">
                     <PlaceCardPhoto place={place} />
                     <div className="px-3 py-2.5">
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-[#F56A00] dark:text-[#FF8C2F]">
+                      <span className="font-mono text-[9px] uppercase tracking-wider text-[#0A84FF] dark:text-[#3D9BFF]">
                         {i + 1}
                       </span>
                       <p className="mt-0.5 text-[14px] font-medium leading-snug tracking-tight text-text">{place.name}</p>
@@ -94,7 +94,7 @@ export function PlaceListPanel({ places, activeIndex, onSelect, onShowDetails, o
                     <button
                       type="button"
                       onClick={() => onShowDetails(place)}
-                      className="rounded-full bg-[#F56A00]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#F56A00] transition-colors hover:bg-[#F56A00]/20 dark:bg-[#F56A00]/15 dark:text-[#FF8C2F] dark:hover:bg-[#F56A00]/25"
+                      className="rounded-full bg-[#0A84FF]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#0A84FF] transition-colors hover:bg-[#0A84FF]/20 dark:bg-[#0A84FF]/15 dark:text-[#3D9BFF] dark:hover:bg-[#0A84FF]/25"
                     >
                       Details
                     </button>
@@ -103,7 +103,7 @@ export function PlaceListPanel({ places, activeIndex, onSelect, onShowDetails, o
                         type="button"
                         onClick={(e) => { e.stopPropagation(); onRouteFromMe(i) }}
                         title="Route from my location"
-                        className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-[10px] font-medium uppercase tracking-wide text-text2 transition-colors hover:border-[#F56A00]/40 hover:text-[#F56A00]"
+                        className="inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-[10px] font-medium uppercase tracking-wide text-text2 transition-colors hover:border-[#0A84FF]/40 hover:text-[#0A84FF]"
                       >
                         <Navigation className="h-3 w-3" />
                         Route
@@ -116,8 +116,8 @@ export function PlaceListPanel({ places, activeIndex, onSelect, onShowDetails, o
                         title={savedIds?.has(place.place_id) ? 'Remove from saved' : 'Save place'}
                         className={`rounded-full p-1.5 transition-colors ${
                           savedIds?.has(place.place_id)
-                            ? 'text-[#F56A00] hover:text-[#D45400] dark:text-[#FF8C2F]'
-                            : 'text-text3 hover:text-[#F56A00]'
+                            ? 'text-[#0A84FF] hover:text-[#D45400] dark:text-[#3D9BFF]'
+                            : 'text-text3 hover:text-[#0A84FF]'
                         }`}
                       >
                         <Bookmark className={`h-3.5 w-3.5 ${savedIds?.has(place.place_id) ? 'fill-current' : ''}`} />
@@ -126,7 +126,7 @@ export function PlaceListPanel({ places, activeIndex, onSelect, onShowDetails, o
                     <MapsChooser
                       place={place}
                       onViewInApp={onFocusPlace}
-                      buttonClassName="ml-auto inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-[10px] font-medium uppercase tracking-wide text-text2 transition-colors hover:border-[#F56A00]/40 hover:text-[#F56A00]"
+                      buttonClassName="ml-auto inline-flex items-center gap-1 rounded-full border border-border px-3 py-1 text-[10px] font-medium uppercase tracking-wide text-text2 transition-colors hover:border-[#0A84FF]/40 hover:text-[#0A84FF]"
                     />
                   </div>
                 </div>

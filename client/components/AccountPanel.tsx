@@ -53,10 +53,10 @@ function formatDate(iso: string | null, lang: Lang, fallback: string): string {
 }
 
 function roleBadgeClass(role: string): string {
-  if (role === 'admin') return 'bg-[#E8672A]/15 text-[#E8672A]'
+  if (role === 'admin') return 'bg-[#0066CC]/15 text-[#0066CC]'
   if (role === 'moderator') return 'bg-[#854D0E]/15 text-[#854D0E]'
   if (role === 'business_owner') return 'bg-[#1F8A5B]/15 text-[#1F8A5B]'
-  return 'bg-black/5 text-[#6E5B50] dark:bg-white/10 dark:text-white/70'
+  return 'bg-black/5 text-[#33435F] dark:bg-white/10 dark:text-white/70'
 }
 
 export function AccountPanel({
@@ -257,7 +257,7 @@ export function AccountPanel({
             <button
               type="button"
               onClick={() => void load()}
-              className={`mt-3 rounded-full bg-[#E8672A] px-3 py-1.5 text-[12px] font-medium text-white ${focusRing}`}
+              className={`mt-3 rounded-full bg-[#0066CC] px-3 py-1.5 text-[12px] font-medium text-white ${focusRing}`}
             >
               {t('accountPanel.retry')}
             </button>
@@ -271,7 +271,7 @@ export function AccountPanel({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={user.avatarUrl} alt="" className="h-14 w-14 rounded-full object-cover ring-2 ring-white dark:ring-[#3A322C]" />
               ) : (
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#FF8C2F] to-[#E8672A] text-[18px] font-semibold text-white">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#3D9BFF] to-[#0066CC] text-[18px] font-semibold text-white">
                   {(user.name?.trim()?.[0] ?? user.email?.[0] ?? 'U').toUpperCase()}
                 </span>
               )}
@@ -341,18 +341,18 @@ export function AccountPanel({
                 {roles.includes('business_owner') && (
                   <Link
                     href="/business/dashboard"
-                    className={`flex items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2.5 text-[13px] font-medium hover:border-[#E8672A]/40 hover:bg-[#E8672A]/5 ${focusRing}`}
+                    className={`flex items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2.5 text-[13px] font-medium hover:border-[#0066CC]/40 hover:bg-[#0066CC]/5 ${focusRing}`}
                   >
-                    <Store className="h-4 w-4 text-[#E8672A]" />
+                    <Store className="h-4 w-4 text-[#0066CC]" />
                     {t('accountPanel.linkBusiness')}
                   </Link>
                 )}
                 {(roles.includes('admin') || roles.includes('moderator') || user.admin) && (
                   <Link
                     href="/admin/dashboard"
-                    className={`flex items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2.5 text-[13px] font-medium hover:border-[#E8672A]/40 hover:bg-[#E8672A]/5 ${focusRing}`}
+                    className={`flex items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2.5 text-[13px] font-medium hover:border-[#0066CC]/40 hover:bg-[#0066CC]/5 ${focusRing}`}
                   >
-                    <LayoutDashboard className="h-4 w-4 text-[#E8672A]" />
+                    <LayoutDashboard className="h-4 w-4 text-[#0066CC]" />
                     {t('accountPanel.linkAdmin')}
                   </Link>
                 )}
@@ -367,7 +367,7 @@ export function AccountPanel({
                 onClick={() => { setFlash(''); setView('edit') }}
                 className={`flex w-full items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2.5 text-left text-[13px] font-medium hover:bg-black/[0.03] dark:hover:bg-white/5 ${focusRing}`}
               >
-                <UserRound className="h-4 w-4 text-[#E8672A]" />
+                <UserRound className="h-4 w-4 text-[#0066CC]" />
                 {t('accountPanel.editProfile')}
               </button>
               {user.hasPassword && (
@@ -376,7 +376,7 @@ export function AccountPanel({
                   onClick={() => { setFlash(''); setView('password') }}
                   className={`flex w-full items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2.5 text-left text-[13px] font-medium hover:bg-black/[0.03] dark:hover:bg-white/5 ${focusRing}`}
                 >
-                  <KeyRound className="h-4 w-4 text-[#E8672A]" />
+                  <KeyRound className="h-4 w-4 text-[#0066CC]" />
                   {t('accountPanel.changePassword')}
                 </button>
               )}
@@ -386,7 +386,7 @@ export function AccountPanel({
                 onClick={() => void revokeOthers()}
                 className={`flex w-full items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2.5 text-left text-[13px] font-medium hover:bg-black/[0.03] disabled:opacity-60 dark:hover:bg-white/5 ${focusRing}`}
               >
-                <Shield className="h-4 w-4 text-[#E8672A]" />
+                <Shield className="h-4 w-4 text-[#0066CC]" />
                 {t('accountPanel.revokeOthers')}
               </button>
               <button
@@ -408,7 +408,7 @@ export function AccountPanel({
               <input
                 value={editName}
                 onChange={(e) => setEditName(e.target.value)}
-                className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#E8672A]"
+                className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#0066CC]"
               />
             </label>
             <label className="block text-[13px]">
@@ -416,7 +416,7 @@ export function AccountPanel({
               <select
                 value={editLang}
                 onChange={(e) => setEditLang(e.target.value as Lang)}
-                className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#E8672A]"
+                className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#0066CC]"
               >
                 <option value="fr">FR</option>
                 <option value="en">EN</option>
@@ -428,7 +428,7 @@ export function AccountPanel({
               <button type="button" onClick={() => setView('details')} className={`rounded-full border border-[var(--border)] px-4 py-2 text-[13px] ${focusRing}`}>
                 {t('accountPanel.cancel')}
               </button>
-              <button type="button" disabled={busy} onClick={() => void saveProfile()} className={`rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60 ${focusRing}`}>
+              <button type="button" disabled={busy} onClick={() => void saveProfile()} className={`rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60 ${focusRing}`}>
                 {t('accountPanel.save')}
               </button>
             </div>
@@ -439,22 +439,22 @@ export function AccountPanel({
           <div className="space-y-3">
             <label className="block text-[13px]">
               <span className="mb-1 block text-[var(--text-secondary)]">{t('accountPanel.fields.currentPassword')}</span>
-              <input type="password" autoComplete="current-password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#E8672A]" />
+              <input type="password" autoComplete="current-password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#0066CC]" />
             </label>
             <label className="block text-[13px]">
               <span className="mb-1 block text-[var(--text-secondary)]">{t('accountPanel.fields.newPassword')}</span>
-              <input type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#E8672A]" />
+              <input type="password" autoComplete="new-password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#0066CC]" />
             </label>
             <label className="block text-[13px]">
               <span className="mb-1 block text-[var(--text-secondary)]">{t('accountPanel.fields.confirmPassword')}</span>
-              <input type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#E8672A]" />
+              <input type="password" autoComplete="new-password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 outline-none focus:border-[#0066CC]" />
             </label>
             {flash && <p className="text-[12px] text-red-600">{flash}</p>}
             <div className="flex gap-2 pt-1">
               <button type="button" onClick={() => setView('details')} className={`rounded-full border border-[var(--border)] px-4 py-2 text-[13px] ${focusRing}`}>
                 {t('accountPanel.cancel')}
               </button>
-              <button type="button" disabled={busy} onClick={() => void savePassword()} className={`rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60 ${focusRing}`}>
+              <button type="button" disabled={busy} onClick={() => void savePassword()} className={`rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60 ${focusRing}`}>
                 {t('accountPanel.save')}
               </button>
             </div>

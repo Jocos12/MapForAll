@@ -256,13 +256,13 @@ export default function AdminUsersPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-[26px] font-semibold tracking-tight">{t('admin.nav.users')}</h1>
-          <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.users.subtitle')}</p>
+          <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.users.subtitle')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={exportCsv} className="inline-flex items-center gap-2 rounded-full border border-black/10 px-4 py-2 text-[13px] dark:border-white/15">
             <Download size={16} /> {t('admin.users.export')}
           </button>
-          <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white">
+          <button type="button" onClick={openCreate} className="inline-flex items-center gap-2 rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white">
             <Plus size={16} /> {t('admin.users.create')}
           </button>
         </div>
@@ -312,7 +312,7 @@ export default function AdminUsersPage() {
       {error && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[13px]" role="alert">
           <p>{error === 'timeout' ? t('admin.users.loadTimeout') : t('admin.shell.loadError')}</p>
-          <button type="button" onClick={() => void reload()} className="rounded-full bg-[#E8672A] px-3 py-1.5 text-[12px] font-medium text-white">
+          <button type="button" onClick={() => void reload()} className="rounded-full bg-[#0066CC] px-3 py-1.5 text-[12px] font-medium text-white">
             {t('admin.users.retry')}
           </button>
         </div>
@@ -331,7 +331,7 @@ export default function AdminUsersPage() {
             <EmptyState
               title={t('admin.users.empty')}
               action={
-                <button type="button" onClick={openCreate} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] text-white">
+                <button type="button" onClick={openCreate} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] text-white">
                   {t('admin.users.create')}
                 </button>
               }
@@ -340,7 +340,7 @@ export default function AdminUsersPage() {
           {!loading && items.length > 0 && (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[880px] text-left text-[13px]">
-                <thead className="border-b border-black/5 bg-black/[0.02] text-[11px] uppercase tracking-wide text-[#6E5B50] dark:border-white/10">
+                <thead className="border-b border-black/5 bg-black/[0.02] text-[11px] uppercase tracking-wide text-[#33435F] dark:border-white/10">
                   <tr>
                     <th className="px-3 py-2">{t('admin.users.colUser')}</th>
                     <th className="px-3 py-2">{t('admin.users.colRole')}</th>
@@ -362,7 +362,7 @@ export default function AdminUsersPage() {
                           <Avatar src={row.avatar_url} name={row.name ?? row.email} seed={row.user_id} size="sm" />
                           <div>
                             <div className="font-medium">{row.name ?? '—'}</div>
-                            <div className="text-[12px] text-[#6E5B50] dark:text-white/50">{row.email}</div>
+                            <div className="text-[12px] text-[#33435F] dark:text-white/50">{row.email}</div>
                           </div>
                         </div>
                       </td>
@@ -378,9 +378,9 @@ export default function AdminUsersPage() {
                       <td className="px-3 py-2">{fmtDate(row.created_at, lang)}</td>
                       <td className="px-3 py-2">{fmtDate(row.last_active_at, lang)}</td>
                       <td className="px-3 py-2">
-                        <div className="flex items-center gap-3 text-[12px] text-[#6E5B50] dark:text-white/55">
+                        <div className="flex items-center gap-3 text-[12px] text-[#33435F] dark:text-white/55">
                           <span className="inline-flex items-center gap-1" title={t('admin.users.contribPlaces')}>
-                            <MapPin size={13} className="text-[#E8672A]" /> {row.places_added}
+                            <MapPin size={13} className="text-[#0066CC]" /> {row.places_added}
                           </span>
                           <span className="inline-flex items-center gap-1" title={t('admin.users.contribReports')}>
                             <Flag size={13} className="text-amber-600" /> {row.reports_count}
@@ -421,11 +421,11 @@ export default function AdminUsersPage() {
         <aside className="rounded-2xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-white/5">
           {!selectedId && (
             <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
-              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E8672A]/12 text-[#E8672A]">
+              <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0066CC]/12 text-[#0066CC]">
                 <UserRound size={28} strokeWidth={1.75} />
               </span>
               <p className="text-[14px] font-medium">{t('admin.users.selectTitle')}</p>
-              <p className="mt-1 max-w-[220px] text-[12px] text-[#6E5B50] dark:text-white/50">{t('admin.users.selectRow')}</p>
+              <p className="mt-1 max-w-[220px] text-[12px] text-[#33435F] dark:text-white/50">{t('admin.users.selectRow')}</p>
             </div>
           )}
           {selectedId && !detail && <Skeleton className="h-40 w-full rounded-xl" />}
@@ -435,7 +435,7 @@ export default function AdminUsersPage() {
                 <Avatar src={detail.avatar_url} name={detail.name ?? detail.email} seed={detail.user_id} size="lg" />
                 <div className="min-w-0">
                   <h2 className="font-display text-lg font-semibold leading-tight">{detail.name ?? detail.email}</h2>
-                  <p className="truncate text-[12px] text-[#6E5B50] dark:text-white/50">{detail.email}</p>
+                  <p className="truncate text-[12px] text-[#33435F] dark:text-white/50">{detail.email}</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     <RoleBadge role={detail.role} label={t(`admin.users.role_${detail.role}` as 'admin.users.role_client')} />
                     <UserStatusBadge
@@ -448,21 +448,21 @@ export default function AdminUsersPage() {
 
               <dl className="grid grid-cols-2 gap-2 rounded-xl bg-black/[0.02] p-3 text-[12px] dark:bg-white/[0.03]">
                 <div>
-                  <dt className="text-[#6E5B50] dark:text-white/45">{t('admin.users.colCreated')}</dt>
+                  <dt className="text-[#33435F] dark:text-white/45">{t('admin.users.colCreated')}</dt>
                   <dd className="mt-0.5 font-medium">{fmtDate(detail.created_at, lang)}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#6E5B50] dark:text-white/45">{t('admin.users.lastLogin')}</dt>
+                  <dt className="text-[#33435F] dark:text-white/45">{t('admin.users.lastLogin')}</dt>
                   <dd className="mt-0.5 font-medium">{fmtDate(detail.last_login_at, lang)}</dd>
                 </div>
                 <div className="col-span-2 flex items-center gap-3 pt-1">
-                  <span className="inline-flex items-center gap-1"><MapPin size={13} className="text-[#E8672A]" /> {detail.places_added} {t('admin.users.contribPlaces')}</span>
+                  <span className="inline-flex items-center gap-1"><MapPin size={13} className="text-[#0066CC]" /> {detail.places_added} {t('admin.users.contribPlaces')}</span>
                   <span className="inline-flex items-center gap-1"><Flag size={13} className="text-amber-600" /> {detail.reports_count} {t('admin.users.contribReports')}</span>
                 </div>
               </dl>
 
               <div className="space-y-3">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6E5B50] dark:text-white/45">{t('admin.users.sectionProfile')}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#33435F] dark:text-white/45">{t('admin.users.sectionProfile')}</p>
                 <label className="block text-[12px]">
                   {t('admin.users.fieldName')}
                   <input
@@ -496,13 +496,13 @@ export default function AdminUsersPage() {
                     </button>
                   )}
                 </div>
-                <button type="button" disabled={busy} onClick={() => void saveEdit()} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">
+                <button type="button" disabled={busy} onClick={() => void saveEdit()} className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">
                   <Pencil size={14} /> {busy ? '…' : t('admin.users.save')}
                 </button>
               </div>
 
               <div className="space-y-2 border-t border-black/10 pt-3 dark:border-white/10">
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6E5B50] dark:text-white/45">{t('admin.users.sectionSecurity')}</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#33435F] dark:text-white/45">{t('admin.users.sectionSecurity')}</p>
                 <button type="button" disabled={busy} onClick={() => void runAction('force_logout')} className="inline-flex w-full items-center gap-2 rounded-xl border border-black/10 px-3 py-2 text-[12px] dark:border-white/15 disabled:opacity-60">
                   <LogOut size={14} /> {t('admin.users.forceLogout')}
                 </button>
@@ -512,7 +512,7 @@ export default function AdminUsersPage() {
                 <button type="button" disabled={busy} onClick={() => void runAction('resend_welcome')} className="inline-flex w-full items-center gap-2 rounded-xl border border-black/10 px-3 py-2 text-[12px] dark:border-white/15 disabled:opacity-60">
                   <UserPlus size={14} /> {t('admin.users.resendWelcome')}
                 </button>
-                <p className="pt-1 text-[11px] text-[#6E5B50] dark:text-white/45">
+                <p className="pt-1 text-[11px] text-[#33435F] dark:text-white/45">
                   <Shield size={12} className="mr-1 inline" />
                   {detail.has_password ? t('admin.users.hasPassword') : t('admin.users.noPassword')}
                 </p>
@@ -529,7 +529,7 @@ export default function AdminUsersPage() {
         </aside>
       </div>
 
-      <p className="text-[12px] text-[#6E5B50] dark:text-white/45">
+      <p className="text-[12px] text-[#33435F] dark:text-white/45">
         {loading && !data
           ? t('admin.users.loading')
           : t('admin.users.statsLine')
@@ -540,7 +540,7 @@ export default function AdminUsersPage() {
 
       {createOpen && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-black/10 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-[#1A1614]">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-black/10 bg-white p-5 shadow-xl dark:border-white/10 dark:bg-[#08122B]">
             <h2 className="font-display text-xl font-semibold">{t('admin.users.createTitle')}</h2>
             <div className="mt-4 space-y-3">
               <label className="block text-[12px]">
@@ -568,7 +568,7 @@ export default function AdminUsersPage() {
             </div>
             <div className="mt-5 flex justify-end gap-2">
               <button type="button" onClick={() => setCreateOpen(false)} className="rounded-full px-4 py-2 text-[13px]">{t('admin.users.cancel')}</button>
-              <button type="button" disabled={busy} onClick={() => void submitCreate()} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">{t('admin.users.save')}</button>
+              <button type="button" disabled={busy} onClick={() => void submitCreate()} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white disabled:opacity-60">{t('admin.users.save')}</button>
             </div>
           </div>
         </div>
@@ -576,7 +576,7 @@ export default function AdminUsersPage() {
 
       {confirmDelete && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#1A1614]">
+          <div className="w-full max-w-sm rounded-2xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#08122B]">
             <p className="text-[14px]">{t('admin.users.deleteConfirm')}</p>
             <div className="mt-4 flex justify-end gap-2">
               <button type="button" onClick={() => setConfirmDelete(null)} className="rounded-full px-4 py-2 text-[13px]">{t('admin.users.cancel')}</button>
@@ -592,6 +592,6 @@ export default function AdminUsersPage() {
 function cnRow(selected: boolean) {
   return [
     'cursor-pointer border-b border-black/5 transition-colors dark:border-white/5',
-    selected ? 'bg-[#E8672A]/10' : 'hover:bg-black/[0.02] dark:hover:bg-white/[0.03]',
+    selected ? 'bg-[#0066CC]/10' : 'hover:bg-black/[0.02] dark:hover:bg-white/[0.03]',
   ].join(' ')
 }

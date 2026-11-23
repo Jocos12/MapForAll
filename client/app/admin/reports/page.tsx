@@ -50,7 +50,7 @@ export default function AdminReportsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl font-semibold">{t('admin.nav.reports')}</h1>
-        <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.reports.subtitle')}</p>
+        <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.reports.subtitle')}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -105,7 +105,7 @@ export default function AdminReportsPage() {
 
       <div className="overflow-hidden rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-white/5">
         {loading ? (
-          <p className="p-6 text-[13px] text-[#6E5B50]">{t('admin.moderation.loading')}</p>
+          <p className="p-6 text-[13px] text-[#33435F]">{t('admin.moderation.loading')}</p>
         ) : items.length === 0 ? (
           <EmptyState title={t('admin.reports.empty')} />
         ) : (
@@ -114,12 +114,12 @@ export default function AdminReportsPage() {
               <li key={r.report_id} className="gap-4 px-4 py-4 md:flex md:items-start md:justify-between">
                 <div className="min-w-0 flex-1">
                   <p className="font-medium">{r.place_name}</p>
-                  <p className="mt-1 text-[12px] text-[#6E5B50]">
+                  <p className="mt-1 text-[12px] text-[#33435F]">
                     {r.type} · {r.priority} · {r.status}
                   </p>
                   <p className="mt-2 text-[13px]">{r.comment}</p>
                   {r.reporter_email && (
-                    <p className="mt-1 text-[11px] text-[#6E5B50]">{r.reporter_email}</p>
+                    <p className="mt-1 text-[11px] text-[#33435F]">{r.reporter_email}</p>
                   )}
                 </div>
                 {r.status === 'open' && (
@@ -128,7 +128,7 @@ export default function AdminReportsPage() {
                       type="button"
                       disabled={busy === r.report_id}
                       onClick={() => void act(r.report_id, 'resolve')}
-                      className="rounded-xl bg-[#E8672A] px-3 py-1.5 text-[12px] text-white disabled:opacity-50"
+                      className="rounded-xl bg-[#0066CC] px-3 py-1.5 text-[12px] text-white disabled:opacity-50"
                     >
                       {t('admin.reports.resolve')}
                     </button>

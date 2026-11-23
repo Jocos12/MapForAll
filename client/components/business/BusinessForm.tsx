@@ -312,8 +312,8 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
   const noneDeclared = values.access.declared && !ACCESS_KEYS.some((key) => values.access[key])
   const shownError = localError || error
   const chip = (on: boolean) =>
-    `inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#E8672A] ${
-      on ? 'border-[#E8672A] bg-[#FDE8DC] font-medium text-[#9A3412]' : 'border-[#D4D4D8] bg-white text-[#3F3F46] hover:border-[#A1A1AA]'
+    `inline-flex cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-[13px] transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#0066CC] ${
+      on ? 'border-[#0066CC] bg-[#E3EEFB] font-medium text-[#003F7F]' : 'border-[#D4D4D8] bg-white text-[#3F3F46] hover:border-[#A1A1AA]'
     }`
 
   const showIdentity = !reviewing && (!stepped || step === 0)
@@ -348,22 +348,22 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
                       }
                     }}
                     className={`flex min-w-0 flex-1 flex-col items-center gap-1 rounded-lg px-1 py-1.5 text-center transition-colors ${BIZ.focus} ${
-                      active ? 'bg-[#FDE8DC]' : done ? 'hover:bg-[#FAFAFA]' : 'opacity-60'
+                      active ? 'bg-[#E3EEFB]' : done ? 'hover:bg-[#FAFAFA]' : 'opacity-60'
                     }`}
                   >
                     <span
                       className={`flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-semibold ${
-                        done || active ? 'bg-[#E8672A] text-white' : 'bg-[#F4F4F5] text-[#71717A]'
+                        done || active ? 'bg-[#0066CC] text-white' : 'bg-[#F4F4F5] text-[#71717A]'
                       }`}
                     >
                       {done ? <CheckCircle2 size={16} /> : <Icon size={14} />}
                     </span>
-                    <span className={`hidden truncate text-[11px] font-medium sm:block ${active ? 'text-[#9A3412]' : 'text-[#52525B]'}`}>
+                    <span className={`hidden truncate text-[11px] font-medium sm:block ${active ? 'text-[#003F7F]' : 'text-[#52525B]'}`}>
                       {t(s.titleKey)}
                     </span>
                   </button>
                   {i < CREATE_STEPS.length - 1 && (
-                    <span className={`hidden h-0.5 w-3 shrink-0 rounded-full sm:block ${i < step ? 'bg-[#E8672A]' : 'bg-[#E4E4E7]'}`} aria-hidden />
+                    <span className={`hidden h-0.5 w-3 shrink-0 rounded-full sm:block ${i < step ? 'bg-[#0066CC]' : 'bg-[#E4E4E7]'}`} aria-hidden />
                   )}
                 </li>
               )
@@ -375,7 +375,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
       {showIdentity && (
         <section id="biz-identity" className={`${BIZ.card} p-5`}>
           <h3 className={BIZ.cardTitle}>
-            <Store size={16} className="text-[#E8672A]" aria-hidden />
+            <Store size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.form.identity')}
           </h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -420,7 +420,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
                 placeholder={t('biz.form.descriptionHint')}
                 className={`${BIZ.field} resize-none`}
               />
-              <span className={`mt-1.5 flex justify-end text-[12px] tabular-nums ${values.description.length > 360 ? 'font-semibold text-[#C2410C]' : 'text-[#52525B]'}`}>
+              <span className={`mt-1.5 flex justify-end text-[12px] tabular-nums ${values.description.length > 360 ? 'font-semibold text-[#0052A3]' : 'text-[#52525B]'}`}>
                 {values.description.length}/400
               </span>
             </label>
@@ -431,7 +431,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
       {showAddress && (
         <section id="biz-where" className={`${BIZ.card} p-5`}>
           <h3 className={BIZ.cardTitle}>
-            <MapPin size={16} className="text-[#E8672A]" aria-hidden />
+            <MapPin size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.form.where')}
           </h3>
           <label className="mt-4 block">
@@ -452,7 +452,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
               className={BIZ.field}
             />
             {geoFailed && !geoLoading && (
-              <p className="mt-1.5 text-[12px] text-[#9A3412]">{t('biz.form.addressNotFound')}</p>
+              <p className="mt-1.5 text-[12px] text-[#003F7F]">{t('biz.form.addressNotFound')}</p>
             )}
           </label>
           <div id="biz-pin" tabIndex={-1} className="mt-4 outline-none">
@@ -472,7 +472,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
         <>
           <section id="biz-hours" tabIndex={-1} className={`${BIZ.card} p-5 outline-none`}>
             <h3 className={BIZ.cardTitle}>
-              <Clock size={16} className="text-[#E8672A]" aria-hidden />
+              <Clock size={16} className="text-[#0066CC]" aria-hidden />
               {t('business.hours')}
             </h3>
             <p className="mt-1 text-[12.5px] text-[#52525B]">{t('biz.hours.hint')}</p>
@@ -512,7 +512,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
       {showPhotos && (
         <section id="biz-photos" className={`${BIZ.card} p-5`}>
           <h3 className={BIZ.cardTitle}>
-            <ImageIcon size={16} className="text-[#E8672A]" aria-hidden />
+            <ImageIcon size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.form.showcase')}
           </h3>
           <span className={`${BIZ.label} mt-4`}>{t('biz.form.photos')} ({values.photos.length}/{MAX_PHOTOS})</span>
@@ -522,14 +522,14 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={url} alt={`${t('biz.form.photos')} ${index + 1}`} className="h-full w-full object-cover" />
                 {index === 0 ? (
-                  <span className="absolute left-1.5 top-1.5 rounded-full bg-[#1A1614] px-2 py-0.5 text-[10.5px] font-medium text-white">{t('biz.form.cover')}</span>
+                  <span className="absolute left-1.5 top-1.5 rounded-full bg-[#08122B] px-2 py-0.5 text-[10.5px] font-medium text-white">{t('biz.form.cover')}</span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => makeCover(index)}
                     aria-label={t('biz.form.makeCover')}
                     title={t('biz.form.makeCover')}
-                    className={`absolute left-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-[#E8672A] ${BIZ.focus}`}
+                    className={`absolute left-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white transition-colors hover:bg-[#0066CC] ${BIZ.focus}`}
                   >
                     <Star size={13} />
                   </button>
@@ -549,7 +549,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
               <button
                 type="button"
                 onClick={() => fileRef.current?.click()}
-                className={`flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#A1A1AA] bg-[#FAFAFA] text-[12.5px] text-[#3F3F46] transition-colors hover:border-[#E8672A] hover:text-[#C2410C] ${BIZ.focus}`}
+                className={`flex aspect-[4/3] flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed border-[#A1A1AA] bg-[#FAFAFA] text-[12.5px] text-[#3F3F46] transition-colors hover:border-[#0066CC] hover:text-[#0052A3] ${BIZ.focus}`}
               >
                 <Camera size={18} />
                 {t('biz.form.addPhotos')}
@@ -621,7 +621,7 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
           </p>
           {!reduce && (
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 flex justify-center gap-3">
-              {['#E8672A', '#2E8B57', '#F5C542', '#1A1614'].map((color, i) => (
+              {['#0066CC', '#2E8B57', '#F5C542', '#08122B'].map((color, i) => (
                 <motion.span key={color} className="mt-1 h-1.5 w-1.5 rounded-full" style={{ background: color }} initial={{ y: 0, opacity: 0 }} animate={{ y: 18, opacity: [0, 1, 0] }} transition={{ duration: 0.4, delay: i * 0.04 }} />
               ))}
             </span>

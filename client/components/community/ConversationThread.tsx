@@ -510,7 +510,7 @@ export function ConversationThread({
               disabled={!composerEnabled || sending || !input.trim()}
               aria-label="Send message"
               className={cn(
-                'btn-press flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-white shadow-[0_2px_10px_rgba(245,106,0,0.35)] transition-colors duration-[var(--dur-fast)] hover:bg-brand-dark disabled:opacity-40 disabled:shadow-none',
+                'btn-press flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold text-white shadow-[0_2px_10px_rgba(10,132,255,0.35)] transition-colors duration-[var(--dur-fast)] hover:bg-brand-dark disabled:opacity-40 disabled:shadow-none',
                 focusRing,
               )}
             >

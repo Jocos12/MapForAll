@@ -66,21 +66,21 @@ export function ListingPreview({ data }: { data: OwnerDashboard }) {
           </p>
           <dl className="mt-3 grid content-start gap-3 text-[13px] sm:grid-cols-2">
             <div className="flex items-start gap-2">
-              <MapPin size={15} className="mt-0.5 shrink-0 text-[#E8672A]" aria-hidden />
+              <MapPin size={15} className="mt-0.5 shrink-0 text-[#0066CC]" aria-hidden />
               <div>
                 <dt className="text-[11.5px] font-medium text-[#52525B]">{t('biz.form.address')}</dt>
                 <dd className="text-[#18181B]">{data.form.address || '—'}</dd>
               </div>
             </div>
             <div className="flex items-start gap-2">
-              <Phone size={15} className="mt-0.5 shrink-0 text-[#E8672A]" aria-hidden />
+              <Phone size={15} className="mt-0.5 shrink-0 text-[#0066CC]" aria-hidden />
               <div>
                 <dt className="text-[11.5px] font-medium text-[#52525B]">{t('biz.form.phone')}</dt>
                 <dd className="text-[#18181B]">{data.form.phone || '—'}</dd>
               </div>
             </div>
             <div className="flex items-start gap-2 sm:col-span-2">
-              <Clock size={15} className="mt-0.5 shrink-0 text-[#E8672A]" aria-hidden />
+              <Clock size={15} className="mt-0.5 shrink-0 text-[#0066CC]" aria-hidden />
               <div>
                 <dt className="text-[11.5px] font-medium text-[#52525B]">{t('business.hours')}</dt>
                 <dd className="text-[#18181B]">{data.form.hours || '—'}</dd>

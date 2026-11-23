@@ -31,9 +31,9 @@ export function DemoModeBanner() {
   if (dismissed || steps.length === 0) return null
 
   return (
-    <div className="mb-4 flex flex-col gap-2 rounded-2xl border border-[#E8672A]/30 bg-[#E8672A]/10 px-4 py-3 dark:border-[#E8672A]/40 dark:bg-[#E8672A]/15">
+    <div className="mb-4 flex flex-col gap-2 rounded-2xl border border-[#0066CC]/30 bg-[#0066CC]/10 px-4 py-3 dark:border-[#0066CC]/40 dark:bg-[#0066CC]/15">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2 text-[#E8672A]">
+        <div className="flex items-center gap-2 text-[#0066CC]">
           <Sparkles size={18} aria-hidden />
           <p className="text-[14px] font-semibold">{t('admin.demo.bannerTitle')}</p>
         </div>
@@ -41,13 +41,13 @@ export function DemoModeBanner() {
           <X size={16} />
         </button>
       </div>
-      <ol className="list-decimal space-y-1 pl-5 text-[13px] text-[#1A1614] dark:text-[#FBF3E7]">
+      <ol className="list-decimal space-y-1 pl-5 text-[13px] text-[#08122B] dark:text-[#EEF3F9]">
         {steps.map((step) => (
           <li key={step}>{step}</li>
         ))}
       </ol>
       {placeId && (
-        <Link href={`/admin/moderation?highlight=${encodeURIComponent(placeId)}`} className="text-[13px] font-medium text-[#E8672A] hover:underline">
+        <Link href={`/admin/moderation?highlight=${encodeURIComponent(placeId)}`} className="text-[13px] font-medium text-[#0066CC] hover:underline">
           {t('admin.demo.openModeration')}
         </Link>
       )}

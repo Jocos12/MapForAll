@@ -185,10 +185,10 @@ export function AdminShell({
 
   const sidebar = (
     <aside
-      className={`flex h-full flex-col border-r border-black/[0.06] bg-[#141210] text-[#FBF3E7] transition-[width] duration-200 ${collapsed ? 'w-[72px]' : 'w-[248px]'}`}
+      className={`flex h-full flex-col border-r border-black/[0.06] bg-[#141210] text-[#EEF3F9] transition-[width] duration-200 ${collapsed ? 'w-[72px]' : 'w-[248px]'}`}
     >
       <div className={`flex items-center gap-3 px-4 py-5 ${collapsed ? 'justify-center' : ''}`}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E8672A] text-[11px] font-bold text-white">CR</span>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0066CC] text-[11px] font-bold text-white">CR</span>
         {!collapsed && (
           <div className="min-w-0">
             <p className="truncate text-[14px] font-semibold tracking-tight">ConnectRwanda AI</p>
@@ -208,7 +208,7 @@ export function AdminShell({
               onClick={() => setMobileOpen(false)}
               title={t(`admin.nav.${item.key}`)}
               className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] transition-colors ${
-                on ? 'bg-[#E8672A] text-white' : 'text-white/70 hover:bg-white/8 hover:text-white'
+                on ? 'bg-[#0066CC] text-white' : 'text-white/70 hover:bg-white/8 hover:text-white'
               } ${collapsed ? 'justify-center' : ''}`}
             >
               <Icon size={18} strokeWidth={on ? 2.25 : 1.75} className="shrink-0" aria-hidden />
@@ -230,7 +230,7 @@ export function AdminShell({
   )
 
   return (
-    <div className="flex h-dvh max-h-dvh overflow-hidden bg-[#F7F1E8] text-[#1A1614] dark:bg-[#0F0D0B] dark:text-[#FBF3E7]">
+    <div className="flex h-dvh max-h-dvh overflow-hidden bg-[#F2F6FB] text-[#08122B] dark:bg-[#0F0D0B] dark:text-[#EEF3F9]">
       <AdminNavProgress />
       <div className="hidden h-full shrink-0 md:block">{sidebar}</div>
       <AnimatePresence>
@@ -256,22 +256,22 @@ export function AdminShell({
       </AnimatePresence>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-black/[0.06] bg-[#F7F1E8]/90 px-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0F0D0B]/90 md:px-5">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-black/[0.06] bg-[#F2F6FB]/90 px-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0F0D0B]/90 md:px-5">
           <button type="button" className="rounded-lg p-2 hover:bg-black/5 md:hidden dark:hover:bg-white/10" onClick={() => setMobileOpen(true)} aria-label={t('admin.shell.openMenu')}>
             <Menu size={18} />
           </button>
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
-            <ol className="flex items-center gap-1.5 truncate text-[13px] text-[#6E5B50] dark:text-white/50">
-              <li><Link href="/admin/dashboard" className="hover:text-[#E8672A]">{t('admin.shell.console')}</Link></li>
+            <ol className="flex items-center gap-1.5 truncate text-[13px] text-[#33435F] dark:text-white/50">
+              <li><Link href="/admin/dashboard" className="hover:text-[#0066CC]">{t('admin.shell.console')}</Link></li>
               <li aria-hidden>/</li>
-              <li className="truncate font-medium text-[#1A1614] dark:text-white">{crumb}</li>
+              <li className="truncate font-medium text-[#08122B] dark:text-white">{crumb}</li>
             </ol>
           </nav>
 
           <button
             type="button"
             onClick={() => setCmdOpen(true)}
-            className="hidden items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1.5 text-[12.5px] text-[#6E5B50] hover:border-[#E8672A]/40 sm:flex dark:border-white/10 dark:bg-white/5 dark:text-white/60"
+            className="hidden items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1.5 text-[12.5px] text-[#33435F] hover:border-[#0066CC]/40 sm:flex dark:border-white/10 dark:bg-white/5 dark:text-white/60"
           >
             <Search size={14} />
             <span>{t('admin.shell.search')}</span>
@@ -284,7 +284,7 @@ export function AdminShell({
                 key={code}
                 type="button"
                 onClick={() => setLang(code)}
-                className={`rounded-full px-2 py-1 text-[11px] uppercase tracking-wide ${lang === code ? 'bg-[#E8672A] text-white' : 'text-[#6E5B50] hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/10'}`}
+                className={`rounded-full px-2 py-1 text-[11px] uppercase tracking-wide ${lang === code ? 'bg-[#0066CC] text-white' : 'text-[#33435F] hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/10'}`}
               >
                 {code}
               </button>
@@ -304,7 +304,7 @@ export function AdminShell({
             >
               <Bell size={17} />
               {notifs.length > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E8672A] px-1 text-[10px] font-semibold text-white">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0066CC] px-1 text-[10px] font-semibold text-white">
                   {notifs.length > 9 ? '9+' : notifs.length}
                 </span>
               )}
@@ -315,18 +315,18 @@ export function AdminShell({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
-                  className="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl dark:border-white/10 dark:bg-[#1A1614]"
+                  className="absolute right-0 mt-2 w-80 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-xl dark:border-white/10 dark:bg-[#08122B]"
                 >
                   <p className="border-b border-black/5 px-3 py-2 text-[12px] font-semibold dark:border-white/10">{t('admin.shell.notifications')}</p>
                   {notifs.length === 0 ? (
-                    <p className="px-3 py-6 text-center text-[13px] text-[#6E5B50]">{t('admin.shell.noNotifs')}</p>
+                    <p className="px-3 py-6 text-center text-[13px] text-[#33435F]">{t('admin.shell.noNotifs')}</p>
                   ) : (
                     <ul className="max-h-72 overflow-y-auto">
                       {notifs.map((n) => (
                         <li key={n.id}>
-                          <Link href={n.href} onClick={() => setBellOpen(false)} className="block px-3 py-2.5 text-[13px] hover:bg-[#E8672A]/8">
+                          <Link href={n.href} onClick={() => setBellOpen(false)} className="block px-3 py-2.5 text-[13px] hover:bg-[#0066CC]/8">
                             <span className="font-medium">{n.title}</span>
-                            <span className="mt-0.5 block text-[11px] text-[#6E5B50]">{n.at}</span>
+                            <span className="mt-0.5 block text-[11px] text-[#33435F]">{n.at}</span>
                           </Link>
                         </li>
                       ))}
@@ -352,11 +352,11 @@ export function AdminShell({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
-                  className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-black/10 bg-white py-1 shadow-xl dark:border-white/10 dark:bg-[#1A1614]"
+                  className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-black/10 bg-white py-1 shadow-xl dark:border-white/10 dark:bg-[#08122B]"
                 >
                   <div className="border-b border-black/5 px-3 py-2 dark:border-white/10">
                     <p className="truncate text-[13px] font-medium">{displayName || actor.email}</p>
-                    <p className="truncate text-[11px] text-[#6E5B50]">{actor.role}</p>
+                    <p className="truncate text-[11px] text-[#33435F]">{actor.role}</p>
                   </div>
                   <Link href="/admin/settings" onClick={() => setAvatarOpen(false)} className="flex items-center gap-2 px-3 py-2 text-[13px] hover:bg-black/[0.04] dark:hover:bg-white/5">
                     <Settings size={14} /> {t('admin.nav.settings')}
@@ -402,10 +402,10 @@ export function AdminShell({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduced ? undefined : { opacity: 0, y: 8 }}
               transition={{ duration: reduced ? 0 : 0.2 }}
-              className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#1A1614]"
+              className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl dark:border-white/10 dark:bg-[#08122B]"
             >
               <div className="flex items-center gap-2 border-b border-black/5 px-3 dark:border-white/10">
-                <Search size={16} className="text-[#6E5B50]" />
+                <Search size={16} className="text-[#33435F]" />
                 <input
                   autoFocus
                   value={cmdQuery}
@@ -422,17 +422,17 @@ export function AdminShell({
                     <li key={item.href}>
                       <button
                         type="button"
-                        className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-[13.5px] hover:bg-[#E8672A]/10"
+                        className="flex w-full items-center gap-3 px-3 py-2.5 text-left text-[13.5px] hover:bg-[#0066CC]/10"
                         onClick={() => { setCmdOpen(false); setCmdQuery(''); router.push(item.href) }}
                       >
-                        <Icon size={16} className="text-[#E8672A]" />
+                        <Icon size={16} className="text-[#0066CC]" />
                         {t(`admin.nav.${item.key}`)}
                       </button>
                     </li>
                   )
                 })}
                 {filteredNav.length === 0 && (
-                  <li className="px-3 py-6 text-center text-[13px] text-[#6E5B50]">{t('admin.shell.noResults')}</li>
+                  <li className="px-3 py-6 text-center text-[13px] text-[#33435F]">{t('admin.shell.noResults')}</li>
                 )}
               </ul>
             </motion.div>
@@ -447,9 +447,9 @@ export function AdminComingSoon({ section }: { section: string }) {
   const { t } = useI18n()
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center rounded-3xl border border-dashed border-black/10 bg-white/60 px-6 text-center dark:border-white/10 dark:bg-white/5">
-      <Activity className="mb-3 text-[#E8672A]" size={28} />
+      <Activity className="mb-3 text-[#0066CC]" size={28} />
       <h1 className="font-display text-xl font-semibold">{t(`admin.nav.${section}`)}</h1>
-      <p className="mt-2 max-w-md text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.shell.comingSoon')}</p>
+      <p className="mt-2 max-w-md text-[14px] text-[#33435F] dark:text-white/55">{t('admin.shell.comingSoon')}</p>
       <Scale className="mt-6 text-black/10 dark:text-white/10" size={48} />
     </div>
   )

@@ -60,7 +60,7 @@ export function StillThere({ placeId }: { placeId: string }) {
         type="button"
         onClick={confirm}
         disabled={busy || mine}
-        className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-1.5 text-[12px] font-medium text-neutral-600 transition-colors hover:border-[#E8672A] hover:text-[#E8672A] disabled:opacity-70 dark:border-white/10 dark:text-neutral-300"
+        className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-1.5 text-[12px] font-medium text-neutral-600 transition-colors hover:border-[#0066CC] hover:text-[#0066CC] disabled:opacity-70 dark:border-white/10 dark:text-neutral-300"
       >
         <CheckCircle className="h-4 w-4" strokeWidth={1.75} aria-hidden />
         {t('placeCard.stillThere')}

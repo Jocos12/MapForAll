@@ -127,7 +127,7 @@ function InclusionCard({ data }: { data: OwnerDashboard }) {
         {t('biz.inclusion.title')}
       </h2>
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold ${local ? 'bg-[#E8672A] text-[#1A1614]' : 'bg-[#F4F4F5] text-[#52525B]'}`}>
+        <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[12.5px] font-semibold ${local ? 'bg-[#0066CC] text-[#08122B]' : 'bg-[#F4F4F5] text-[#52525B]'}`}>
           <Store size={14} aria-hidden />
           {t('badges.local')}
         </span>
@@ -140,7 +140,7 @@ function InclusionCard({ data }: { data: OwnerDashboard }) {
         <span className="text-[13.5px] font-semibold text-[#18181B]">{headline}</span>
       </div>
       <ul className="mt-4 space-y-2 text-[13px] leading-relaxed text-[#27272A]">
-        <li className="flex gap-2"><Store size={15} className="mt-0.5 shrink-0 text-[#C2410C]" aria-hidden />{t('biz.inclusion.whyLocal')}</li>
+        <li className="flex gap-2"><Store size={15} className="mt-0.5 shrink-0 text-[#0052A3]" aria-hidden />{t('biz.inclusion.whyLocal')}</li>
         <li className="flex gap-2"><Accessibility size={15} className="mt-0.5 shrink-0 text-[#1F6B43]" aria-hidden />{t('biz.inclusion.whyAccess')}</li>
         {accessible && (!detail.toilet || !detail.parking) && (
           <li className="flex gap-2"><CheckCircle2 size={15} className="mt-0.5 shrink-0 text-[#1F6B43]" aria-hidden />{t('biz.inclusion.moreAccess')}</li>

@@ -22,7 +22,7 @@ export function ShareCard({ placeId, placeName, published }: { placeId: string; 
   const shareText = t('biz.share.message').replace('{name}', placeName)
 
   useEffect(() => {
-    void QRCode.toDataURL(shareUrl, { width: 640, margin: 1, color: { dark: '#1A1614', light: '#FFFFFF' } })
+    void QRCode.toDataURL(shareUrl, { width: 640, margin: 1, color: { dark: '#08122B', light: '#FFFFFF' } })
       .then(setQr)
       .catch(() => setQr(''))
   }, [shareUrl])
@@ -50,7 +50,7 @@ export function ShareCard({ placeId, placeName, published }: { placeId: string; 
   return (
     <section className={`${BIZ.card} p-5`} aria-labelledby="share-title">
       <h2 id="share-title" className={BIZ.cardTitle}>
-        <Share2 size={16} className="text-[#E8672A]" aria-hidden />
+        <Share2 size={16} className="text-[#0066CC]" aria-hidden />
         {t('biz.share.title')}
       </h2>
       <p className="mt-0.5 text-[12.5px] text-[#52525B]">{t('biz.share.subtitle')}</p>
@@ -191,7 +191,7 @@ export function RecommendCard({ placeId, initial, recommendedBy, onSaved }: Reco
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="reco-title" className={BIZ.cardTitle}>
-            <HeartHandshake size={16} className="text-[#E8672A]" aria-hidden />
+            <HeartHandshake size={16} className="text-[#0066CC]" aria-hidden />
             {t('biz.reco.title')}
           </h2>
           <p className="mt-0.5 max-w-xl text-[12.5px] text-[#52525B]">{t('biz.reco.subtitle')}</p>
@@ -207,7 +207,7 @@ export function RecommendCard({ placeId, initial, recommendedBy, onSaved }: Reco
       <div className="mt-4 flex flex-wrap gap-2">
         {selected.length === 0 && <p className="text-[13px] text-[#52525B]">{t('biz.reco.none')}</p>}
         {selected.map((row) => (
-          <span key={row.place_id} className="inline-flex items-center gap-1.5 rounded-full border border-[#E8672A]/40 bg-[#FFF7F2] py-1 pl-2.5 pr-1.5 text-[12.5px] font-medium text-[#9A3412]">
+          <span key={row.place_id} className="inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/40 bg-[#FFF7F2] py-1 pl-2.5 pr-1.5 text-[12.5px] font-medium text-[#003F7F]">
             <CategoryIcon categories={row.categories} className="h-3.5 w-3.5" />
             {row.name}
             <button

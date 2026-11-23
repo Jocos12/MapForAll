@@ -39,12 +39,12 @@ export default function PublicPlacePage() {
     return () => { cancelled = true }
   }, [placeId])
 
-  const shell = 'h-dvh overflow-y-auto bg-[#FBF3E7] text-[#1A1614] dark:bg-[#141210] dark:text-gray-50'
+  const shell = 'h-dvh overflow-y-auto bg-[#EEF3F9] text-[#08122B] dark:bg-[#141210] dark:text-gray-50'
   const brand = (
-    <Link href="/" className="inline-flex items-center gap-1.5 text-[#E8672A]">
+    <Link href="/" className="inline-flex items-center gap-1.5 text-[#0066CC]">
       <MapPin size={18} />
       <span className="font-display text-[17px] font-semibold">ConnectRwanda AI</span>
-      <span className="text-[12px] text-[#6E5B50]">· Mobilité inclusive · Rwanda</span>
+      <span className="text-[12px] text-[#33435F]">· Mobilité inclusive · Rwanda</span>
     </Link>
   )
 
@@ -57,8 +57,8 @@ export default function PublicPlacePage() {
         ) : (
           <>
             <p className="font-display text-2xl font-semibold">{t('biz.public.missing')}</p>
-            <p className="max-w-sm text-[14px] text-[#6E5B50]">{t('biz.public.missingHint')}</p>
-            <a href="/chat" className="rounded-full bg-[#E8672A] px-5 py-2.5 text-[14px] font-medium text-white">{t('biz.public.openMap')}</a>
+            <p className="max-w-sm text-[14px] text-[#33435F]">{t('biz.public.missingHint')}</p>
+            <a href="/chat" className="rounded-full bg-[#0066CC] px-5 py-2.5 text-[14px] font-medium text-white">{t('biz.public.openMap')}</a>
           </>
         )}
       </main>
@@ -74,7 +74,7 @@ export default function PublicPlacePage() {
     <main className={shell}>
       <div className="mx-auto w-full max-w-xl px-4 pb-12 pt-5">
         <header className="mb-4">{brand}</header>
-        <article className="overflow-hidden rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-[#1C1916]">
+        <article className="overflow-hidden rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-[#0C1629]">
           {photos.length ? (
             <div>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -82,7 +82,7 @@ export default function PublicPlacePage() {
               {photos.length > 1 && (
                 <div className="flex gap-2 overflow-x-auto px-4 pt-3">
                   {photos.map((url, i) => (
-                    <button key={url} type="button" onClick={() => setPhoto(i)} className={`shrink-0 overflow-hidden rounded-lg ring-2 ${i === photo ? 'ring-[#E8672A]' : 'ring-transparent'}`}>
+                    <button key={url} type="button" onClick={() => setPhoto(i)} className={`shrink-0 overflow-hidden rounded-lg ring-2 ${i === photo ? 'ring-[#0066CC]' : 'ring-transparent'}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={url} alt="" className="h-14 w-20 object-cover" />
                     </button>
@@ -98,7 +98,7 @@ export default function PublicPlacePage() {
           <div className="p-5">
             <h1 className="font-display text-2xl font-semibold leading-tight">{place.name}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              {category && <span className="text-[13px] text-[#6E5B50]">{t(`categories.${category}`)}</span>}
+              {category && <span className="text-[13px] text-[#33435F]">{t(`categories.${category}`)}</span>}
               <PlaceBadges place={place} />
               <StillThere placeId={place.place_id} />
             </div>
@@ -106,16 +106,16 @@ export default function PublicPlacePage() {
               <p className="mt-3 text-[14.5px] leading-relaxed text-[#3D342E] dark:text-gray-300">{place.summary}</p>
             )}
             <div className="mt-4 flex flex-col gap-2 text-[13.5px]">
-              {place.hours && <p className="flex items-start gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-[#E8672A]" />{place.hours}</p>}
-              {place.address && <p className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-[#E8672A]" />{place.address}</p>}
+              {place.hours && <p className="flex items-start gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-[#0066CC]" />{place.hours}</p>}
+              {place.address && <p className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-[#0066CC]" />{place.address}</p>}
               {place.phone && (
-                <a href={`tel:${place.phone}`} className="flex items-start gap-2 hover:text-[#E8672A]"><Phone size={15} className="mt-0.5 shrink-0 text-[#E8672A]" />{place.phone}</a>
+                <a href={`tel:${place.phone}`} className="flex items-start gap-2 hover:text-[#0066CC]"><Phone size={15} className="mt-0.5 shrink-0 text-[#0066CC]" />{place.phone}</a>
               )}
             </div>
             {!!place.tags?.length && (
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {place.tags.map((tag) => (
-                  <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-black/10 px-2.5 py-0.5 text-[12px] text-[#6E5B50] dark:border-white/10">
+                  <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-black/10 px-2.5 py-0.5 text-[12px] text-[#33435F] dark:border-white/10">
                     <Tag size={11} />{tag}
                   </span>
                 ))}
@@ -128,15 +128,15 @@ export default function PublicPlacePage() {
               </p>
             )}
             {recommends.length > 0 && (
-              <div className="mt-5 rounded-xl bg-[#FDE8DC]/60 px-3.5 py-3 dark:bg-[#E8672A]/10">
-                <p className="flex items-center gap-1.5 text-[13px] font-medium text-[#E8672A]">
+              <div className="mt-5 rounded-xl bg-[#E3EEFB]/60 px-3.5 py-3 dark:bg-[#0066CC]/10">
+                <p className="flex items-center gap-1.5 text-[13px] font-medium text-[#0066CC]">
                   <HeartHandshake size={15} />
                   {t('placeCard.recommends')}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {recommends.map((row) =>
                     row.place_id.startsWith('user_') ? (
-                      <a key={row.place_id} href={`/p/${encodeURIComponent(row.place_id)}`} className="rounded-full bg-white px-3 py-1 text-[12.5px] hover:text-[#E8672A] dark:bg-white/10">{row.name}</a>
+                      <a key={row.place_id} href={`/p/${encodeURIComponent(row.place_id)}`} className="rounded-full bg-white px-3 py-1 text-[12.5px] hover:text-[#0066CC] dark:bg-white/10">{row.name}</a>
                     ) : (
                       <span key={row.place_id} className="rounded-full bg-white px-3 py-1 text-[12.5px] dark:bg-white/10">{row.name}</span>
                     ),
@@ -145,11 +145,11 @@ export default function PublicPlacePage() {
               </div>
             )}
             <div className="mt-5 flex flex-wrap gap-2 border-t border-black/10 pt-4 dark:border-white/10">
-              <a href={directions} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#E8672A] px-4 text-[13px] font-medium text-white hover:opacity-90">
+              <a href={directions} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-[#0066CC] px-4 text-[13px] font-medium text-white hover:opacity-90">
                 <Navigation size={15} />
                 {t('biz.public.directions')}
               </a>
-              <a href="/chat" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/10 px-4 text-[13px] hover:border-[#E8672A] hover:text-[#E8672A] dark:border-white/10">
+              <a href="/chat" className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/10 px-4 text-[13px] hover:border-[#0066CC] hover:text-[#0066CC] dark:border-white/10">
                 <MapIcon size={15} />
                 {t('biz.public.openMap')}
               </a>

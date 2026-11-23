@@ -75,7 +75,7 @@ export function MapsChooser({ place, onViewInApp, buttonClassName }: Props) {
           onViewInApp?.(place)
         }}
       >
-        <MapPinned className="h-4 w-4 text-[#F56A00]" />
+        <MapPinned className="h-4 w-4 text-[#0A84FF]" />
         {t('mapsChooser.inApp')}
       </button>
       <a
@@ -88,7 +88,7 @@ export function MapsChooser({ place, onViewInApp, buttonClassName }: Props) {
           setOpen(false)
         }}
       >
-        <ExternalLink className="h-4 w-4 text-[#F56A00]" />
+        <ExternalLink className="h-4 w-4 text-[#0A84FF]" />
         {t('mapsChooser.google')}
       </a>
     </div>

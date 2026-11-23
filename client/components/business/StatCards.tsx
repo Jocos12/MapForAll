@@ -92,12 +92,12 @@ export function StatCards({ stats, published, onOpen, delay = 0 }: { stats: Owne
           key={id}
           type="button"
           onClick={() => onOpen(empty ? emptyTarget : target)}
-          className={`${BIZ.card} ${BIZ.focus} group flex h-full animate-fade-up flex-col p-4 text-left transition-[transform,box-shadow,border-color] duration-150 hover:border-[#E8672A]/50 hover:shadow-[0_8px_24px_rgba(26,22,20,0.08)] motion-safe:hover:-translate-y-0.5`}
+          className={`${BIZ.card} ${BIZ.focus} group flex h-full animate-fade-up flex-col p-4 text-left transition-[transform,box-shadow,border-color] duration-150 hover:border-[#0066CC]/50 hover:shadow-[0_8px_24px_rgba(8,18,43,0.08)] motion-safe:hover:-translate-y-0.5`}
           style={{ animationDelay: `${delay + i * 50}ms` }}
         >
           <span className="flex w-full items-center justify-between gap-2">
             <span className="text-[12.5px] font-medium text-[#3F3F46]">{label}</span>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FDE8DC] text-[#C2410C]" aria-hidden>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E3EEFB] text-[#0052A3]" aria-hidden>
               <Icon size={16} />
             </span>
           </span>
@@ -107,12 +107,12 @@ export function StatCards({ stats, published, onOpen, delay = 0 }: { stats: Owne
           {empty ? (
             <span className="mt-2 flex flex-1 flex-col justify-between gap-2">
               <span className="flex items-start gap-2">
-                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FDE8DC] text-[#C2410C]" aria-hidden>
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#E3EEFB] text-[#0052A3]" aria-hidden>
                   <Icon size={18} />
                 </span>
                 <span className="text-[11.5px] leading-snug text-[#52525B]">{t(`biz.stats.empty.${published ? 'live' : 'draft'}.${id}`)}</span>
               </span>
-              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#C2410C]">
+              <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0052A3]">
                 {t(`biz.stats.empty.cta.${published ? 'live' : 'draft'}`)}
                 <ArrowRight size={13} className="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden />
               </span>

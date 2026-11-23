@@ -542,7 +542,7 @@ export function TeamSection({ placeId, placeName }: Props) {
                 toast.tone === 'in'
                   ? 'bg-emerald-600 text-white'
                   : toast.tone === 'out'
-                    ? 'border-l-4 border-orange-400 bg-[#1D4ED8] text-white'
+                    ? 'border-l-4 border-blue-400 bg-[#1D4ED8] text-white'
                     : 'bg-amber-300 text-amber-950'
               }`}
             >
@@ -575,7 +575,7 @@ export function TeamSection({ placeId, placeName }: Props) {
             type="button"
             onClick={() => setTab(row.id)}
             className={`rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${BIZ.focus} ${
-              tab === row.id ? 'bg-[#1A1614] text-white' : 'text-[#3F3F46] hover:bg-[#F4F4F5]'
+              tab === row.id ? 'bg-[#08122B] text-white' : 'text-[#3F3F46] hover:bg-[#F4F4F5]'
             }`}
           >
             {row.label}
@@ -621,7 +621,7 @@ export function TeamSection({ placeId, placeName }: Props) {
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center gap-3 px-6 py-12 text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FDE8DC] text-[#C2410C]"><Users size={22} /></span>
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#E3EEFB] text-[#0052A3]"><Users size={22} /></span>
               <p className="text-[14px] font-semibold text-[#18181B]">{t('biz.team.emptyTitle')}</p>
               <p className="max-w-sm text-[13px] text-[#52525B]">{t('biz.team.emptyBody')}</p>
               <button type="button" onClick={openCreate} className={`${BIZ.primary} h-10`}>
@@ -665,7 +665,7 @@ export function TeamSection({ placeId, placeName }: Props) {
       {tab === 'today' && (
         <section className={`${BIZ.card} overflow-hidden`}>
           <div className="flex items-center gap-2 border-b border-[#F4F4F5] px-4 py-3 sm:px-5">
-            <Clock size={16} className="text-[#E8672A]" aria-hidden />
+            <Clock size={16} className="text-[#0066CC]" aria-hidden />
             <h2 className="text-[14px] font-semibold text-[#18181B]">{t('biz.team.todayTitle')}</h2>
           </div>
           {loading ? (
@@ -691,8 +691,8 @@ export function TeamSection({ placeId, placeName }: Props) {
                       onClick={() => void punch(emp)}
                       className={`h-10 rounded-lg px-3.5 text-[13px] font-semibold transition-colors disabled:opacity-45 ${BIZ.focus} ${
                         isOut
-                          ? 'border border-[#D4D4D8] bg-white text-[#18181B] hover:border-[#E8672A]'
-                          : 'bg-[#1A1614] text-white hover:bg-[#33291F]'
+                          ? 'border border-[#D4D4D8] bg-white text-[#18181B] hover:border-[#0066CC]'
+                          : 'bg-[#08122B] text-white hover:bg-[#33291F]'
                       }`}
                     >
                       {punching === emp.employee_id ? '…' : isOut ? t('biz.team.clockOut') : t('biz.team.clockIn')}
@@ -714,7 +714,7 @@ export function TeamSection({ placeId, placeName }: Props) {
                   key={r}
                   type="button"
                   onClick={() => setReportRange(r)}
-                  className={`rounded-md px-3 py-1.5 text-[12.5px] font-medium ${reportRange === r ? 'bg-[#1A1614] text-white' : 'text-[#52525B]'}`}
+                  className={`rounded-md px-3 py-1.5 text-[12.5px] font-medium ${reportRange === r ? 'bg-[#08122B] text-white' : 'text-[#52525B]'}`}
                 >
                   {t(r === 'week' ? 'biz.team.rangeWeek' : 'biz.team.rangeMonth')}
                 </button>
@@ -780,7 +780,7 @@ export function TeamSection({ placeId, placeName }: Props) {
         <div className="grid gap-5 lg:grid-cols-2">
           <section className={`${BIZ.card} p-5`}>
             <h2 className={BIZ.cardTitle}>
-              <KeyRound size={16} className="text-[#E8672A]" />
+              <KeyRound size={16} className="text-[#0066CC]" />
               {t('biz.team.apiKeyTitle')}
             </h2>
             <p className="mt-1 text-[12.5px] text-[#52525B]">{t('biz.team.apiKeyHint')}</p>
@@ -803,7 +803,7 @@ export function TeamSection({ placeId, placeName }: Props) {
 
           <section className={`${BIZ.card} p-5`}>
             <h2 className={BIZ.cardTitle}>
-              <CreditCard size={16} className="text-[#E8672A]" />
+              <CreditCard size={16} className="text-[#0066CC]" />
               {t('biz.team.linkCardTitle')}
             </h2>
             <p className="mt-1 text-[12.5px] text-[#52525B]">{t('biz.team.linkCardHint')}</p>

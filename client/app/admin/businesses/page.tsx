@@ -106,7 +106,7 @@ export default function AdminBusinessesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl font-semibold">{t('admin.nav.businesses')}</h1>
-        <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.businesses.subtitle')}</p>
+        <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.businesses.subtitle')}</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-3">
@@ -161,11 +161,11 @@ export default function AdminBusinessesPage() {
                     <button
                       type="button"
                       onClick={() => void loadDetail(b.place_id)}
-                      className={`flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] ${on ? 'bg-[#E8672A]/10' : 'hover:bg-black/[0.03] dark:hover:bg-white/5'}`}
+                      className={`flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] ${on ? 'bg-[#0066CC]/10' : 'hover:bg-black/[0.03] dark:hover:bg-white/5'}`}
                     >
                       <span className="min-w-0 flex-1 truncate font-medium">{b.name}</span>
                       <span className="rounded-full bg-black/5 px-2 py-0.5 text-[11px] uppercase dark:bg-white/10">{b.status}</span>
-                      <span className="text-[11px] text-[#6E5B50]">
+                      <span className="text-[11px] text-[#33435F]">
                         {b.completeness.done}/{b.completeness.total}
                       </span>
                     </button>
@@ -178,11 +178,11 @@ export default function AdminBusinessesPage() {
 
         <aside className="rounded-2xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-white/5">
           {!focused ? (
-            <p className="text-[13px] text-[#6E5B50]">{t('admin.businesses.select')}</p>
+            <p className="text-[13px] text-[#33435F]">{t('admin.businesses.select')}</p>
           ) : (
             <>
               <h2 className="font-semibold">{focused.name}</h2>
-              <p className="mt-1 text-[12px] text-[#6E5B50]">{focused.place_id}</p>
+              <p className="mt-1 text-[12px] text-[#33435F]">{focused.place_id}</p>
               {detail?.owner && (
                 <p className="mt-2 text-[13px]">
                   {t('admin.businesses.owner')}: {detail.owner.name ?? detail.owner.email}
@@ -193,7 +193,7 @@ export default function AdminBusinessesPage() {
                   const ok = detail?.checklist?.[key]
                   return (
                     <li key={key} className="flex items-center gap-2 text-[13px]">
-                      <span className={`h-2 w-2 rounded-full ${ok ? 'bg-emerald-500' : 'bg-[#E8672A]/60'}`} />
+                      <span className={`h-2 w-2 rounded-full ${ok ? 'bg-emerald-500' : 'bg-[#0066CC]/60'}`} />
                       {t(`admin.businesses.check_${key}`)}
                     </li>
                   )
@@ -204,14 +204,14 @@ export default function AdminBusinessesPage() {
                 onChange={(e) => setReason(e.target.value)}
                 placeholder={t('admin.reason')}
                 rows={3}
-                className="mt-4 w-full rounded-xl border border-black/10 bg-[#F7F1E8]/50 px-3 py-2 text-[13px] dark:border-white/10 dark:bg-black/20"
+                className="mt-4 w-full rounded-xl border border-black/10 bg-[#F2F6FB]/50 px-3 py-2 text-[13px] dark:border-white/10 dark:bg-black/20"
               />
               <div className="mt-3 flex flex-wrap gap-2">
                 <button
                   type="button"
                   disabled={busy}
                   onClick={() => void act('approve')}
-                  className="inline-flex items-center gap-1 rounded-xl bg-[#E8672A] px-3 py-2 text-[13px] font-medium text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-xl bg-[#0066CC] px-3 py-2 text-[13px] font-medium text-white disabled:opacity-50"
                 >
                   <Check size={14} /> {t('admin.validate')}
                 </button>

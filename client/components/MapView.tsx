@@ -46,7 +46,7 @@ import {
 } from '@/lib/routeProgress'
 
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY ?? ''
-const ROUTE_ORANGE = '#F56A00'
+const ROUTE_ORANGE = '#0A84FF'
 /** Navigation blue. A white casing keeps the 5px line readable on pale and dark roads. */
 const ROUTE_BLUE = '#1A73E8'
 const KIGALI_DEFAULT: LatLng = { lat: -1.9441, lng: 30.0619 }
@@ -462,8 +462,8 @@ function categoryPinColor(item: Place): string {
   if (/museum|attraction|landmark|tourist|memorial/.test(blob)) return '#5B4DFF'
   if (/hotel|lodging|hostel/.test(blob)) return '#1A56C4'
   if (/market|shop|store|mall|boutique/.test(blob)) return '#C45C26'
-  if (/cafe|coffee|restaurant|food|bar|bakery|burger|pizza/.test(blob)) return '#E8672A'
-  return '#F56A00'
+  if (/cafe|coffee|restaurant|food|bar|bakery|burger|pizza/.test(blob)) return '#0066CC'
+  return '#0A84FF'
 }
 
 type RouteJob =
@@ -1498,7 +1498,7 @@ function MapModeControl({
               onClick={() => onChange(opt.id)}
               className={`flex items-center justify-center rounded-full text-[13px] font-medium tracking-tight transition-colors motion-reduce:transition-none max-sm:h-10 max-sm:w-10 sm:px-3.5 sm:py-1.5 ${focusRing} ${
                 active
-                  ? 'bg-[#F56A00] text-white'
+                  ? 'bg-[#0A84FF] text-white'
                   : 'text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10'
               }`}
             >
@@ -1670,7 +1670,7 @@ function MapControlColumn({
           type="button"
           onClick={onAddPlace}
           aria-label={t('add.open')}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#F56A00] text-white shadow-[0_10px_24px_-8px_rgba(245,106,0,0.8)] hover:bg-[#e05a1a]"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0A84FF] text-white shadow-[0_10px_24px_-8px_rgba(10,132,255,0.8)] hover:bg-[#e05a1a]"
         >
           <Plus className="h-5 w-5" />
         </button>
@@ -1988,7 +1988,7 @@ function MapPlaceholder({
         className={`flex min-h-[200px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#15151a] dark:shadow-[0_2px_12px_rgba(0,0,0,0.5)] ${className ?? ''}`}
         style={{ minHeight: 200, width: '100%', position: 'relative' }}
       >
-        <MapPin className="h-12 w-12 text-[#F56A00]" strokeWidth={1.5} />
+        <MapPin className="h-12 w-12 text-[#0A84FF]" strokeWidth={1.5} />
         <p className="text-[14px] font-medium tracking-tight text-gray-900 dark:text-gray-100">Ask me where to go</p>
         <p className="text-[13px] text-gray-500 dark:text-gray-400">I&apos;ll show places on the map</p>
       </div>
@@ -2000,7 +2000,7 @@ function MapPlaceholder({
       className={`flex min-h-[200px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-gray-200 bg-white p-4 text-center shadow-[0_2px_12px_rgba(0,0,0,0.06)] dark:border-white/10 dark:bg-[#15151a] dark:shadow-[0_2px_12px_rgba(0,0,0,0.5)] ${className ?? ''}`}
       style={{ minHeight: 200, width: '100%', position: 'relative' }}
     >
-      <MapPin className="h-10 w-10 text-[#F56A00]" strokeWidth={1.5} />
+      <MapPin className="h-10 w-10 text-[#0A84FF]" strokeWidth={1.5} />
       <p className="text-[13px] font-semibold tracking-tight text-gray-900 dark:text-gray-100">{place.name}</p>
       <PlaceBadges place={place} />
       <div className="flex flex-wrap items-center justify-center gap-3 text-[13px] text-gray-500 dark:text-gray-400">
@@ -2011,7 +2011,7 @@ function MapPlaceholder({
         <button
           type="button"
           onClick={onDirections}
-          className="mt-2 rounded-full bg-[#F56A00] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#e05a1a] motion-reduce:transition-none"
+          className="mt-2 rounded-full bg-[#0A84FF] px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-[#e05a1a] motion-reduce:transition-none"
         >
           Directions
         </button>
@@ -2337,7 +2337,7 @@ function MapMarkers({
           collisionBehavior={collision(true)}
           onClick={() => onMarkerClick(-1)}
         >
-          <span className="hodari-glow-marker hodari-pin--result" style={{ '--mk': '#F56A00' } as React.CSSProperties}>
+          <span className="hodari-glow-marker hodari-pin--result" style={{ '--mk': '#0A84FF' } as React.CSSProperties}>
             <span className="hodari-glow-marker__ring" aria-hidden />
             <span className="hodari-glow-marker__dot">★</span>
             <span className="hodari-glow-marker__tip" aria-hidden />
@@ -2601,7 +2601,7 @@ export const PlaceInfoCard = memo(function PlaceInfoCard({
             title={routeActionLabel(routeMode, t)}
             aria-label={routeActionLabel(routeMode, t)}
             onClick={() => onRoute(index)}
-            className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#F56A00] px-3 text-[13px] font-medium text-white hover:bg-[#d45500]"
+            className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0A84FF] px-3 text-[13px] font-medium text-white hover:bg-[#d45500]"
           >
             <Navigation className="h-3.5 w-3.5" />
             {t('placeCard.route')}
@@ -2626,9 +2626,9 @@ export const PlaceInfoCard = memo(function PlaceInfoCard({
               title={saved ? t('placeCard.saved') : t('placeCard.save')}
               aria-label={saved ? t('placeCard.saved') : t('placeCard.save')}
               aria-pressed={saved}
-              className={`inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-full text-[12px] font-medium ${saved ? 'text-[#F56A00]' : 'text-gray-600'}`}
+              className={`inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-full text-[12px] font-medium ${saved ? 'text-[#0A84FF]' : 'text-gray-600'}`}
             >
-              <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-[#F56A00]' : ''}`} />
+              <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-[#0A84FF]' : ''}`} />
               {saved ? t('placeCard.saved') : t('placeCard.save')}
             </button>
           )}
@@ -2674,7 +2674,7 @@ function PlaceBubble({
 }) {
   const { t, lang } = useI18n()
   const btn =
-    'flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:border-[#F56A00]/50 hover:text-[#F56A00] max-md:h-10 max-md:w-10'
+    'flex h-8 w-8 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-colors hover:border-[#0A84FF]/50 hover:text-[#0A84FF] max-md:h-10 max-md:w-10'
   const scored = reviewSummary && reviewSummary.count > 0 && reviewSummary.average != null
     ? reviewLabel(reviewSummary.count, reviewSummary.average, lang)
     : null
@@ -2692,10 +2692,10 @@ function PlaceBubble({
             type="button"
             title={saved ? t('placeCard.saved') : t('placeCard.save')}
             aria-label={saved ? t('placeCard.saved') : t('placeCard.save')}
-            className={`${btn} ${saved ? 'border-[#F56A00]/60 text-[#F56A00]' : ''}`}
+            className={`${btn} ${saved ? 'border-[#0A84FF]/60 text-[#0A84FF]' : ''}`}
             onClick={() => onSave(place)}
           >
-            <Bookmark className={`h-4 w-4 ${saved ? 'fill-[#F56A00]' : ''}`} />
+            <Bookmark className={`h-4 w-4 ${saved ? 'fill-[#0A84FF]' : ''}`} />
           </button>
         )}
         {onRate && (
@@ -2826,7 +2826,7 @@ function MapCircles({ circles }: { circles: MapAnnotations['circles'] }) {
  */
 const NAMED_COLORS: Record<string, string> = {
   red: '#E5484D', green: '#1FA463', blue: '#3B82F6', yellow: '#F5C518',
-  orange: '#F56A00', purple: '#8B5CF6', pink: '#EC4899', white: '#FFFFFF',
+  orange: '#0A84FF', purple: '#8B5CF6', pink: '#EC4899', white: '#FFFFFF',
 }
 function toHexColor(c?: string): string {
   if (!c) return ROUTE_ORANGE
@@ -2987,7 +2987,7 @@ function Map3DView({
           />
         )
       })}
-      <Circles3D circles={activePlace ? [{ id: activePlace.place_id, center: { lat: activePlace.lat, lng: activePlace.lng }, radiusM: SELECT_RADIUS_M, color: '#F56A00' }] : []} />
+      <Circles3D circles={activePlace ? [{ id: activePlace.place_id, center: { lat: activePlace.lat, lng: activePlace.lng }, radiusM: SELECT_RADIUS_M, color: '#0A84FF' }] : []} />
       {showUserLocation && userLocation && isValidCoord(userLocation) && <UserLocation3D location={userLocation} />}
       {onTilesUnavailable && <RealisticTileWatch onUnavailable={onTilesUnavailable} />}
       {routePath && routePath.length >= 2 && <RouteLine3D path={routePath} mode={routeMode} />}
@@ -3646,7 +3646,7 @@ function MapCanvas({
               id: activePlaceProp?.place_id || 'route-destination',
               center: circleAt,
               radiusM: SELECT_RADIUS_M,
-              color: '#F56A00',
+              color: '#0A84FF',
             }]} />
           )
         })()}
@@ -3783,7 +3783,7 @@ function MapCanvas({
                       unavailable
                         ? 'text-gray-400 opacity-45 dark:text-gray-500'
                         : active
-                          ? 'bg-[#F56A00] text-white'
+                          ? 'bg-[#0A84FF] text-white'
                           : 'text-gray-600 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-white/10'
                     }`}
                   >
@@ -4016,7 +4016,7 @@ export function MapView({
           <button
             type="button"
             onClick={onRetry}
-            className="rounded-full bg-[#F56A00] px-4 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#e05a1a] motion-reduce:transition-none"
+            className="rounded-full bg-[#0A84FF] px-4 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[#e05a1a] motion-reduce:transition-none"
           >
             Retry
           </button>

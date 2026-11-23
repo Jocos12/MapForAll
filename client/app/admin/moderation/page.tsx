@@ -134,9 +134,9 @@ export default function AdminModerationPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-[26px] font-semibold tracking-tight">{t('admin.nav.moderation')}</h1>
-          <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.moderation.subtitle')}</p>
+          <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.moderation.subtitle')}</p>
         </div>
-        <p className="text-[12px] text-[#6E5B50] dark:text-white/45">{t('admin.moderation.shortcuts')}</p>
+        <p className="text-[12px] text-[#33435F] dark:text-white/45">{t('admin.moderation.shortcuts')}</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -211,14 +211,14 @@ export default function AdminModerationPage() {
 
       <div className="grid gap-4 lg:grid-cols-[1fr_360px]">
         <div className="overflow-hidden rounded-2xl border border-black/10 bg-white dark:border-white/10 dark:bg-white/5">
-          {loading && <p className="p-4 text-[13px] text-[#6E5B50]">{t('admin.moderation.loading')}</p>}
+          {loading && <p className="p-4 text-[13px] text-[#33435F]">{t('admin.moderation.loading')}</p>}
           {!loading && items.length === 0 && (
             <EmptyState title={t('admin.empty')} body={t('admin.moderation.emptyHint')} className="border-0" />
           )}
           {!loading && items.length > 0 && (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-[13px]">
-                <thead className="border-b border-black/5 bg-black/[0.02] text-[11px] uppercase tracking-wide text-[#6E5B50] dark:border-white/10 dark:bg-white/[0.03]">
+                <thead className="border-b border-black/5 bg-black/[0.02] text-[11px] uppercase tracking-wide text-[#33435F] dark:border-white/10 dark:bg-white/[0.03]">
                   <tr>
                     <th className="w-10 px-3 py-2" />
                     <th className="px-3 py-2">{t('admin.places.colName')}</th>
@@ -256,7 +256,7 @@ export default function AdminModerationPage() {
               >
                 <ChevronLeft size={14} /> {t('admin.places.prev')}
               </button>
-              <span className="text-[12px] text-[#6E5B50]">
+              <span className="text-[12px] text-[#33435F]">
                 {`${t('admin.places.page')} ${query.page ?? 1} / ${Math.max(1, Math.ceil(data.total / (query.limit ?? 50)))}`}
               </span>
               <button
@@ -273,7 +273,7 @@ export default function AdminModerationPage() {
 
         <aside className="flex flex-col gap-3 rounded-2xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-white/5">
           {!focused ? (
-            <p className="text-[13px] text-[#6E5B50]">{t('admin.moderation.selectRow')}</p>
+            <p className="text-[13px] text-[#33435F]">{t('admin.moderation.selectRow')}</p>
           ) : (
             <>
               <DetailPanel place={focused} duplicate={dupMap.get(focused.place_id)} t={t} />
@@ -313,7 +313,7 @@ export default function AdminModerationPage() {
                     }
                     void moderate([focused.place_id], 'rejected', 'request_changes')
                   }}
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#E8672A] px-3 py-2 text-[12px] font-medium text-[#C2410C] disabled:opacity-60"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#0066CC] px-3 py-2 text-[12px] font-medium text-[#0052A3] disabled:opacity-60"
                 >
                   {t('admin.moderation.requestChanges')}
                 </button>
@@ -327,7 +327,7 @@ export default function AdminModerationPage() {
                     }
                     void moderate([focused.place_id], 'rejected')
                   }}
-                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#E8672A] px-3 py-2 text-[12px] font-medium text-white disabled:opacity-60"
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-full bg-[#0066CC] px-3 py-2 text-[12px] font-medium text-white disabled:opacity-60"
                 >
                   <X size={14} /> {t('admin.reject')}
                 </button>
@@ -348,7 +348,7 @@ export default function AdminModerationPage() {
               )}
               {selected.size > 0 && (
                 <div className="border-t border-black/5 pt-3 dark:border-white/10">
-                  <p className="mb-2 text-[12px] text-[#6E5B50]">{t('admin.moderation.bulkSelected').replace('{n}', String(selected.size))}</p>
+                  <p className="mb-2 text-[12px] text-[#33435F]">{t('admin.moderation.bulkSelected').replace('{n}', String(selected.size))}</p>
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -368,7 +368,7 @@ export default function AdminModerationPage() {
                         }
                         void moderate([...selected], 'rejected')
                       }}
-                      className="flex-1 rounded-full bg-[#E8672A] px-2 py-1.5 text-[11px] text-white disabled:opacity-60"
+                      className="flex-1 rounded-full bg-[#0066CC] px-2 py-1.5 text-[11px] text-white disabled:opacity-60"
                     >
                       {t('admin.moderation.bulkReject')}
                     </button>
@@ -407,7 +407,7 @@ function ModerationRow({
       animate={{ opacity: 1, x: 0 }}
       exit={reduce ? undefined : { opacity: 0, x: 12 }}
       transition={{ duration: reduce ? 0 : 0.2 }}
-      className={`cursor-pointer border-b border-black/5 dark:border-white/5 ${active ? 'bg-[#E8672A]/8' : 'hover:bg-black/[0.02] dark:hover:bg-white/[0.03]'}`}
+      className={`cursor-pointer border-b border-black/5 dark:border-white/5 ${active ? 'bg-[#0066CC]/8' : 'hover:bg-black/[0.02] dark:hover:bg-white/[0.03]'}`}
       onClick={onFocus}
     >
       <td className="px-3 py-2" onClick={(e) => e.stopPropagation()}>
@@ -417,7 +417,7 @@ function ModerationRow({
         <div className="flex items-start gap-2">
           <div>
             <p className="font-medium">{row.name}</p>
-            {row.claimed_by_owner && <p className="text-[11px] text-[#E8672A]">{t('admin.claimed')}</p>}
+            {row.claimed_by_owner && <p className="text-[11px] text-[#0066CC]">{t('admin.claimed')}</p>}
             {duplicate && (
               <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400">
                 <AlertTriangle size={12} /> {t('admin.moderation.duplicateWarning')}
@@ -427,9 +427,9 @@ function ModerationRow({
           </div>
         </div>
       </td>
-      <td className="px-3 py-2 text-[#6E5B50] dark:text-white/55">{row.categories.join(', ')}</td>
-      <td className="px-3 py-2 text-[#6E5B50] dark:text-white/55">{row.sector ?? '—'}</td>
-      <td className="px-3 py-2 text-[#6E5B50] dark:text-white/55">{row.created_at?.slice(0, 10) ?? '—'}</td>
+      <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.categories.join(', ')}</td>
+      <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.sector ?? '—'}</td>
+      <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.created_at?.slice(0, 10) ?? '—'}</td>
     </motion.tr>
   )
 }
@@ -447,7 +447,7 @@ function DetailPanel({
     <>
       <div>
         <h2 className="font-display text-lg font-semibold">{place.name}</h2>
-        <p className="mt-1 text-[12px] text-[#6E5B50] dark:text-white/55">{place.address}</p>
+        <p className="mt-1 text-[12px] text-[#33435F] dark:text-white/55">{place.address}</p>
         <PlaceBadges place={place} className="mt-2" />
       </div>
       <ul className="space-y-1 text-[12px]">
@@ -475,10 +475,10 @@ function DetailPanel({
         </div>
       )}
       <dl className="grid grid-cols-2 gap-2 text-[12px]">
-        <div><dt className="text-[#6E5B50]">{t('admin.places.colStatus')}</dt><dd>{place.status}</dd></div>
-        <div><dt className="text-[#6E5B50]">{t('admin.places.colSource')}</dt><dd>{place.source ?? '—'}</dd></div>
-        <div><dt className="text-[#6E5B50]">{t('admin.places.colSector')}</dt><dd>{place.sector ?? '—'}</dd></div>
-        <div><dt className="text-[#6E5B50]">Lat/Lng</dt><dd>{place.coordinates.lat.toFixed(5)}, {place.coordinates.lng.toFixed(5)}</dd></div>
+        <div><dt className="text-[#33435F]">{t('admin.places.colStatus')}</dt><dd>{place.status}</dd></div>
+        <div><dt className="text-[#33435F]">{t('admin.places.colSource')}</dt><dd>{place.source ?? '—'}</dd></div>
+        <div><dt className="text-[#33435F]">{t('admin.places.colSector')}</dt><dd>{place.sector ?? '—'}</dd></div>
+        <div><dt className="text-[#33435F]">Lat/Lng</dt><dd>{place.coordinates.lat.toFixed(5)}, {place.coordinates.lng.toFixed(5)}</dd></div>
       </dl>
       <AdminPlaceMiniMap lat={place.coordinates.lat} lng={place.coordinates.lng} label={place.name} />
     </>

@@ -55,7 +55,7 @@ export function HoursEditor({ value, legacy, onChange }: Props) {
                   type="checkbox"
                   checked={!row.closed}
                   onChange={(e) => patchDay(day, { closed: !e.target.checked })}
-                  className="h-4 w-4 accent-[#E8672A]"
+                  className="h-4 w-4 accent-[#0066CC]"
                 />
                 {row.closed ? t('biz.hours.closed') : t('biz.hours.open')}
               </label>
@@ -67,7 +67,7 @@ export function HoursEditor({ value, legacy, onChange }: Props) {
                     type="time"
                     value={row.open}
                     onChange={(e) => patchDay(day, { open: e.target.value })}
-                    className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2 text-[13px] tabular-nums outline-none focus:border-[#E8672A] focus:ring-2 focus:ring-[#E8672A]/20"
+                    className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2 text-[13px] tabular-nums outline-none focus:border-[#0066CC] focus:ring-2 focus:ring-[#0066CC]/20"
                   />
                   <span aria-hidden className="text-[#71717A]">–</span>
                   <label htmlFor={`${id}-close`} className="sr-only">{t('biz.hours.to')} {t(`biz.days.${day}`)}</label>
@@ -76,7 +76,7 @@ export function HoursEditor({ value, legacy, onChange }: Props) {
                     type="time"
                     value={row.close}
                     onChange={(e) => patchDay(day, { close: e.target.value })}
-                    className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2 text-[13px] tabular-nums outline-none focus:border-[#E8672A] focus:ring-2 focus:ring-[#E8672A]/20"
+                    className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2 text-[13px] tabular-nums outline-none focus:border-[#0066CC] focus:ring-2 focus:ring-[#0066CC]/20"
                   />
                 </span>
               )}
@@ -84,7 +84,7 @@ export function HoursEditor({ value, legacy, onChange }: Props) {
           )
         })}
       </div>
-      <button type="button" onClick={copyMonday} className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#C2410C] hover:underline">
+      <button type="button" onClick={copyMonday} className="mt-2 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#0052A3] hover:underline">
         <Copy size={13} />
         {t('biz.hours.copyMonday')}
       </button>

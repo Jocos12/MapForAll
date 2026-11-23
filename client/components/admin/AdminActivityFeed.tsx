@@ -47,7 +47,7 @@ const ACTION_META: Record<string, ActionMeta> = {
   },
   'place.update': {
     icon: MapPin,
-    tone: 'bg-[#E8672A]/12 text-[#E8672A]',
+    tone: 'bg-[#0066CC]/12 text-[#0066CC]',
     href: (i) => (i.target ? `/admin/places` : '/admin/places'),
   },
   'place.pause': {
@@ -107,7 +107,7 @@ const ACTION_META: Record<string, ActionMeta> = {
   },
   'report.ignore': {
     icon: FileWarning,
-    tone: 'bg-[#6E5B50]/12 text-[#6E5B50] dark:text-white/60',
+    tone: 'bg-[#33435F]/12 text-[#33435F] dark:text-white/60',
     href: () => '/admin/reports',
   },
   'report.disable_place': {
@@ -127,24 +127,24 @@ const ACTION_META: Record<string, ActionMeta> = {
   },
   'scoring.update': {
     icon: FlaskConical,
-    tone: 'bg-[#E8672A]/12 text-[#E8672A]',
+    tone: 'bg-[#0066CC]/12 text-[#0066CC]',
     href: () => '/admin/scoring',
   },
   'settings.update': {
     icon: Settings2,
-    tone: 'bg-[#6E5B50]/12 text-[#6E5B50] dark:text-white/60',
+    tone: 'bg-[#33435F]/12 text-[#33435F] dark:text-white/60',
     href: () => '/admin/settings',
   },
   'demo.start': {
     icon: Sparkles,
-    tone: 'bg-[#E8672A]/12 text-[#E8672A]',
+    tone: 'bg-[#0066CC]/12 text-[#0066CC]',
     href: () => '/admin/dashboard',
   },
 }
 
 const FALLBACK: ActionMeta = {
   icon: Sparkles,
-  tone: 'bg-[#E8672A]/12 text-[#E8672A]',
+  tone: 'bg-[#0066CC]/12 text-[#0066CC]',
 }
 
 function relativeTime(iso: string, lang: string): string {
@@ -191,11 +191,11 @@ export function AdminActivityFeed({ items }: { items: ActivityItem[] }) {
       <div className="flex items-center justify-between gap-3 border-b border-black/[0.05] px-5 py-4 dark:border-white/10">
         <div>
           <h2 className="text-[15px] font-semibold tracking-tight">{t('admin.dashboard.activityTitle')}</h2>
-          <p className="mt-0.5 text-[12px] text-[#6E5B50] dark:text-white/45">{t('admin.dashboard.activityPoll')}</p>
+          <p className="mt-0.5 text-[12px] text-[#33435F] dark:text-white/45">{t('admin.dashboard.activityPoll')}</p>
         </div>
         <Link
           href="/admin/audit"
-          className="rounded-full border border-black/10 px-3 py-1.5 text-[12px] font-medium text-[#6E5B50] transition hover:border-[#E8672A]/40 hover:text-[#E8672A] dark:border-white/15 dark:text-white/55"
+          className="rounded-full border border-black/10 px-3 py-1.5 text-[12px] font-medium text-[#33435F] transition hover:border-[#0066CC]/40 hover:text-[#0066CC] dark:border-white/15 dark:text-white/55"
         >
           {t('admin.dashboard.activityViewAll')}
         </Link>
@@ -215,7 +215,7 @@ export function AdminActivityFeed({ items }: { items: ActivityItem[] }) {
             const key = a.id || `${a.at}-${a.action}-${i}`
 
             const row = (
-              <div className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-[#E8672A]/[0.04] dark:hover:bg-white/[0.03] sm:px-5">
+              <div className="flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-[#0066CC]/[0.04] dark:hover:bg-white/[0.03] sm:px-5">
                 <span
                   className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${meta.tone}`}
                   aria-hidden
@@ -224,16 +224,16 @@ export function AdminActivityFeed({ items }: { items: ActivityItem[] }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-[13.5px] font-semibold text-[#1A1614] dark:text-[#FBF3E7]">
+                    <span className="text-[13.5px] font-semibold text-[#08122B] dark:text-[#EEF3F9]">
                       {resolvedLabel}
                     </span>
                     {a.target ? (
-                      <span className="rounded-md bg-black/[0.04] px-1.5 py-0.5 font-mono text-[11px] text-[#6E5B50] dark:bg-white/10 dark:text-white/55">
+                      <span className="rounded-md bg-black/[0.04] px-1.5 py-0.5 font-mono text-[11px] text-[#33435F] dark:bg-white/10 dark:text-white/55">
                         {shortTarget(a.target)}
                       </span>
                     ) : null}
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-[#6E5B50] dark:text-white/45">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-[#33435F] dark:text-white/45">
                     <span className="inline-flex items-center gap-1.5">
                       <Avatar name={shortActor(a.actor)} seed={a.actor} size="sm" />
                       <span className="truncate">{shortActor(a.actor)}</span>
@@ -250,7 +250,7 @@ export function AdminActivityFeed({ items }: { items: ActivityItem[] }) {
             return (
               <li key={key}>
                 {href ? (
-                  <Link href={href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E8672A]/50">
+                  <Link href={href} className="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066CC]/50">
                     {row}
                   </Link>
                 ) : (

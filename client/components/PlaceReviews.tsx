@@ -175,7 +175,7 @@ export function PlaceReviews({ placeId, onSummary }: { placeId: string; onSummar
             type="button"
             disabled={rating < 1 || busy}
             onClick={() => void save()}
-            className="mt-2 inline-flex h-9 items-center rounded-full bg-[#F56A00] px-4 text-[12px] font-medium text-white disabled:opacity-50"
+            className="mt-2 inline-flex h-9 items-center rounded-full bg-[#0A84FF] px-4 text-[12px] font-medium text-white disabled:opacity-50"
           >
             {t('reviews.save')}
           </button>
@@ -199,8 +199,8 @@ export function PlaceReviews({ placeId, onSummary }: { placeId: string; onSummar
             </p>
             {review.comment && <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--text-secondary)]">{review.comment}</p>}
             {review.reply && (
-              <div className="mt-2 border-l-2 border-[#E8672A] pl-2.5">
-                <p className="text-[11px] font-medium text-[#E8672A]">{t('reviews.ownerReply')}</p>
+              <div className="mt-2 border-l-2 border-[#0066CC] pl-2.5">
+                <p className="text-[11px] font-medium text-[#0066CC]">{t('reviews.ownerReply')}</p>
                 <p className="text-[12.5px] leading-relaxed text-[var(--text-secondary)]">{review.reply.text}</p>
               </div>
             )}

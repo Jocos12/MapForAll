@@ -92,21 +92,21 @@ export default function AdminReviewsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-2xl font-semibold">{t('admin.nav.reviews')}</h1>
-        <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.reviews.subtitle')}</p>
+        <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.reviews.subtitle')}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setTab('reviews')}
-          className={`rounded-full px-4 py-1.5 text-[13px] ${tab === 'reviews' ? 'bg-[#E8672A] text-white' : 'border border-black/10'}`}
+          className={`rounded-full px-4 py-1.5 text-[13px] ${tab === 'reviews' ? 'bg-[#0066CC] text-white' : 'border border-black/10'}`}
         >
           {t('admin.reviews.tabReviews')}
         </button>
         <button
           type="button"
           onClick={() => setTab('exists')}
-          className={`rounded-full px-4 py-1.5 text-[13px] ${tab === 'exists' ? 'bg-[#E8672A] text-white' : 'border border-black/10'}`}
+          className={`rounded-full px-4 py-1.5 text-[13px] ${tab === 'exists' ? 'bg-[#0066CC] text-white' : 'border border-black/10'}`}
         >
           {t('admin.reviews.tabExists')}
         </button>
@@ -132,7 +132,7 @@ export default function AdminReviewsPage() {
       </div>
 
       {tab === 'exists' && (
-        <p className="text-[13px] text-[#6E5B50]">
+        <p className="text-[13px] text-[#33435F]">
           {t('admin.reviews.thresholdHint').replace('{n}', String(threshold))}
         </p>
       )}
@@ -158,10 +158,10 @@ export default function AdminReviewsPage() {
                         <span className="ml-2 rounded bg-black/10 px-1.5 text-[10px] uppercase">{t('admin.reviews.hidden')}</span>
                       )}
                       {r.flag !== 'none' && (
-                        <span className="ml-2 rounded bg-[#E8672A]/15 px-1.5 text-[10px] text-[#E8672A]">{r.flag}</span>
+                        <span className="ml-2 rounded bg-[#0066CC]/15 px-1.5 text-[10px] text-[#0066CC]">{r.flag}</span>
                       )}
                     </p>
-                    <p className="mt-1 text-[12px] text-[#6E5B50]">{r.placeName || '—'}</p>
+                    <p className="mt-1 text-[12px] text-[#33435F]">{r.placeName || '—'}</p>
                     <p className="mt-2 text-[13px]">{r.comment.trim() ? r.comment : '—'}</p>
                   </div>
                   <div className="mt-2 flex gap-2 md:mt-0">
@@ -190,7 +190,7 @@ export default function AdminReviewsPage() {
           <EmptyState title={t('admin.reviews.existsEmpty')} />
         ) : (
           <table className="w-full text-left text-[13px]">
-            <thead className="bg-[#F7F1E8]/80 text-[12px] uppercase tracking-wide dark:bg-white/5">
+            <thead className="bg-[#F2F6FB]/80 text-[12px] uppercase tracking-wide dark:bg-white/5">
               <tr>
                 <th className="px-4 py-2">{t('admin.places.colName')}</th>
                 <th className="px-4 py-2">{t('admin.reviews.confirmations')}</th>

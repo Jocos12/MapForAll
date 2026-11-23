@@ -9,7 +9,7 @@ import { reverseGeocode } from '@/lib/reverseGeocode'
 const KIGALI: [number, number] = [-1.9536, 30.0606]
 
 const PIN_HTML =
-  '<span style="display:block;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#E8672A;border:3px solid #fff;box-shadow:0 6px 14px rgba(232,103,42,.45),0 2px 4px rgba(0,0,0,.25)"></span>'
+  '<span style="display:block;width:32px;height:32px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0066CC;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,102,204,.45),0 2px 4px rgba(0,0,0,.25)"></span>'
 
 export interface AddressResolveState {
   loading: boolean
@@ -166,7 +166,7 @@ export function LocationPicker({ latitude, longitude, onChange, onAddressResolve
             </div>
           ) : geoFailed && latitude != null ? (
             <div>
-              <p className="text-[12.5px] text-[#9A3412]">{t('biz.form.addressNotFound')}</p>
+              <p className="text-[12.5px] text-[#003F7F]">{t('biz.form.addressNotFound')}</p>
               {latitude != null && longitude != null && (
                 <p className="mt-0.5 text-[11px] tabular-nums text-[#A1A1AA]">
                   {latitude.toFixed(5)}, {longitude.toFixed(5)}
@@ -184,7 +184,7 @@ export function LocationPicker({ latitude, longitude, onChange, onAddressResolve
         <button
           type="button"
           onClick={locate}
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#D4D4D8] bg-white px-3 text-[12.5px] font-medium text-[#1A1614] transition-colors hover:border-[#E8672A] hover:text-[#C2410C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8672A]"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#D4D4D8] bg-white px-3 text-[12.5px] font-medium text-[#08122B] transition-colors hover:border-[#0066CC] hover:text-[#0052A3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]"
         >
           {locating ? <Loader2 size={14} className="animate-spin" /> : <Crosshair size={14} />}
           {locating ? t('business.locating') : t('biz.form.useLocation')}

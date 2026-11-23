@@ -16,13 +16,13 @@ const config: Config = {
         text3:    'rgb(var(--color-text3)    / <alpha-value>)',
         border:   'rgb(var(--color-border)   / <alpha-value>)',
         // Fixed accent colors — same in both themes
-        gold:       { DEFAULT: '#F56A00', light: '#FF8C2F', dim: '#7A3500' },
-        terracotta: { DEFAULT: '#C45C26', light: '#E08A5A', dim: '#8C3A12' },
-        cream:      { DEFAULT: '#F6F0E6', deep: '#E7DCCB' },
-        ink:        { DEFAULT: '#1A1614', soft: '#2A2420' },
+        gold:       { DEFAULT: '#0A84FF', light: '#3D9BFF', dim: '#003F7F' },
+        terracotta: { DEFAULT: '#0066CC', light: '#4DA6FF', dim: '#003F7F' },
+        cream:      { DEFAULT: '#EEF3F9', deep: '#DDE6F1' },
+        ink:        { DEFAULT: '#08122B', soft: '#141F38' },
         green:      { DEFAULT: '#00C47A', dim: '#0A4A36' },
         danger:     { DEFAULT: '#FF5A57', dim: '#7A1F1D' },
-        brand:      { DEFAULT: '#F56A00', dark: '#C44A00' },
+        brand:      { DEFAULT: '#0A84FF', dark: '#0066CC' },
         // Login "Path & Paper" palette; values are defined on .pp-root in
         // app/login/path-paper.css, so these only resolve inside that page.
         pp: {
@@ -36,23 +36,20 @@ const config: Config = {
           field: 'var(--field)',
           error: 'var(--error)',
         },
-        // The chat UI was built on Tailwind's yellow-orange `amber` scale, which
-        // clashed with the landing page's vivid orange (#F56A00). Re-anchor the
-        // whole `amber` scale onto that orange so every existing `amber-*` class
-        // across the app renders in the single brand palette — `amber-600` lands
-        // exactly on the landing's primary #F56A00. (Keeps light/dark consistent.)
+        // ConnectRwanda AI: the `amber` scale (used across the app) is re-anchored on the
+        // landing page's blue so every portal shares one brand colour (`amber-600` = #0A84FF).
         amber: {
-          50:  '#FFF4EC',
-          100: '#FFE2CC',
-          200: '#FFD0AC',
-          300: '#FFA94D',
-          400: '#FF8C2F',
-          500: '#FF7A1A',
-          600: '#F56A00',
-          700: '#D45400',
-          800: '#A84200',
-          900: '#7A3500',
-          950: '#431C00',
+          50:  '#EEF6FF',
+          100: '#D9EBFF',
+          200: '#B8DBFF',
+          300: '#85C2FF',
+          400: '#4DA6FF',
+          500: '#2A93FF',
+          600: '#0A84FF',
+          700: '#0066CC',
+          800: '#0052A3',
+          900: '#003F7F',
+          950: '#022A55',
         },
       },
       fontFamily: {

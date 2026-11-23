@@ -27,7 +27,7 @@ const SectorMap = dynamic(
   { ssr: false, loading: () => <Skeleton className="h-[260px] rounded-xl" /> },
 )
 
-const BRAND = '#E8672A'
+const BRAND = '#0066CC'
 const COLORS = [BRAND, '#1F8A5B', '#3B82F6', '#854D0E', '#7C3AED', '#0D9488', '#DC2626', '#64748B']
 
 export type DashboardChartsData = {

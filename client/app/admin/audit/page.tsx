@@ -48,9 +48,9 @@ export default function AdminAuditPage() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-semibold">{t('admin.nav.audit')}</h1>
-          <p className="mt-1 text-[14px] text-[#6E5B50] dark:text-white/55">{t('admin.audit.subtitle')}</p>
+          <p className="mt-1 text-[14px] text-[#33435F] dark:text-white/55">{t('admin.audit.subtitle')}</p>
         </div>
-        <a href={exportHref} className="inline-flex items-center gap-1.5 rounded-full border border-[#E8672A]/40 px-3 py-1.5 text-[12px] font-medium text-[#E8672A]">
+        <a href={exportHref} className="inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/40 px-3 py-1.5 text-[12px] font-medium text-[#0066CC]">
           <Download size={14} /> {t('admin.audit.export')}
         </a>
       </div>
@@ -68,7 +68,7 @@ export default function AdminAuditPage() {
           placeholder={t('admin.audit.filterActor')}
           className="rounded-full border border-black/10 px-3 py-2 text-[13px] dark:border-white/10 dark:bg-white/5"
         />
-        <button type="button" onClick={() => void load()} className="rounded-full bg-[#E8672A] px-4 py-2 text-[13px] text-white">
+        <button type="button" onClick={() => void load()} className="rounded-full bg-[#0066CC] px-4 py-2 text-[13px] text-white">
           {t('admin.audit.apply')}
         </button>
       </div>
@@ -78,7 +78,7 @@ export default function AdminAuditPage() {
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-black/[0.06] bg-white dark:border-white/10 dark:bg-white/[0.04]">
           <table className="min-w-full text-left text-[13px]">
-            <thead className="border-b border-black/5 text-[11px] uppercase tracking-wide text-[#6E5B50] dark:border-white/10">
+            <thead className="border-b border-black/5 text-[11px] uppercase tracking-wide text-[#33435F] dark:border-white/10">
               <tr>
                 <th className="px-3 py-2">{t('admin.audit.when')}</th>
                 <th className="px-3 py-2">{t('admin.audit.action')}</th>
@@ -91,13 +91,13 @@ export default function AdminAuditPage() {
                 <tr key={row.id} className="border-b border-black/5 dark:border-white/5">
                   <td className="px-3 py-2 whitespace-nowrap text-[12px]">{row.at ? new Date(row.at).toLocaleString() : '—'}</td>
                   <td className="px-3 py-2 font-mono text-[12px]">{row.action}</td>
-                  <td className="px-3 py-2">{row.actor_email || '—'} <span className="text-[11px] text-[#6E5B50]">({row.actor_role})</span></td>
+                  <td className="px-3 py-2">{row.actor_email || '—'} <span className="text-[11px] text-[#33435F]">({row.actor_role})</span></td>
                   <td className="px-3 py-2">{row.target_type} · <span className="font-mono text-[11px]">{row.target_id}</span></td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {items.length === 0 && <p className="px-4 py-8 text-center text-[#6E5B50]">{t('admin.audit.empty')}</p>}
+          {items.length === 0 && <p className="px-4 py-8 text-center text-[#33435F]">{t('admin.audit.empty')}</p>}
         </div>
       )}
     </div>

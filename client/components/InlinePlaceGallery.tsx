@@ -203,7 +203,7 @@ export function PhotoGallery({
         ))}
       </div>
       {attribution && (
-        <p className="mt-1.5 text-[10px] text-[#8A7364] dark:text-gray-500">Photo : {attribution}</p>
+        <p className="mt-1.5 text-[10px] text-[#4F607C] dark:text-gray-500">Photo : {attribution}</p>
       )}
       {open != null && (
         <div

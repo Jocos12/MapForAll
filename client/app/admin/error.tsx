@@ -7,7 +7,7 @@ export default function AdminError({ reset }: { error: Error; reset: () => void 
       <button
         type="button"
         onClick={() => reset()}
-        className="mt-4 rounded-xl bg-[#E8672A] px-4 py-2 text-[13px] font-medium text-white"
+        className="mt-4 rounded-xl bg-[#0066CC] px-4 py-2 text-[13px] font-medium text-white"
       >
         Retry
       </button>

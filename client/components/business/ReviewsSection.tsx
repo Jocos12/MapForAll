@@ -69,7 +69,7 @@ function ReviewRow({ placeId, review, onReplied }: { placeId: string; review: Ow
           </span>
         )}
         {!review.reply && (
-          <span className="ml-auto rounded-full bg-[#FDE8DC] px-2 py-0.5 text-[11px] font-semibold text-[#9A3412]">{t('biz.reviews.toAnswer')}</span>
+          <span className="ml-auto rounded-full bg-[#E3EEFB] px-2 py-0.5 text-[11px] font-semibold text-[#003F7F]">{t('biz.reviews.toAnswer')}</span>
         )}
       </div>
       <p className="mt-2 text-[13.5px] leading-relaxed text-[#27272A]">
@@ -78,12 +78,12 @@ function ReviewRow({ placeId, review, onReplied }: { placeId: string; review: Ow
 
       {review.reply && !editing && (
         <div className="mt-3 flex gap-2 rounded-xl bg-[#F7F7F8] px-3 py-2.5">
-          <CornerDownRight size={14} className="mt-0.5 shrink-0 text-[#E8672A]" aria-hidden />
+          <CornerDownRight size={14} className="mt-0.5 shrink-0 text-[#0066CC]" aria-hidden />
           <div className="min-w-0 flex-1">
-            <p className="text-[11.5px] font-semibold text-[#C2410C]">{t('reviews.ownerReply')}</p>
+            <p className="text-[11.5px] font-semibold text-[#0052A3]">{t('reviews.ownerReply')}</p>
             <p className="text-[13px] leading-relaxed text-[#27272A]">{review.reply.text}</p>
             <div className="mt-1.5 flex gap-3 text-[12px] text-[#52525B]">
-              <button type="button" onClick={() => setEditing(true)} className={`inline-flex items-center gap-1 rounded hover:text-[#C2410C] ${BIZ.focus}`}>
+              <button type="button" onClick={() => setEditing(true)} className={`inline-flex items-center gap-1 rounded hover:text-[#0052A3] ${BIZ.focus}`}>
                 <Pencil size={12} />{t('biz.reviews.edit')}
               </button>
               <button type="button" disabled={busy} onClick={() => void save('')} className={`inline-flex items-center gap-1 rounded hover:text-[#B91C1C] ${BIZ.focus}`}>
@@ -179,7 +179,7 @@ export function ReviewsSection({
               aria-pressed={filter === id}
               onClick={() => setFilter(id)}
               className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] font-medium transition-colors ${BIZ.focus} ${
-                filter === id ? 'border-[#1A1614] bg-[#1A1614] text-white' : 'border-[#D4D4D8] bg-white text-[#3F3F46] hover:border-[#A1A1AA]'
+                filter === id ? 'border-[#08122B] bg-[#08122B] text-white' : 'border-[#D4D4D8] bg-white text-[#3F3F46] hover:border-[#A1A1AA]'
               }`}
             >
               {t(`biz.reviews.filters.${id}`)}

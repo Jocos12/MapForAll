@@ -234,7 +234,7 @@ export default function BillingPage() {
                 </div>
                 <a
                   href="/api/auth/google"
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#F56A00] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#e05a1a]"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#0A84FF] px-5 py-3 text-[14px] font-semibold text-white transition-colors hover:bg-[#e05a1a]"
                 >
                   <LogIn size={16} /> Continue with Google
                 </a>
@@ -254,12 +254,12 @@ export default function BillingPage() {
                         key={p.id}
                         className={`relative flex flex-col rounded-3xl p-6 ring-1 transition-shadow ${
                           featured
-                            ? 'bg-white shadow-[0_24px_70px_rgba(245,106,0,0.18)] ring-[#F56A00]/40 dark:bg-[#161119]'
+                            ? 'bg-white shadow-[0_24px_70px_rgba(10,132,255,0.18)] ring-[#0A84FF]/40 dark:bg-[#161119]'
                             : 'bg-white shadow-[0_12px_40px_rgba(0,0,0,0.08)] ring-black/5 hover:shadow-[0_18px_54px_rgba(0,0,0,0.12)] dark:bg-[#131318] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)] dark:ring-white/10'
                         }`}
                       >
                         {featured && (
-                          <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-[#F56A00] px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
+                          <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-[#0A84FF] px-2.5 py-1 text-[11px] font-semibold text-white shadow-sm">
                             <Zap size={12} /> Most popular
                           </span>
                         )}
@@ -271,7 +271,7 @@ export default function BillingPage() {
                             {p.priceDisplay}
                           </span>
                         </p>
-                        <p className="mt-1 flex items-center gap-1.5 text-[13px] font-medium text-[#F56A00]">
+                        <p className="mt-1 flex items-center gap-1.5 text-[13px] font-medium text-[#0A84FF]">
                           <Sparkles size={14} /> {p.credits} generations
                         </p>
                         <p className="mt-3 text-[13px] leading-relaxed text-gray-500 dark:text-gray-400">
@@ -282,7 +282,7 @@ export default function BillingPage() {
                           onClick={() => buy(p.id)}
                           className={`mt-6 flex items-center justify-center gap-2 rounded-full px-4 py-3 text-[14px] font-semibold transition-colors disabled:cursor-wait disabled:opacity-60 ${
                             featured
-                              ? 'bg-[#F56A00] text-white hover:bg-[#e05a1a]'
+                              ? 'bg-[#0A84FF] text-white hover:bg-[#e05a1a]'
                               : 'bg-gray-900 text-white hover:bg-black dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100'
                           }`}
                         >
@@ -312,7 +312,7 @@ export default function BillingPage() {
                     'Used only after your daily free runs',
                   ].map((t) => (
                     <li key={t} className="flex items-center gap-1.5">
-                      <Check size={13} className="text-[#F56A00]" /> {t}
+                      <Check size={13} className="text-[#0A84FF]" /> {t}
                     </li>
                   ))}
                 </ul>
@@ -342,7 +342,7 @@ function StatusCard({
     <div className="overflow-hidden rounded-3xl bg-white shadow-[0_18px_60px_rgba(0,0,0,0.10),0_1px_6px_rgba(0,0,0,0.05)] ring-1 ring-black/5 dark:bg-[#131318] dark:shadow-[0_18px_60px_rgba(0,0,0,0.6)] dark:ring-white/10">
       <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F56A00]/10 px-2.5 py-1 text-[12px] font-semibold text-[#F56A00]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0A84FF]/10 px-2.5 py-1 text-[12px] font-semibold text-[#0A84FF]">
             <Sparkles size={12} /> {planLabel} plan
           </span>
           <p className="mt-3 font-display text-[28px] font-semibold tracking-[-0.02em] text-gray-900 dark:text-gray-50 sm:text-[32px]">
@@ -391,13 +391,13 @@ function Stat({
     <div
       className={`min-w-[104px] rounded-2xl px-4 py-3 text-center ${
         accent
-          ? 'bg-[#F56A00]/10'
+          ? 'bg-[#0A84FF]/10'
           : 'bg-gray-100 dark:bg-white/5'
       }`}
     >
       <p
         className={`font-display text-[26px] font-semibold leading-none ${
-          accent ? 'text-[#F56A00]' : 'text-gray-900 dark:text-gray-50'
+          accent ? 'text-[#0A84FF]' : 'text-gray-900 dark:text-gray-50'
         }`}
       >
         {value}

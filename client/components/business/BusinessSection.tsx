@@ -20,7 +20,7 @@ export const STATUS_DOT: Record<OwnerBadge, string> = {
   validated: 'bg-[#2E8B57]',
   in_review: 'bg-[#E0A800]',
   draft: 'bg-[#A1A1AA]',
-  changes_requested: 'bg-[#C2410C]',
+  changes_requested: 'bg-[#0052A3]',
   rejected: 'bg-[#DC2626]',
   paused: 'bg-[#71717A]',
   archived: 'bg-[#71717A]',
@@ -70,7 +70,7 @@ export function BusinessSection({ data, formKey, saving, saveError, saveOk, onSa
                   onClick={() => !active && onSwitch(row.place_id)}
                   aria-current={active ? 'true' : undefined}
                   className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors ${BIZ.focus} ${
-                    active ? 'border-[#E8672A] bg-[#FFF7F2] ring-1 ring-[#E8672A]' : 'border-[#E4E4E7] hover:border-[#A1A1AA]'
+                    active ? 'border-[#0066CC] bg-[#FFF7F2] ring-1 ring-[#0066CC]' : 'border-[#E4E4E7] hover:border-[#A1A1AA]'
                   }`}
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#3F3F46]">
@@ -83,7 +83,7 @@ export function BusinessSection({ data, formKey, saving, saveError, saveOk, onSa
                       {t(`biz.status.${key}`)}
                     </span>
                   </span>
-                  {active && <Check size={16} className="shrink-0 text-[#C2410C]" aria-label={t('biz.places.active')} />}
+                  {active && <Check size={16} className="shrink-0 text-[#0052A3]" aria-label={t('biz.places.active')} />}
                 </button>
               </li>
             )

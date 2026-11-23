@@ -45,7 +45,7 @@ function Skeleton() {
       {/* Pure CSS: shows up only if the page script never took over (no React timer can fire then). */}
       <p className="biz-stuck text-[13.5px] text-[#52525B]">
         {t('biz.load.stuck')}{' '}
-        <a href="" className="font-semibold text-[#C2410C] underline underline-offset-2">{t('biz.load.reload')}</a>
+        <a href="" className="font-semibold text-[#0052A3] underline underline-offset-2">{t('biz.load.reload')}</a>
       </p>
     </div>
   )
@@ -172,8 +172,8 @@ export default function BusinessDashboard() {
       if (!el) return
       el.scrollIntoView({ behavior: 'smooth', block: 'center' })
       el.querySelector<HTMLElement>('input, textarea, select, button')?.focus({ preventScroll: true })
-      el.classList.add('ring-2', 'ring-[#E8672A]', 'rounded-xl')
-      window.setTimeout(() => el.classList.remove('ring-2', 'ring-[#E8672A]', 'rounded-xl'), 1800)
+      el.classList.add('ring-2', 'ring-[#0066CC]', 'rounded-xl')
+      window.setTimeout(() => el.classList.remove('ring-2', 'ring-[#0066CC]', 'rounded-xl'), 1800)
     }, 120)
   }, [section, data])
 

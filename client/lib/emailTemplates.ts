@@ -12,10 +12,10 @@ export function mailLang(value: unknown): MailLang {
   return value === 'en' || value === 'rw' ? value : 'fr'
 }
 
-const ORANGE = '#E8672A'
-const INK = '#1A1614'
-const MUTED = '#6E5B50'
-const CREAM = '#FBF3E7'
+const ORANGE = '#0066CC'
+const INK = '#08122B'
+const MUTED = '#33435F'
+const CREAM = '#EEF3F9'
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 
 function esc(value: string): string {
@@ -147,10 +147,10 @@ export function welcomeEmail({ name, role, lang, loginUrl }: { name: string; rol
   const roleLine = role === 'business_owner' ? s.owner : s.client
   const content = `
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;">${esc(fill(s.heading, vars))}</h1>
-      <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(s.intro)}</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FDE8DC;border-radius:14px;">
+      <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(s.intro)}</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E3EEFB;border-radius:14px;">
         <tr><td style="padding:16px 18px;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#B8441A;">${esc(s.roleTitle)}</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0052A3;">${esc(s.roleTitle)}</div>
           <div style="margin-top:6px;font-size:15px;line-height:1.55;color:${INK};">${esc(roleLine)}</div>
         </td></tr>
       </table>
@@ -238,7 +238,7 @@ export function placeValidatedEmail({
   const vars = { name, place: placeName }
   const content = `
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;">${esc(fill(s.heading, vars))}</h1>
-      <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(fill(s.intro, vars))}</p>
+      <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(fill(s.intro, vars))}</p>
       ${button(appUrl, s.cta)}`
   return {
     subject: fill(s.subject, vars),
@@ -298,10 +298,10 @@ export function placeSuspendedEmail({
   const reasonLine = reason.trim() || s.reasonEmpty
   const content = `
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;">${esc(fill(s.heading, vars))}</h1>
-      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(fill(s.intro, vars))}</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FDE8DC;border-radius:14px;">
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(fill(s.intro, vars))}</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E3EEFB;border-radius:14px;">
         <tr><td style="padding:16px 18px;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#B8441A;">${esc(s.reasonTitle)}</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0052A3;">${esc(s.reasonTitle)}</div>
           <div style="margin-top:6px;font-size:15px;line-height:1.55;color:${INK};">${esc(reasonLine)}</div>
         </td></tr>
       </table>
@@ -351,8 +351,8 @@ export function reportResolvedEmail({
   const vars = { place: placeName }
   const content = `
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;">${esc(s.heading)}</h1>
-      <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(fill(s.intro, vars))}</p>
-      <p style="margin:0;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(s.body)}</p>`
+      <p style="margin:0 0 12px;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(fill(s.intro, vars))}</p>
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(s.body)}</p>`
   return {
     subject: s.subject,
     html: layout({ lang, preheader: s.preheader, content, footer: s.footer }),
@@ -378,10 +378,10 @@ export function placeRejectedEmail({
   const reasonLine = reason.trim() || s.reasonEmpty
   const content = `
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;">${esc(fill(s.heading, vars))}</h1>
-      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(fill(s.intro, vars))}</p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FDE8DC;border-radius:14px;">
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(fill(s.intro, vars))}</p>
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#E3EEFB;border-radius:14px;">
         <tr><td style="padding:16px 18px;">
-          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#B8441A;">${esc(s.reasonTitle)}</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#0052A3;">${esc(s.reasonTitle)}</div>
           <div style="margin-top:6px;font-size:15px;line-height:1.55;color:${INK};">${esc(reasonLine)}</div>
         </td></tr>
       </table>
@@ -444,7 +444,7 @@ export function placeChangesEmail({
   const reasonLine = reason.trim() || s.reasonEmpty
   const content = `
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;">${esc(fill(s.heading, vars))}</h1>
-      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(fill(s.intro, vars))}</p>
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(fill(s.intro, vars))}</p>
       <p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:${INK};"><strong>${esc(s.reasonTitle)}:</strong> ${esc(reasonLine)}</p>
       ${button(`${appUrl}/business/dashboard`, s.cta)}`
   return {
@@ -460,8 +460,8 @@ export function otpEmail({ name, code, lang, minutes }: { name: string; code: st
   const spaced = `${code.slice(0, 3)}&nbsp;${code.slice(3)}`
   const content = `
       <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-0.02em;">${esc(s.heading)}</h1>
-      <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#3A2E28;">${esc(fill(s.intro, vars))}</p>
-      <div style="margin:0 0 20px;padding:18px 12px;border-radius:14px;background:#FDE8DC;text-align:center;font:700 34px/1 'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;letter-spacing:0.18em;color:${INK};">${spaced}</div>
+      <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#1E2B45;">${esc(fill(s.intro, vars))}</p>
+      <div style="margin:0 0 20px;padding:18px 12px;border-radius:14px;background:#E3EEFB;text-align:center;font:700 34px/1 'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;letter-spacing:0.18em;color:${INK};">${spaced}</div>
       <p style="margin:0 0 12px;font-size:14px;line-height:1.55;color:${INK};">${esc(fill(s.expiry, vars))}</p>
       <p style="margin:0;font-size:13px;line-height:1.55;color:${MUTED};">${esc(s.warning)}</p>`
   return {
@@ -502,7 +502,7 @@ export async function withAdminMailOverrides(
     const html = layout({
       lang,
       preheader: subject,
-      content: `<p style="margin:0;font-size:15px;line-height:1.6;color:#3A2E28;">${htmlBody}</p>`,
+      content: `<p style="margin:0;font-size:15px;line-height:1.6;color:#1E2B45;">${htmlBody}</p>`,
       footer: '',
     })
     return { subject, html, text: bodyFilled }
