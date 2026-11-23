@@ -236,6 +236,7 @@ function createBrowserRecognizer(): BrowserSpeechRecognition | null {
 let geminiSttAvailable: boolean | null = null
 
 let serverSttKind = ''
+let serverTtsKind = ''
 
 async function shouldUseGeminiStt(): Promise<boolean> {
   if (geminiSttAvailable === false) return false
@@ -246,8 +247,9 @@ async function shouldUseGeminiStt(): Promise<boolean> {
       geminiSttAvailable = false
       return false
     }
-    const body = (await res.json()) as { stt?: string }
+    const body = (await res.json()) as { stt?: string; tts?: string }
     serverSttKind = body.stt ?? 'browser'
+    serverTtsKind = body.tts ?? 'browser'
     geminiSttAvailable = body.stt === 'gemini' || body.stt === 'whisper'
   } catch {
     geminiSttAvailable = false
@@ -382,11 +384,28 @@ async function startGeminiRecording(lang: AppLang = 'fr'): Promise<Recorder> {
   }
 }
 
+// The same natural voice for the whole conversation (no switch between replies or sentences).
+const PREFERRED_VOICES: Record<string, string[]> = {
+  en: ['Samantha', 'Ava', 'Allison', 'Karen', 'Moira', 'Tessa', 'Serena', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Microsoft Zira'],
+  fr: ['Amélie', 'Amelie', 'Audrey', 'Aurélie', 'Marie', 'Google français', 'Microsoft Denise', 'Microsoft Julie', 'Thomas'],
+}
+const chosenVoice: Record<string, SpeechSynthesisVoice | undefined> = {}
+
 function pickBrowserVoice(tag: string): SpeechSynthesisVoice | undefined {
+  const want = tag.toLowerCase().slice(0, 2) === 'fr' ? 'fr' : 'en'
+  if (chosenVoice[want]) return chosenVoice[want]
   const voices = window.speechSynthesis?.getVoices?.() ?? []
-  const want = tag.toLowerCase().slice(0, 2)
-  const match = (prefix: string) => voices.find((voice) => voice.lang.toLowerCase().startsWith(prefix))
-  return match(want) ?? match('fr') ?? match('en') ?? voices[0]
+  const inLang = voices.filter((voice) => voice.lang.toLowerCase().startsWith(want))
+  let pick: SpeechSynthesisVoice | undefined
+  for (const name of PREFERRED_VOICES[want] ?? []) {
+    pick = inLang.find((voice) => voice.name.startsWith(name))
+    if (pick) break
+  }
+  // Novelty voices (Bad News, Bells, Zarvox...) are never used.
+  pick ??= inLang.find((voice) => voice.localService && !/bad news|bells|boing|bubbles|cellos|whisper|zarvox|trinoids|organ|jester|superstar|wobble|albert|bahh|fred|junior|ralph|kathy/i.test(voice.name))
+  pick ??= inLang[0] ?? voices[0]
+  if (pick && voices.length) chosenVoice[want] = pick
+  return pick
 }
 
 async function speakWithBrowser(text: string): Promise<boolean> {
@@ -402,8 +421,6 @@ async function speakWithBrowser(text: string): Promise<boolean> {
     const finish = (ok: boolean) => {
       if (settled) return
       settled = true
-      emitCaption('')
-      emitActivity('idle', 0)
       resolve(ok)
     }
     utterance.onend = () => finish(true)
@@ -575,6 +592,30 @@ function toSpeakable(markdown: string): string {
 }
 
 let currentAudio: HTMLAudioElement | null = null
+
+// The reply is spoken sentence by sentence while it arrives. "idle" (which reopens the mic
+// in voice mode) is announced only when nothing is left to say for a moment, otherwise the
+// mic would open between two sentences and hear the assistant's own voice.
+let speechJobs = 0
+let idleTimer: ReturnType<typeof setTimeout> | null = null
+
+function speechStarted(): void {
+  speechJobs += 1
+  if (idleTimer) { clearTimeout(idleTimer); idleTimer = null }
+}
+
+function speechEnded(): void {
+  speechJobs = Math.max(0, speechJobs - 1)
+  if (speechJobs > 0) return
+  if (idleTimer) clearTimeout(idleTimer)
+  idleTimer = setTimeout(() => {
+    idleTimer = null
+    if (speechJobs === 0 && !speechPaused && !speechCancelled) {
+      emitCaption('')
+      emitActivity('idle', 0)
+    }
+  }, 1200)
+}
 let currentCaptionRaf = 0
 let speechCancelled = false
 let speechPaused = false
@@ -604,6 +645,10 @@ function rememberTtsUnavailable(): void {
 }
 
 async function playGeminiChunks(text: string): Promise<boolean> {
+  // One voice per conversation: Gemini only when the server enables it (VOICE_TTS=gemini),
+  // otherwise the browser voice for every sentence. Mixing both changed the voice mid-reply.
+  if (!serverTtsKind) await shouldUseGeminiStt()
+  if (serverTtsKind !== 'gemini') return false
   if (ttsSkipped()) return false
   const chunks = chunkSpeakableText(text)
   let spoken = ''
@@ -646,6 +691,7 @@ export async function speak(markdown: string): Promise<void> {
   cancelSpeech()
   speechCancelled = false
   speechPaused = false
+  speechStarted()
 
   try {
     const playedGemini = await playGeminiChunks(text)
@@ -664,10 +710,7 @@ export async function speak(markdown: string): Promise<void> {
     const ok = await speakWithBrowser(text)
     if (!ok && !speechCancelled) emitVoiceAlert('ttsUnavailable', 'error')
   } finally {
-    if (!speechCancelled && !speechPaused) {
-      emitCaption('')
-      emitActivity('idle', 0)
-    }
+    speechEnded()
   }
 }
 
@@ -677,6 +720,7 @@ let speakQueue: Promise<void> = Promise.resolve()
 export function enqueueSpeak(markdown: string): Promise<void> {
   const text = toSpeakable(markdown)
   if (!text) return speakQueue
+  speechStarted()
   speakQueue = speakQueue.then(async () => {
     if (speechCancelled) return
     speechCancelled = false
@@ -694,7 +738,7 @@ export function enqueueSpeak(markdown: string): Promise<void> {
         if (!ok) emitVoiceAlert('ttsUnavailable', 'error')
       }
     }
-  })
+  }).finally(speechEnded)
   return speakQueue
 }
 
@@ -746,6 +790,8 @@ export function isSpeechPaused(): boolean {
 
 export function cancelSpeech(): void {
   speechCancelled = true
+  speechJobs = 0
+  if (idleTimer) { clearTimeout(idleTimer); idleTimer = null }
   speechPaused = false
   cancelAnimationFrame(currentCaptionRaf)
   currentCaptionRaf = 0

@@ -20,11 +20,11 @@ async function transcribeWithWhisper(audioBase64: string, mimeType: string, lang
     const ext = mimeType.includes('webm') ? 'webm' : mimeType.includes('mp4') || mimeType.includes('m4a') ? 'm4a' : 'wav'
     form.append('file', new Blob([Buffer.from(audioBase64, 'base64')], { type: mimeType }), `speech.${ext}`)
     form.append('model', process.env.GROQ_STT_MODEL ?? 'whisper-large-v3-turbo')
-    form.append('response_format', 'json')
+    form.append('response_format', 'verbose_json')
     form.append('temperature', '0')
     if (lang === 'en' || lang === 'fr') form.append('language', lang)
     // Names people say in Kigali, so Whisper spells them right.
-    form.append('prompt', 'Kigali, Rwanda, AUCA, ULK, Kimironko, Remera, Nyamirambo, Kacyiru, Gishushu, Masoro, Kicukiro, Nyarutarama, KCC, bus, moto, restaurant, université.')
+    form.append('prompt', 'Hello, can you locate me? Where am I? Kigali, Rwanda, AUCA, ULK, Kimironko, Remera, Nyamirambo, Kacyiru, Gishushu, Masoro, Kicukiro, Nyarutarama, KCC, bus, moto, restaurant, université.')
     const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'User-Agent': 'ConnectRwandaAI/1.0' },
@@ -35,7 +35,16 @@ async function transcribeWithWhisper(audioBase64: string, mimeType: string, lang
       console.error('[transcribe] whisper HTTP', res.status, (await res.text()).slice(0, 200))
       return null
     }
-    const data = (await res.json()) as { text?: string }
+    const data = (await res.json()) as {
+      text?: string
+      segments?: Array<{ text?: string; no_speech_prob?: number; avg_logprob?: number }>
+    }
+    // Whisper invents words from noise or from the assistant's own voice: keep only the
+    // parts it is confident are speech.
+    if (Array.isArray(data.segments) && data.segments.length) {
+      const kept = data.segments.filter((seg) => (seg.no_speech_prob ?? 0) < 0.6 && (seg.avg_logprob ?? 0) > -1.0)
+      return kept.map((seg) => (seg.text ?? '').trim()).join(' ').trim()
+    }
     return (data.text ?? '').trim()
   } catch (e) {
     console.error('[transcribe] whisper failed:', e)
