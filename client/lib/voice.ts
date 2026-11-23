@@ -235,6 +235,8 @@ function createBrowserRecognizer(): BrowserSpeechRecognition | null {
 /** Cached after the first status check or Gemini failure — avoids repeated 502s. */
 let geminiSttAvailable: boolean | null = null
 
+let serverSttKind = ''
+
 async function shouldUseGeminiStt(): Promise<boolean> {
   if (geminiSttAvailable === false) return false
   if (geminiSttAvailable === true) return true
@@ -245,7 +247,8 @@ async function shouldUseGeminiStt(): Promise<boolean> {
       return false
     }
     const body = (await res.json()) as { stt?: string }
-    geminiSttAvailable = body.stt === 'gemini'
+    serverSttKind = body.stt ?? 'browser'
+    geminiSttAvailable = body.stt === 'gemini' || body.stt === 'whisper'
   } catch {
     geminiSttAvailable = false
   }
@@ -446,7 +449,10 @@ export async function startRecording(opts?: { preferBrowser?: boolean; lang?: Ap
   const lang = opts?.lang ?? 'fr'
   setSpeechLanguage(lang)
   noteKinyarwandaFallback(lang)
-  if (opts?.preferBrowser && createBrowserRecognizer()) {
+  // Whisper on the server is more accurate than the browser recognizer: use it when available
+  // (English / French), even in voice mode.
+  const whisperReady = (await shouldUseGeminiStt()) && serverSttKind === 'whisper' && lang !== 'rw'
+  if (opts?.preferBrowser && !whisperReady && createBrowserRecognizer()) {
     try {
       return await startBrowserSpeechRecording(lang)
     } catch {
@@ -618,8 +624,9 @@ async function playGeminiChunks(text: string): Promise<boolean> {
     geminiTtsAvailable = true
     const blob = new Blob([buf], { type: 'audio/wav' })
     spoken = `${spoken} ${chunk}`.trim()
+    // Blocked by the browser (no tap before): stop here and let the browser voice speak.
+    if (!(await playAudioBlob(blob, spoken))) break
     playedAny = true
-    await playAudioBlob(blob, spoken)
     if (speechCancelled) break
   }
   return playedAny
@@ -785,11 +792,37 @@ function animateCaptions(text: string, durationMs: number): void {
   tick()
 }
 
-function playAudioBlob(blob: Blob, captionText: string): Promise<void> {
+// Safari (and Chrome on iOS) only lets a page play sound that starts from a tap. The reply
+// audio arrives seconds after the mic tap, so one <audio> element and the speech engine are
+// "unlocked" during the tap (primeSpeech) and reused for every reply.
+let sharedAudio: HTMLAudioElement | null = null
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
+
+/** Call from a tap (mic button, send): lets the spoken reply play later. */
+export function primeSpeech(): void {
+  if (typeof window === 'undefined') return
+  try {
+    if (!sharedAudio) sharedAudio = new Audio()
+    sharedAudio.src = SILENT_WAV
+    void sharedAudio.play().catch(() => {})
+  } catch { /* nothing to unlock */ }
+  try {
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(' ')
+      u.volume = 0
+      window.speechSynthesis.speak(u)
+    }
+  } catch { /* nothing to unlock */ }
+}
+
+/** Resolves true when the audio really played (false when the browser blocked it). */
+function playAudioBlob(blob: Blob, captionText: string): Promise<boolean> {
   return new Promise((resolve) => {
     const url = URL.createObjectURL(blob)
-    const audio = new Audio(url)
+    const audio = sharedAudio ?? new Audio()
+    audio.src = url
     currentAudio = audio
+    let played = false
     const cleanup = () => {
       playbackCancelResolve = null
       cancelAnimationFrame(currentCaptionRaf)
@@ -797,7 +830,11 @@ function playAudioBlob(blob: Blob, captionText: string): Promise<void> {
       stopOutputMeter()
       URL.revokeObjectURL(url)
       if (currentAudio === audio) currentAudio = null
-      resolve()
+      audio.onended = null
+      audio.onerror = null
+      audio.onplay = null
+      audio.onloadedmetadata = null
+      resolve(played)
     }
     playbackCancelResolve = cleanup
     audio.onloadedmetadata = () => {
@@ -809,6 +846,7 @@ function playAudioBlob(blob: Blob, captionText: string): Promise<void> {
     }
     audio.onerror = cleanup
     audio.onplay = () => {
+      played = true
       if (currentAudio === audio && !speechPaused) {
         emitActivity('speaking', 0.4)
         startOutputMeter(audio)

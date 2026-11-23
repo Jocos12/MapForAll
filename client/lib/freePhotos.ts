@@ -139,8 +139,52 @@ async function webImages(query: string, max: number, asTyped = ''): Promise<stri
   }
 }
 
+type PhotoResult = { photoUrls: string[]; attribution: string }
+
+// Results are kept on disk (.cache/place-photos.json) for 30 days, empty answers for 7,
+// so each place costs at most one web search a month (Tavily free plan: 1,000 a month).
+const CACHE_FILE = `${process.cwd()}/.cache/place-photos.json`
+const FOUND_TTL_MS = 30 * 24 * 3600 * 1000
+const EMPTY_TTL_MS = 7 * 24 * 3600 * 1000
+let diskCache: Record<string, { at: number; r: PhotoResult }> | null = null
+let saveTimer: ReturnType<typeof setTimeout> | null = null
+
+async function loadCache(): Promise<Record<string, { at: number; r: PhotoResult }>> {
+  if (diskCache) return diskCache
+  try {
+    const { readFile } = await import('fs/promises')
+    diskCache = JSON.parse(await readFile(CACHE_FILE, 'utf8'))
+  } catch {
+    diskCache = {}
+  }
+  return diskCache!
+}
+
+function saveCacheSoon(): void {
+  if (saveTimer) return
+  saveTimer = setTimeout(async () => {
+    saveTimer = null
+    try {
+      const { mkdir, writeFile } = await import('fs/promises')
+      await mkdir(`${process.cwd()}/.cache`, { recursive: true })
+      await writeFile(CACHE_FILE, JSON.stringify(diskCache ?? {}))
+    } catch { /* cache is optional */ }
+  }, 2000)
+}
+
 /** Up to `max` real photos and who they come from. Empty when no reliable photo exists. */
-export async function freePlacePhotos(name: string, max = 4): Promise<{ photoUrls: string[]; attribution: string }> {
+export async function freePlacePhotos(name: string, max = 4): Promise<PhotoResult> {
+  const key = `${fold(name).trim()}|${max}`
+  const cache = await loadCache()
+  const hit = cache[key]
+  if (hit && Date.now() - hit.at < (hit.r.photoUrls.length ? FOUND_TTL_MS : EMPTY_TTL_MS)) return hit.r
+  const r = await lookupPlacePhotos(name, max)
+  cache[key] = { at: Date.now(), r }
+  saveCacheSoon()
+  return r
+}
+
+async function lookupPlacePhotos(name: string, max: number): Promise<PhotoResult> {
   const query = expandAliases(name).trim()
   if (!query) return { photoUrls: [], attribution: '' }
   const urls: string[] = []

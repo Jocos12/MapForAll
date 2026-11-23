@@ -3,6 +3,7 @@
 import { useReducer, useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '@/components/I18nProvider'
 import {
+  primeSpeech,
   cancelSpeech,
   emitActivity,
   isSpeechInputSupported,
@@ -118,6 +119,8 @@ export function useVoice({ onTranscript, disabled, autoResumeAfterSpeak = true, 
     setWarning('')
     setLiveText('')
     stopSpeech()
+    // The mic tap is the gesture that allows the spoken reply to play afterwards.
+    primeSpeech()
     dispatch({ type: 'IDLE' })
 
     if (!isSpeechInputSupported()) {

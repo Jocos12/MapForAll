@@ -83,3 +83,6 @@ error01
 
 # Local run logs and backups written by start-all.sh
 .local-logs/
+
+# Photo lookups cached by the website (client/lib/freePhotos.ts)
+client/.cache/

@@ -1143,6 +1143,18 @@ export default function LandingPage() {
         if (rest) void enqueueSpeak(rest)
         else if (!progressiveSpoken) void speak(full)
       }
+      // Voice: a place list is also read out, with the first names, not only "Here are 8 places".
+      const spokenPlaces = keptPlaces as Place[] | null
+      if (wantSpeak && speakRepliesRef.current && spokenPlaces && spokenPlaces.length) {
+        const names = spokenPlaces.slice(0, 3).map((p) => p.name)
+        const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} ${lang === 'fr' ? 'et' : lang === 'rw' ? 'na' : 'and'} ${names[names.length - 1]}` : names[0]
+        const line = lang === 'fr'
+          ? `Les premiers sont ${list}. Touchez une carte pour voir les détails ou l'itinéraire.`
+          : lang === 'rw'
+            ? `Aha mbere ni ${list}. Kanda ku ikarita urebe ibisobanuro cyangwa inzira.`
+            : `The first ones are ${list}. Tap a card for details or directions.`
+        void enqueueSpeak(line)
+      }
 
       try {
         const state = await fetchSessionState(USER_ID, sessionId.current, ctrl.signal)

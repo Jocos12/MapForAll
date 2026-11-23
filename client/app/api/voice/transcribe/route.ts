@@ -8,8 +8,43 @@ export const runtime = 'nodejs'
 
 const STT_MODEL = process.env.GEMINI_STT_MODEL ?? 'gemini-3.5-flash'
 
+/**
+ * Whisper on Groq (free plan): fast and accurate for English and French, and it does not
+ * depend on Gemini being available. Kinyarwanda stays on Gemini (Whisper has no RW model).
+ */
+async function transcribeWithWhisper(audioBase64: string, mimeType: string, lang?: string): Promise<string | null> {
+  const key = (process.env.GROQ_API_KEY ?? '').trim()
+  if (!key || lang === 'rw') return null
+  try {
+    const form = new FormData()
+    const ext = mimeType.includes('webm') ? 'webm' : mimeType.includes('mp4') || mimeType.includes('m4a') ? 'm4a' : 'wav'
+    form.append('file', new Blob([Buffer.from(audioBase64, 'base64')], { type: mimeType }), `speech.${ext}`)
+    form.append('model', process.env.GROQ_STT_MODEL ?? 'whisper-large-v3-turbo')
+    form.append('response_format', 'json')
+    form.append('temperature', '0')
+    if (lang === 'en' || lang === 'fr') form.append('language', lang)
+    // Names people say in Kigali, so Whisper spells them right.
+    form.append('prompt', 'Kigali, Rwanda, AUCA, ULK, Kimironko, Remera, Nyamirambo, Kacyiru, Gishushu, Masoro, Kicukiro, Nyarutarama, KCC, bus, moto, restaurant, université.')
+    const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'User-Agent': 'ConnectRwandaAI/1.0' },
+      body: form,
+      signal: AbortSignal.timeout(20000),
+    })
+    if (!res.ok) {
+      console.error('[transcribe] whisper HTTP', res.status, (await res.text()).slice(0, 200))
+      return null
+    }
+    const data = (await res.json()) as { text?: string }
+    return (data.text ?? '').trim()
+  } catch (e) {
+    console.error('[transcribe] whisper failed:', e)
+    return null
+  }
+}
+
 export async function POST(req: NextRequest) {
-  if (!genaiConfigured()) {
+  if (!genaiConfigured() && !(process.env.GROQ_API_KEY ?? '').trim()) {
     return NextResponse.json({ error: genaiMissingHint() }, { status: 501 })
   }
   let body: { audioBase64?: string; mimeType?: string; lang?: string }
@@ -22,6 +57,10 @@ export async function POST(req: NextRequest) {
   if (!audioBase64) {
     return NextResponse.json({ error: 'Missing audioBase64' }, { status: 400 })
   }
+
+  const whisper = await transcribeWithWhisper(audioBase64, mimeType ?? 'audio/wav', lang)
+  if (whisper !== null) return NextResponse.json({ text: whisper, engine: 'whisper' })
+  if (!genaiConfigured()) return NextResponse.json({ error: genaiMissingHint() }, { status: 501 })
 
   const hint =
     lang === 'rw'

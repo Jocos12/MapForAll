@@ -101,8 +101,13 @@ export function PlaceImage({ place, src, className, width, height, loading = 'la
   const list = useMemo(() => {
     const all = placePhotoList(place, requestWidth)
     const first = photoSource(place, src, requestWidth)
-    if (!first) return all
-    return [first, ...all.filter((item) => item !== first)]
+    const ordered = first ? [first, ...all.filter((item) => item !== first)] : all
+    // No real photo yet: ask the server for one (Wikipedia, Commons, the web). It answers
+    // 404 when none exists, and the category illustration stays.
+    if (!src && place.name && !ordered.some((url) => !url.includes('/place-icons/'))) {
+      return [`/api/place-cover?name=${encodeURIComponent(place.name)}`]
+    }
+    return ordered
   }, [place, src, requestWidth])
   const resolved = list[index] ?? null
   const categories = 'categories' in place ? (place as { categories?: string[] }).categories : undefined
