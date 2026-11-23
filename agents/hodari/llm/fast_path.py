@@ -155,6 +155,13 @@ async def route_before_model(ctx: Any, llm_request: Any) -> LlmResponse | None:
         payload = {}
     places = payload.get("candidates") if isinstance(payload.get("candidates"), list) else []
     sentence = templated_places_sentence(len(places), request)
+    if places and payload.get("exact_matches") == 0 and payload.get("asked_for"):
+        sentence = (
+            f"I didn't find a place listed for '{payload['asked_for']}' on the map yet. "
+            f"Here are {len(places)} nearby places of the same kind instead."
+        )
+    elif places and payload.get("exact_matches") and payload.get("asked_for"):
+        sentence = f"Here are places for '{payload['asked_for']}' near you."
     state["pipeline_once"] = request
     state["pipeline_result"] = raw if isinstance(raw, str) else json.dumps(payload)
     cache.set(key, state["pipeline_result"], ttl=SEARCH_CACHE_TTL_S)

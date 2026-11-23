@@ -78,7 +78,9 @@ _GROUPS: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
     ),
     (
         "restaurant",
-        ("restaurant", "restaurants", "resto", "restos", "resitora", "manger", "burger", "burgers"),
+        ("restaurant", "restaurants", "resto", "restos", "resitora", "manger", "burger", "burgers",
+         "eat", "eating", "food", "hungry", "cuisine", "dish", "dishes", "lunch", "dinner", "breakfast",
+         "nourriture", "dejeuner", "diner", "kurya", "ibiryo"),
         ("restaurant", "burger"),
     ),
     (

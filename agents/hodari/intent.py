@@ -59,6 +59,8 @@ _LIST_PATTERNS = (
     r"\b(restaurants?|hotels?|cafes?|coffee|bars?|places?|universit\w*|banks?|pharmac\w*|hospitals?|burgers?|supermarkets?|markets?)\s+(near|around|close to)\b",
     r"\bwhere\s+(can|should)\s+i\s+(eat|drink|stay|find)\b",
     r"\bnearby\b",
+    # Food asks are place searches: "I'd like to eat Nigerian food", "je veux manger", "ndashaka kurya"
+    r"\b(eat|eating|hungry|food|cuisine|lunch|dinner|breakfast|manger|nourriture|d[eé]jeuner|d[iî]ner|kurya|ibiryo)\b",
     # "Am looking for AUCA", "Je cherche Java House", "Where is KCC?", "Ndashaka isoko"
     r"\b(looking for|look for|searching for|je cherche|on cherche|cherche|o[uù] (est|se trouve)|where is|where's|ndashaka|ndashakisha|nshaka|ndashakira)\b",
 )

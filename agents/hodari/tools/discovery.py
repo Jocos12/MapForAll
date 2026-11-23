@@ -812,6 +812,11 @@ _FILLER = {
     "moi", "nous", "vous", "ton", "ses", "son", "sur", "pour", "avec", "dans", "looking", "look", "searching",
     "for", "the", "you", "are", "was", "does", "did", "have", "has", "get", "let", "want", "like",
     "amafoto", "ifoto", "mwereke", "nyereka", "ese", "ndabona", "ndashakisha",
+    "your", "yours", "recommendations", "recommendation", "recommandations", "recommandation", "recommend",
+    "recommande", "suggest", "suggestions", "suggestion", "conseille", "conseils", "ideas", "options",
+    "would", "should", "really", "somewhere", "something", "quelque", "endroit", "place", "places",
+    "best", "good", "great", "nice", "bon", "bonne", "meilleur", "meilleure", "today", "tonight",
+    "i'd", "i'm", "i'll", "we'd", "eat", "eating", "drink", "manger", "boire", "kurya",
 }
 
 
@@ -1118,8 +1123,15 @@ async def discover_places(request: str, tool_context: ToolContext) -> str:
     except Exception as exc:
         logger.warning("Background candidate saves failed: %s", exc)
 
+    # A precise ask ("Nigerian food") with no place matching it: say so instead of
+    # presenting other restaurants as if they were the answer.
+    payload_extra: dict[str, Any] = {}
+    if specific and not modifier:
+        exact = [place for place in candidates if _match(place) <= 2]
+        payload_extra = {"asked_for": " ".join(specific[:3]), "exact_matches": len(exact)}
     return json.dumps(
         {
+            **payload_extra,
             "intent_type": LIST_DISCOVERY,
             "places_query": request,
             "candidates": candidates,

@@ -221,7 +221,9 @@ Global Health Equity, CMU-Africa = Carnegie Mellon University Africa, CHUK = Uni
 Teaching Hospital of Kigali, KFH = King Faisal Hospital.
 The live map search is busy right now: never invent addresses, prices, opening hours or
 schedules. If the person wants places, give general guidance and invite them to try the
-search again in a moment."""
+search again in a moment. Never send people to another app (Google Maps, etc.): ConnectRwanda AI
+is the app they are using.
+Answer the question asked, in a natural, warm way, in 2 to 5 short sentences or a short list."""
 
 
 def _last_user_text(llm_request: Any) -> str:

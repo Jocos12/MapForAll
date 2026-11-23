@@ -154,6 +154,14 @@ async def search_places(
                 "text": text_query, "filter": "countrycode:rw", "bias": bias, "limit": 10, "format": "json",
             })
             named = [r for r in named if r.get("name")]
+            if place_type:
+                # A category search keeps only geocoder hits of that category: "Nigerian
+                # food" must not return the Nigerian embassy.
+                wanted = tuple(_CATEGORIES[place_type].split(","))
+                named = [
+                    r for r in named
+                    if any(str(c).startswith(wanted) for c in (r.get("categories") or [r.get("category") or ""]))
+                ]
         if place_type:
             rows = await _get(client, _PLACES_URL, {
                 "categories": _CATEGORIES[place_type], "filter": circle, "bias": bias, "limit": 40,

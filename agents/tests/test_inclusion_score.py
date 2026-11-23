@@ -41,8 +41,9 @@ def test_submitted_place_starts_pending():
 
 def test_missing_photo_and_description_still_rank():
     places = [
-        _place("bare", 4.0, local_business=True),
-        _place("chain", 4.0),
+        # "food" is a restaurant search, so these are restaurants.
+        _place("bare", 4.0, local_business=True, categories=["restaurant"]),
+        _place("chain", 4.0, categories=["restaurant"]),
     ]
     ranked = rank_places(places, "food nearby", limit=5, prefer_local=True)
     assert ranked[0]["place_id"] == "bare"
@@ -52,8 +53,8 @@ def test_missing_photo_and_description_still_rank():
 
 def test_local_bonus_outranks_equal_rating():
     places = [
-        _place("chain", 4.2, local_business=False, accessible=False),
-        _place("market", 4.2, local_business=True, accessible=False),
+        _place("chain", 4.2, local_business=False, accessible=False, categories=["restaurant"]),
+        _place("market", 4.2, local_business=True, accessible=False, categories=["restaurant"]),
     ]
     ranked = rank_places(places, "lunch nearby", limit=5, prefer_local=True, require_accessible=False)
     assert [p["place_id"] for p in ranked] == ["market", "chain"]
