@@ -206,6 +206,8 @@ export default function CityMap({ theme, pal, labels, layers, hidden = [], camer
   live.current = { layers, follow, hidden }
   const [ready, setReady] = useState(false)
   const [built, setBuilt] = useState(0)
+  // Bumped when the map goes from 0x0 (display:none, hidden tab) to a real size.
+  const [sized, setSized] = useState(0)
 
   /* map instance */
   useEffect(() => {
@@ -233,7 +235,16 @@ export default function CityMap({ theme, pal, labels, layers, hidden = [], camer
     })
     const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting }, { threshold: 0.02 })
     if (box.current) io.observe(box.current)
-    const ro = new ResizeObserver(() => map.current?.invalidateSize({ pan: false }))
+    let hadSize = false
+    const ro = new ResizeObserver(() => {
+      const m = map.current
+      if (!m) return
+      m.invalidateSize({ pan: false })
+      const s = m.getSize()
+      const has = s.x > 0 && s.y > 0
+      if (has && !hadSize) setSized((n) => n + 1)
+      hadSize = has
+    })
     if (box.current) ro.observe(box.current)
     return () => {
       cancelled = true
@@ -381,7 +392,12 @@ export default function CityMap({ theme, pal, labels, layers, hidden = [], camer
   useEffect(() => {
     const Lf = L.current, m = map.current
     if (!ready || !Lf || !m) return
+    // A map without size (display:none) cannot animate or fit: Leaflet throws
+    // "Invalid LatLng (NaN, NaN)". Wait until it has a size.
+    const size = m.getSize()
+    if (!size.x || !size.y) return
     if (camera) {
+      if (sized && !fitted.current) { fitted.current = true; m.setView(camera.center, camera.zoom, { animate: false }); return }
       m.flyTo(camera.center, camera.zoom, { duration: 1.8, easeLinearity: 0.2 })
       return
     }
@@ -390,12 +406,14 @@ export default function CityMap({ theme, pal, labels, layers, hidden = [], camer
       fitted.current = true
       m.fitBounds(Lf.latLngBounds(pts), { padding: [36, 36], animate: false })
     }
-  }, [ready, camera?.center[0], camera?.center[1], camera?.zoom, fit, built]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, sized, camera?.center[0], camera?.center[1], camera?.zoom, fit, built]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* following a bus: zoom in once, the animation loop keeps it centred */
   useEffect(() => {
     const Lf = L.current, m = map.current
     if (!ready || !Lf || !m) return
+    const size = m.getSize()
+    if (!size.x || !size.y) return
     if (follow) m.setZoom(15, { animate: true })
     else if (bounds.current.lines?.length && fit === 'lines' && !camera) m.flyToBounds(Lf.latLngBounds(bounds.current.lines), { padding: [36, 36], duration: 1.2 })
   }, [follow]) // eslint-disable-line react-hooks/exhaustive-deps
