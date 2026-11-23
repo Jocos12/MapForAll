@@ -16,7 +16,8 @@ export async function GET(req: NextRequest) {
   const key = name.toLowerCase()
   let hit = cache.get(key)
   if (!hit || Date.now() - hit.at > TTL_MS) {
-    const found = await freePlacePhotos(name, 1)
+    // Same lookup (and cache) as the place panel: one web search per place, not two.
+    const found = await freePlacePhotos(name, 4)
     hit = { at: Date.now(), url: found.photoUrls[0] ?? null }
     cache.set(key, hit)
     if (cache.size > 300) cache.delete(cache.keys().next().value as string)

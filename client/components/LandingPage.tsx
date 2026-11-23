@@ -997,6 +997,14 @@ export default function LandingPage() {
         placesRef.current = ranked
         fullPlacesRef.current = ranked
         setPlaces(ranked)
+        // Start looking for the photos of places that have none right away, all at once,
+        // so they are ready (server cache) by the time each card shows.
+        for (const place of ranked) {
+          const urls = [place.photo_url, ...(place.photos ?? [])].filter(Boolean) as string[]
+          if (place.name && !urls.some((u) => !u.includes('/place-icons/'))) {
+            void fetch(`/api/place-cover?name=${encodeURIComponent(place.name)}`, { priority: 'low' } as RequestInit).catch(() => {})
+          }
+        }
         setItinerary(null)
         setMapZoomFocus(false)
         setMapVisible(ranked.length > 0)

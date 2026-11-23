@@ -178,11 +178,20 @@ export async function freePlacePhotos(name: string, max = 4): Promise<PhotoResul
   const cache = await loadCache()
   const hit = cache[key]
   if (hit && Date.now() - hit.at < (hit.r.photoUrls.length ? FOUND_TTL_MS : EMPTY_TTL_MS)) return hit.r
-  const r = await lookupPlacePhotos(name, max)
-  cache[key] = { at: Date.now(), r }
-  saveCacheSoon()
-  return r
+  // The card and the early prefetch ask at the same time: one lookup (and one web search) for both.
+  let pending = inflight.get(key)
+  if (!pending) {
+    pending = lookupPlacePhotos(name, max).then((r) => {
+      cache[key] = { at: Date.now(), r }
+      saveCacheSoon()
+      return r
+    }).finally(() => inflight.delete(key))
+    inflight.set(key, pending)
+  }
+  return pending
 }
+
+const inflight = new Map<string, Promise<PhotoResult>>()
 
 async function lookupPlacePhotos(name: string, max: number): Promise<PhotoResult> {
   const query = expandAliases(name).trim()
@@ -190,11 +199,19 @@ async function lookupPlacePhotos(name: string, max: number): Promise<PhotoResult
   const urls: string[] = []
   const sources = new Set<string>()
 
-  for (const lang of ['en', 'fr']) {
-    const data = await getJson(
-      `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5` +
-        `&prop=pageimages|coordinates&piprop=thumbnail&pithumbsize=1000&gsrsearch=${encodeURIComponent(`${query} Rwanda`)}`,
-    )
+  // The free sources are asked at the same time (about 1 s instead of 3 in a row).
+  const wikiUrl = (lang: string) =>
+    `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&generator=search&gsrlimit=5` +
+    `&prop=pageimages|coordinates&piprop=thumbnail&pithumbsize=1000&gsrsearch=${encodeURIComponent(`${query} Rwanda`)}`
+  const [wikiEn, wikiFr, commons] = await Promise.all([
+    getJson(wikiUrl('en')),
+    getJson(wikiUrl('fr')),
+    getJson(
+      `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20` +
+        `&prop=imageinfo&iiprop=url|mime&iiurlwidth=1000&gsrsearch=${encodeURIComponent(query)}`,
+    ),
+  ])
+  for (const data of [wikiEn, wikiFr]) {
     // Only a page about this very place in Rwanda (its coordinates are in Rwanda): an article
     // about a church denomination or a chain must not lend its photo to a local branch.
     const hit = pagesOf(data).find((p) => p.thumbnail?.source && samePlace(query, p.title ?? '') && inRwanda(p.coordinates?.[0]))
@@ -205,10 +222,6 @@ async function lookupPlacePhotos(name: string, max: number): Promise<PhotoResult
     }
   }
 
-  const commons = await getJson(
-    `https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=20` +
-      `&prop=imageinfo&iiprop=url|mime&iiurlwidth=1000&gsrsearch=${encodeURIComponent(query)}`,
-  )
   for (const page of pagesOf(commons)) {
     if (urls.length >= max) break
     const info = page.imageinfo?.[0]
