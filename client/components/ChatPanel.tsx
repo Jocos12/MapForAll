@@ -671,6 +671,13 @@ export function ChatPanel({
                           }
                           onOpen={() => onOpenMapFromMessage(msg)}
                         />
+                      ) : msg.here ? (
+                        <InlineMapPreview
+                          pins={[{ name: tr('Vous êtes ici', 'You are here'), coordinates: msg.here }]}
+                          youAreHere
+                          label={tr('Ouvrir la carte', 'Open the map')}
+                          onOpen={() => onOpenMapFromMessage(msg)}
+                        />
                       ) : null}
                       {onRetry && msg.id === lastMsgId && /surcharg|overloaded|try again in a moment/i.test(msg.content) && (
                         <button type="button" onClick={onRetry} className="ios-pill mt-3" aria-pressed="true">

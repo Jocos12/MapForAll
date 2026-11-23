@@ -233,6 +233,14 @@ export function MapSheet({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, pinKey, activeIndex, activePlaceId])
 
+  // No places to show ("locate me"): centre on the person.
+  useEffect(() => {
+    const map = mapRef.current
+    if (!ready || !map || pinned.length || routeTo || !validCoord(userLocation)) return
+    map.setView([userLocation.lat, userLocation.lng], 16)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, pinKey, userLocation?.lat, userLocation?.lng])
+
   // Fit all pins when the result set changes.
   useEffect(() => {
     const L = LRef.current

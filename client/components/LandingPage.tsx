@@ -763,7 +763,11 @@ export default function LandingPage() {
       const reply = address
         ? t('locate.found').replace('{address}', address).replace('{coords}', coords + accuracy)
         : t('locate.foundCoords').replace('{coords}', coords + accuracy)
-      setReply(reply)
+      const spot = { lat: here.lat, lng: here.lng }
+      setMessages((prev) => prev.map((m) => (m.id === replyId ? { ...m, content: reply, here: spot } : m)))
+      setPlaces([])
+      setItinerary(null)
+      setActiveStop(null)
       if (opts?.speak && speakRepliesRef.current) speak(reply)
       return
     }
@@ -1649,6 +1653,12 @@ export default function LandingPage() {
       setPlaces(dedupePlaces(message.places))
       setItinerary(null)
       setActiveStop(0)
+    } else if (message.here) {
+      // "You are here": an empty map centred on the person's position.
+      setPlaces([])
+      setItinerary(null)
+      setActiveStop(null)
+      setShowUserOnMap(true)
     }
     setMapVisible(true)
     setChatCollapsed(false)

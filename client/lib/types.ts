@@ -114,6 +114,8 @@ export interface ChatMessage {
   calendarEvents?: import('./calendar').CalendarEvent[]
   /** Spoken by the user. Shows a Retry control next to the transcript. */
   fromVoice?: boolean
+  /** "Locate me" answer: the person's position, shown on a small map in the reply. */
+  here?: { lat: number; lng: number }
 }
 
 export type StreamChunk =

@@ -14,6 +14,8 @@ interface Props {
   pins: Pin[]
   label: string
   onOpen: () => void
+  /** One pin that is the person themselves: drawn as the blue "you are here" dot. */
+  youAreHere?: boolean
 }
 
 // Base tiles: see baseTiles() in lib/leaflet (free, no key, light or dark).
@@ -31,7 +33,7 @@ function ensureLeafletCss() {
  * Compact, non-interactive map card shown inside the conversation under an AI
  * answer (OpenStreetMap tiles — free, no key). Tapping it opens the full map sheet.
  */
-export function InlineMapPreview({ pins, label, onOpen }: Props) {
+export function InlineMapPreview({ pins, label, onOpen, youAreHere = false }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const valid = pins.filter((p) => Number.isFinite(p.coordinates?.lat) && Number.isFinite(p.coordinates?.lng) && (p.coordinates.lat !== 0 || p.coordinates.lng !== 0))
   const key = valid.map((p) => `${p.coordinates.lat.toFixed(5)},${p.coordinates.lng.toFixed(5)}`).join('|')
@@ -57,12 +59,14 @@ export function InlineMapPreview({ pins, label, onOpen }: Props) {
       baseTiles(isDarkTheme()).forEach((tile) => L.tileLayer(tile.url, { ...tile.opts, attribution: undefined }).addTo(map!))
       const latlngs: [number, number][] = valid.map((p) => [p.coordinates.lat, p.coordinates.lng])
       valid.slice(0, 20).forEach((p, i) => {
-        const icon = L.divIcon({
-          className: 'ios-map-pin',
-          html: `<span>${i + 1}</span>`,
-          iconSize: [26, 26],
-          iconAnchor: [13, 13],
-        })
+        const icon = youAreHere
+          ? L.divIcon({ className: 'ios-pin-wrap', html: '<span class="ios-me"></span>', iconSize: [22, 22], iconAnchor: [11, 11] })
+          : L.divIcon({
+            className: 'ios-map-pin',
+            html: `<span>${i + 1}</span>`,
+            iconSize: [26, 26],
+            iconAnchor: [13, 13],
+          })
         L.marker([p.coordinates.lat, p.coordinates.lng], { icon, interactive: false }).addTo(map!)
       })
       if (latlngs.length === 1) map.setView(latlngs[0], 15)
