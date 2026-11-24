@@ -2156,6 +2156,7 @@ export default function LandingPage() {
       onRetryVoice={retryLastVoice}
       onVoiceToggle={voice.toggleVoice}
       onVoiceStop={stopEverything}
+      onTypingStart={() => { setUiMode('chat'); voice.stopAll(); cancelSpeech() }}
       historyItems={historyItems}
       onNewChat={handleNewChat}
       onSelectHistory={handleSelectHistory}

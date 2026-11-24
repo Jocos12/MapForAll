@@ -151,6 +151,10 @@ export function useVoice({ onTranscript, disabled, autoResumeAfterSpeak = true, 
   }, [])
 
   const stopAll = useCallback(() => {
+    // A deliberate stop (Stop button, typing, chat mode) must not start a new listen.
+    if (resumeTimerRef.current) { clearTimeout(resumeTimerRef.current); resumeTimerRef.current = null }
+    suppressAutoResumeRef.current = true
+    window.setTimeout(() => { suppressAutoResumeRef.current = false }, 1000)
     stopSpeech()
     recorderRef.current?.cancel()
     recorderRef.current = null

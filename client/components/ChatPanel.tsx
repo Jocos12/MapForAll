@@ -79,6 +79,8 @@ interface Props {
   voiceRecognitionLang?: string
   /** Drop the last spoken line and listen again. */
   onRetryVoice?: () => void
+  /** The person starts typing while the voice assistant listens or speaks: voice steps aside. */
+  onTypingStart?: () => void
   onVoiceToggle?: () => void
   /** Stops everything: dictation, speech output, and the in-flight request. */
   onVoiceStop?: () => void
@@ -159,6 +161,7 @@ export function ChatPanel({
   voiceLiveText,
   voiceRecognitionLang,
   onRetryVoice,
+  onTypingStart,
   onVoiceToggle,
   onVoiceStop,
   historyItems,
@@ -254,9 +257,12 @@ export function ChatPanel({
     if (window.matchMedia('(min-width: 1024px)').matches) setHistoryOpen(true)
   }, [])
 
+  // True while the field holds text the person typed: voice never overwrites it.
+  const typedRef = useRef(false)
+  const [hasText, setHasText] = useState(false)
   useEffect(() => {
     const el = inputRef.current
-    if (!el) return
+    if (!el || typedRef.current) return
     if (voiceState === 'listening') el.value = voiceLiveText ?? ''
     else if (voiceState === 'thinking') el.value = ''
   }, [voiceState, voiceLiveText])
@@ -362,11 +368,19 @@ export function ChatPanel({
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     const text = inputRef.current?.value.trim()
-    if (!text || loading) return
+    if (!text) return
     autoScrollRef.current = true
     setAtBottom(true)
-    onSend(text)
+    if (loading) {
+      // A reply (often a voice turn) is still running: stop it, then send what was typed.
+      onStop?.()
+      window.setTimeout(() => onSend(text), 350)
+    } else {
+      onSend(text)
+    }
     inputRef.current!.value = ''
+    typedRef.current = false
+    setHasText(false)
   }
 
   const tr = (fr: string, en: string, rw?: string) => (lang === 'en' ? en : lang === 'rw' ? (rw ?? en) : fr)
@@ -514,10 +528,15 @@ export function ChatPanel({
               : tr('Demande un lieu à ConnectRwanda AI…', 'Ask ConnectRwanda AI for a place…', 'Baza ConnectRwanda AI ahantu…')
             }
             aria-label={t('composer.placeholder')}
+            onChange={(e) => {
+              const typed = e.target.value.length > 0
+              if (typed && !typedRef.current && voiceActive) onTypingStart?.()
+              typedRef.current = typed
+              setHasText(typed)
+            }}
             className="min-w-0 flex-1 bg-transparent px-1 py-2 text-[16px] tracking-[-0.02em] text-[var(--ios-label)] outline-none placeholder:text-[var(--ios-label-3)] md:text-[16px]"
-            disabled={loading}
           />
-          {(loading || voiceActive) && (onStop || onVoiceStop) ? (
+          {(loading || voiceActive) && !hasText && (onStop || onVoiceStop) ? (
             <button
               type="button"
               onClick={() => { onVoiceStop?.(); if (!onVoiceStop) onStop?.() }}
@@ -530,7 +549,7 @@ export function ChatPanel({
           ) : (
             <button
               type="submit"
-              disabled={loading}
+              disabled={loading && !hasText}
               aria-label={t('composer.send')}
               className="ios-btn-tint h-9 w-9 shrink-0 max-md:h-10 max-md:w-10"
             >
