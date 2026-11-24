@@ -25,7 +25,8 @@ import {
   Accessibility, ArrowRight, ArrowUp, BadgeCheck, Bus, Check, Clock, Cpu, Footprints, Languages, Menu, Mic, Moon, Navigation,
   Pause, Play, Radio, Satellite, Search, Smartphone, Sparkles, Store, Sun, Users, X,
 } from 'lucide-react'
-import { useI18n, type Lang } from '@/components/I18nProvider'
+import { useI18n } from '@/components/I18nProvider'
+import { LangSwitch } from '@/components/landing/crTheme'
 import { JOURNEY_CAMERA, type AccessType, type Camera, type Layers, type MapLabels, type Pal } from '@/components/landing/CityMap'
 
 const CityMap = dynamic(() => import('@/components/landing/CityMap'), { ssr: false })
@@ -310,22 +311,6 @@ function Button({ href, children, variant = 'primary', className = '' }: { href:
   return href.startsWith('#')
     ? <a href={href} onClick={(e) => { if (goTo(href)) e.preventDefault() }} className={`${base} ${look} ${className}`}>{inner}</a>
     : <Link href={href} className={`${base} ${look} ${className}`}>{inner}</Link>
-}
-
-const LANGS: Lang[] = ['rw', 'fr', 'en']
-function LangSwitch({ id }: { id: string }) {
-  const { lang, setLang, t } = useI18n()
-  return (
-    <div role="radiogroup" aria-label={t('landing.nav.lang')} className="relative flex shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface)] p-0.5">
-      {LANGS.map((code) => (
-        <button key={code} type="button" role="radio" aria-checked={lang === code} onClick={() => setLang(code)}
-          className={`relative min-h-[32px] rounded-full px-2.5 text-[12px] font-semibold uppercase tracking-wide transition-colors ${lang === code ? 'text-[var(--bg)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}>
-          {lang === code && <motion.span layoutId={`cr-lang-${id}`} className="absolute inset-0 rounded-full bg-[var(--text)]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-          <span className="relative">{code}</span>
-        </button>
-      ))}
-    </div>
-  )
 }
 
 function ThemeSwitch({ theme, onToggle }: { theme: Theme; onToggle: () => void }) {
@@ -1199,7 +1184,7 @@ export default function ConnectRwandaLanding() {
                       </motion.a>
                     ))}
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-                      <LangSwitch id="menu" />
+                      <LangSwitch id="menu" up />
                       <div className="flex gap-2">
                         <Link href="/login" className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--line)] px-5 text-[15px]">{t('cr.nav.signin')}</Link>
                         <Link href={cta} className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--yellow)] px-5 text-[15px] font-semibold text-[#050A16]">{t('cr.nav.open')}</Link>
@@ -1467,7 +1452,7 @@ export default function ConnectRwandaLanding() {
               <div>
                 <Wordmark size="lg" />
                 <p className="mt-4 max-w-[36ch] text-[15px] leading-relaxed text-[var(--muted)]">{t('cr.footer.about')}</p>
-                <div className="mt-6 flex items-center gap-2"><LangSwitch id="foot" /><ThemeSwitch theme={theme} onToggle={toggleTheme} /></div>
+                <div className="mt-6 flex items-center gap-2"><LangSwitch id="foot" up /><ThemeSwitch theme={theme} onToggle={toggleTheme} /></div>
               </div>
               <FooterCol title={t('cr.footer.product')} items={nav} onHash={link} />
               <FooterCol title={t('cr.footer.for')} items={[1, 2, 3, 4].map((n) => ({ href: '#who', label: t(`cr.who.w${n}Title`) }))} onHash={link} />

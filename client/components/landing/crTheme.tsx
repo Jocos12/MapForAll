@@ -7,9 +7,9 @@
  * `cr_theme`, the same key as the landing page).
  */
 
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Moon, Sun } from 'lucide-react'
+import { Check, ChevronDown, Moon, Sun } from 'lucide-react'
 import { useI18n, type Lang } from '@/components/I18nProvider'
 import type { Pal } from '@/components/landing/CityMap'
 
@@ -105,18 +105,101 @@ export function RwandaFlag({ className = '' }: { className?: string }) {
   )
 }
 
-const LANGS: Lang[] = ['rw', 'fr', 'en']
-export function LangSwitch({ id }: { id: string }) {
-  const { lang, setLang, t } = useI18n()
+const LANGS: { code: Lang; name: string }[] = [
+  { code: 'rw', name: 'Kinyarwanda' },
+  { code: 'fr', name: 'Français' },
+  { code: 'en', name: 'English' },
+]
+
+export function FranceFlag({ className = '' }: { className?: string }) {
   return (
-    <div role="radiogroup" aria-label={t('landing.nav.lang')} className="relative flex shrink-0 rounded-full border border-[var(--line)] bg-[var(--surface)] p-0.5">
-      {LANGS.map((code) => (
-        <button key={code} type="button" role="radio" aria-checked={lang === code} onClick={() => setLang(code)}
-          className={`relative min-h-[32px] rounded-full px-2.5 text-[12px] font-semibold uppercase tracking-wide transition-colors ${lang === code ? 'text-[var(--bg)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}>
-          {lang === code && <motion.span layoutId={`cr-lang-${id}`} className="absolute inset-0 rounded-full bg-[var(--text)]" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
-          <span className="relative">{code}</span>
-        </button>
-      ))}
+    <svg viewBox="0 0 3 2" className={className} role="img" aria-label="Flag of France" preserveAspectRatio="xMidYMid slice">
+      <rect width="1" height="2" fill="#0055A4" /><rect x="1" width="1" height="2" fill="#FFFFFF" /><rect x="2" width="1" height="2" fill="#EF4135" />
+    </svg>
+  )
+}
+
+export function UKFlag({ className = '' }: { className?: string }) {
+  const id = useId().replace(/:/g, '')
+  return (
+    <svg viewBox="0 0 60 30" className={className} role="img" aria-label="Flag of the United Kingdom" preserveAspectRatio="xMidYMid slice">
+      <clipPath id={`uk-t-${id}`}><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" /></clipPath>
+      <rect width="60" height="30" fill="#012169" />
+      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" strokeWidth="6" />
+      <path d="M0,0 L60,30 M60,0 L0,30" clipPath={`url(#uk-t-${id})`} stroke="#C8102E" strokeWidth="4" />
+      <path d="M30,0 v30 M0,15 h60" stroke="#FFFFFF" strokeWidth="10" />
+      <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" strokeWidth="6" />
+    </svg>
+  )
+}
+
+export function LangFlag({ code, className = '' }: { code: Lang; className?: string }) {
+  const box = `block overflow-hidden rounded-[3px] shadow-[0_0_0_1px_rgba(0,0,0,0.12)] ${className}`
+  return (
+    <span className={box}>
+      {code === 'rw' ? <RwandaFlag className="h-full w-full" /> : code === 'fr' ? <FranceFlag className="h-full w-full" /> : <UKFlag className="h-full w-full" />}
+    </span>
+  )
+}
+
+/**
+ * Language picker: a button with the current flag, and a dropdown with the
+ * flag and name of each language. `up` opens it above the button (footer,
+ * mobile menu). Closes on outside click, Escape, or a choice.
+ */
+export function LangSwitch({ id, up = false }: { id: string; up?: boolean }) {
+  const { lang, setLang, t } = useI18n()
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const listId = `cr-lang-list-${id}`
+  const current = LANGS.find((l) => l.code === lang) ?? LANGS[0]
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    document.addEventListener('pointerdown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => { document.removeEventListener('pointerdown', onDown); document.removeEventListener('keydown', onKey) }
+  }, [open])
+
+  const choose = (code: Lang) => { setLang(code); setOpen(false) }
+  const onListKey = (e: React.KeyboardEvent<HTMLUListElement>) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const items = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('button'))
+    const i = items.indexOf(document.activeElement as HTMLButtonElement)
+    items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length]?.focus()
+  }
+
+  return (
+    <div ref={root} className="relative shrink-0">
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="listbox" aria-expanded={open} aria-controls={listId}
+        aria-label={`${t('landing.nav.lang')}: ${current.name}`}
+        className="flex min-h-[36px] items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] py-1 pl-2.5 pr-2 text-[13px] font-semibold text-[var(--text)] transition-colors hover:border-[var(--muted)]">
+        <LangFlag code={current.code} className="h-[14px] w-[21px]" />
+        <span className="uppercase tracking-wide">{current.code}</span>
+        <ChevronDown size={14} className={`text-[var(--muted)] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <AnimatePresence>
+        {open && (
+          <motion.ul id={listId} role="listbox" aria-label={t('landing.nav.lang')} onKeyDown={onListKey}
+            initial={{ opacity: 0, y: up ? 6 : -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: up ? 6 : -6, scale: 0.97 }}
+            transition={{ duration: 0.18, ease: CR_EASE }}
+            className={`absolute right-0 z-[60] min-w-[190px] overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-1.5 shadow-[0_18px_50px_-18px_rgba(0,0,0,0.45)] ${up ? 'bottom-full mb-2 origin-bottom-right' : 'top-full mt-2 origin-top-right'}`}>
+            {LANGS.map((l) => (
+              <li key={l.code} role="option" aria-selected={lang === l.code}>
+                <button type="button" onClick={() => choose(l.code)} autoFocus={lang === l.code}
+                  className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[14px] transition-colors hover:bg-[var(--bg)] focus:bg-[var(--bg)] focus:outline-none ${lang === l.code ? 'font-semibold text-[var(--text)]' : 'text-[var(--muted)] hover:text-[var(--text)]'}`}>
+                  <LangFlag code={l.code} className="h-[16px] w-[24px]" />
+                  <span className="flex-1">{l.name}</span>
+                  {lang === l.code && <Check size={15} className="text-[var(--accent,var(--blue))]" />}
+                </button>
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
