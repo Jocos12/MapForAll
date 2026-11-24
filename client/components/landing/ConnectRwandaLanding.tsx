@@ -101,6 +101,8 @@ const CSS = `
 .cr-film .leaflet-control-attribution { display: none; }
 .cr-gradtext { -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cr-hero-grid { display: none; }
+/* The hero and the live ticker under it fill exactly one screen on computers. */
+@media (min-width: 1024px) { .cr-hero { min-height: calc(100svh - var(--cr-ticker-h, 81px)); } }
 /* Light mode polish: crisp white cards that lift on hover, a fine grid behind
  * the hero, glossy primary buttons and hairline-separated sections. */
 [data-theme="light"] .cr-hero-grid {
@@ -1367,18 +1369,18 @@ export default function ConnectRwandaLanding() {
 
           <main id="main">
             {/* Hero */}
-            <DarkScene id="top" image="/landing/kigali-city-hero.jpg" className="-mt-[68px] px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:px-12"
+            <DarkScene id="top" image="/landing/kigali-city-hero.jpg" className="cr-hero -mt-[68px] flex flex-col justify-center px-5 pb-12 pt-28 sm:px-8 lg:px-12 lg:pb-[3vh] lg:pt-[calc(68px+3vh)]"
               overlay="linear-gradient(90deg, rgba(5,10,22,0.90) 0%, rgba(5,10,22,0.70) 45%, rgba(5,10,22,0.45) 100%), linear-gradient(180deg, rgba(5,10,22,0.70) 0%, rgba(5,10,22,0.20) 35%, rgba(5,10,22,0.30) 70%, rgba(5,10,22,0.96) 100%)">
               <Glow color={DARK.blue} className="-right-40 -top-20 h-[720px] w-[720px]" />
               <Glow color={DARK.green} className="-left-48 bottom-[-200px] h-[620px] w-[620px]" />
               <div className={`${WRAP} grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14`}>
                 <div>
                   <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
-                    className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] py-1.5 pl-1.5 pr-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)] [box-shadow:var(--shadow)]">
+                    className="mb-[clamp(14px,2.4vh,24px)] inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-[var(--surface)] py-1.5 pl-1.5 pr-3.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)] [box-shadow:var(--shadow)]">
                     <span className="h-4 w-6 overflow-hidden rounded-[3px]"><RwandaFlag className="h-full w-full" /></span>
                     {t('cr.hero.badge')}
                   </motion.span>
-                  <h1 className={`${DISPLAY} text-[clamp(2.6rem,5.8vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.045em]`}>
+                  <h1 className={`${DISPLAY} text-[clamp(2.4rem,min(5.6vw,8.4vh),4.9rem)] font-semibold leading-[0.98] tracking-[-0.045em]`}>
                     {[t('cr.hero.title1'), t('cr.hero.title2')].map((line, i) => (
                       <span key={i} className="block overflow-hidden pb-[0.08em]">
                         <motion.span className={`block ${i === 1 ? 'cr-gradtext' : ''}`} initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 + i * 0.14 }}
@@ -1388,14 +1390,14 @@ export default function ConnectRwandaLanding() {
                       </span>
                     ))}
                   </h1>
-                  <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45, ease: EASE }} className={`mt-6 max-w-[50ch] ${LEAD}`}>
+                  <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.45, ease: EASE }} className={`mt-[clamp(14px,2.4vh,24px)] max-w-[50ch] ${LEAD} lg:text-[clamp(15px,2.1vh,18px)]`}>
                     {t('landing.hero3.sub')}
                   </motion.p>
-                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.6 }} className="mt-8 flex flex-wrap gap-3">
+                  <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: 0.6 }} className="mt-[clamp(18px,3.2vh,32px)] flex flex-wrap gap-3">
                     <Button href={cta}>{t('cr.hero.cta')}</Button>
                     <Button href="#platform" variant="ghost">{t('cr.hero.secondary')}</Button>
                   </motion.div>
-                  <motion.ul initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.1, delayChildren: 0.8 } } }} className="mt-9 flex flex-wrap gap-2">
+                  <motion.ul initial="h" animate="s" variants={{ s: { transition: { staggerChildren: 0.1, delayChildren: 0.8 } } }} className="mt-[clamp(16px,3vh,36px)] flex flex-wrap gap-2">
                     {[1, 2, 3].map((n) => (
                       <motion.li key={n} variants={{ h: { opacity: 0, y: 6 }, s: { opacity: 1, y: 0 } }}
                         className="flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--muted)]">
@@ -1404,7 +1406,8 @@ export default function ConnectRwandaLanding() {
                     ))}
                   </motion.ul>
                 </div>
-                <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}>
+                <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}
+                  className="mx-auto w-full lg:max-w-[calc((100svh-210px)*1.6)]">
                   <HeroFilm theme="dark" labels={mapLabels} />
                 </motion.div>
               </div>
