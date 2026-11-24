@@ -340,7 +340,7 @@ function ProfileMenu({ account, onProfile, onSettings, onLogout }: { account: Ow
         aria-label={t('biz.header.profile')}
         className={`flex h-10 w-10 items-center justify-center rounded-full text-[14px] ${BIZ.focus}`}
       >
-        <AccountAvatar account={account} size={40} />
+        <span className="[.biz-dark_&>span>span]:!bg-[#0A84FF]/25 [.biz-dark_&>span>span]:!text-white"><AccountAvatar account={account} size={40} /></span>
       </button>
       {open && (
         <div className="absolute right-0 top-12 z-50 w-64 overflow-hidden rounded-xl border border-[#E4E4E7] bg-white shadow-xl">
@@ -567,7 +567,7 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
         <div className="border-t border-white/[0.07] p-3">
           <button type="button" onClick={() => onSection('profile')}
             className="flex w-full items-center gap-3 rounded-[12px] p-2 text-left transition-colors hover:bg-white/[0.05] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A84FF]">
-            <span className="biz-native shrink-0"><AccountAvatar account={account} size={38} /></span>
+            <span className="biz-native shrink-0 [&>span>span]:!border-white/15 [&>span>span]:!bg-[#0A84FF]/25 [&>span>span]:!text-white"><AccountAvatar account={account} size={38} /></span>
             <span className="min-w-0 flex-1 leading-tight">
               <span className="block truncate text-[13.5px] font-semibold text-white">{account?.name || '-'}</span>
               <span className="mt-0.5 block truncate text-[12px] text-[#94A3B8]">{account ? t(`biz.role.${account.role}`) : ''}</span>

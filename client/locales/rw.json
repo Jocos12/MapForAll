@@ -570,7 +570,8 @@
       "absent": "{n} batari",
       "lastScan": "Gusoma bwa nyuma {time}",
       "attendanceEmpty": "Nta bakozi banditse.",
-      "attendanceError": "Abaje ntibashoboye gupakurwa."
+      "attendanceError": "Abaje ntibashoboye gupakurwa.",
+      "noPhoto": "Ubu bucuruzi nta foto burashyirwaho."
     },
     "quick": {
       "photos": "Ongeraho amafoto",

@@ -4,6 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import {
   Accessibility,
   ArrowRight,
+  ImagePlus,
   BarChart3,
   Camera,
   CheckCircle2,
@@ -418,9 +419,11 @@ export function OverviewSection({ data, go, jump }: { data: OwnerDashboard; go: 
         <button
           type="button"
           onClick={() => jump('biz-photos')}
-          className="rounded-xl border border-[#0066CC]/40 bg-[#E3EEFB] px-4 py-3 text-left text-[13px] font-medium text-[#003F7F]"
+          className="flex items-center gap-3 rounded-xl border border-[#0066CC]/30 bg-[#E3EEFB] px-4 py-3 text-left text-[13px] text-[#003F7F] transition-colors hover:border-[#0066CC]/60"
         >
-          {t('biz.checklist.items.photos').replace('{n}', '3')} This listing has no photo yet.
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0066CC] text-white"><ImagePlus size={16} aria-hidden /></span>
+          <span className="flex-1">{t('biz.overview.noPhoto')}</span>
+          <span className="flex shrink-0 items-center gap-1 font-semibold">{t('biz.checklist.items.photos').replace('{n}', '3')}<ArrowRight size={14} aria-hidden /></span>
         </button>
       )}
       <CompletionCard data={data} jump={jump} style={at(0)} />

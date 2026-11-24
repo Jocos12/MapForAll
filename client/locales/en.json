@@ -570,7 +570,8 @@
       "absent": "{n} absent",
       "lastScan": "Last scan {time}",
       "attendanceEmpty": "No staff on the roster yet.",
-      "attendanceError": "Attendance could not be loaded."
+      "attendanceError": "Attendance could not be loaded.",
+      "noPhoto": "This listing has no photo yet."
     },
     "quick": {
       "photos": "Add photos",

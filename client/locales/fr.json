@@ -570,7 +570,8 @@
       "absent": "{n} absents",
       "lastScan": "Dernier passage {time}",
       "attendanceEmpty": "Aucune équipe pour le moment.",
-      "attendanceError": "Les présences n’ont pas pu être chargées."
+      "attendanceError": "Les présences n’ont pas pu être chargées.",
+      "noPhoto": "Cet établissement n’a pas encore de photo."
     },
     "quick": {
       "photos": "Ajouter des photos",
