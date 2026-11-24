@@ -6,7 +6,7 @@ import { memo, useEffect, useState } from 'react'
 import { useI18n } from '@/components/I18nProvider'
 import { cn } from '@/lib/design/cn'
 import type { Trend } from '@/lib/trend'
-import type { LucideIcon } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Minus, type LucideIcon } from 'lucide-react'
 
 function AnimatedNumber({ value }: { value: number }) {
   const reduced = useReducedMotion()
@@ -33,9 +33,6 @@ function AnimatedNumber({ value }: { value: number }) {
   return <span>{n.toLocaleString()}</span>
 }
 
-/* One colour per card, in the brand palette, so a row of figures is easy to scan. */
-const TONES = ['#0A6BD6', '#E0A100', '#0A8F55', '#6D4DE0', '#0891B2', '#D9485F']
-
 export const StatCard = memo(function StatCard({
   label,
   value,
@@ -60,7 +57,6 @@ export const StatCard = memo(function StatCard({
 }) {
   const { t } = useI18n()
   const reduced = useReducedMotion()
-  const tone = TONES[index % TONES.length]
   const body = (
     <motion.div
       initial={reduced ? false : { opacity: 0, y: 10 }}
@@ -68,26 +64,25 @@ export const StatCard = memo(function StatCard({
       transition={{ delay: reduced ? 0 : index * 0.06, duration: reduced ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
       title={hint}
       className={cn(
-        'group relative overflow-hidden rounded-[20px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(16,24,40,0.04),0_12px_32px_-20px_rgba(16,24,40,0.18)]',
-        'dark:border-white/[0.08] dark:bg-[#111A2E] dark:shadow-none',
-        href && 'transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_1px_2px_rgba(16,24,40,0.05),0_20px_40px_-22px_rgba(16,24,40,0.28)]',
+        'group rounded-2xl border border-black/[0.07] bg-white px-5 py-4',
+        'dark:border-white/[0.08] dark:bg-[#111A2E]',
+        href && 'transition-colors duration-200 hover:border-black/[0.14] dark:hover:border-white/[0.16]',
       )}
     >
-      <span aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: tone }} />
-      <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full opacity-[0.10] blur-2xl" style={{ background: tone }} />
-      <div className="relative flex items-start justify-between gap-2">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[#475467] dark:text-white/55">
-          {label}
-        </p>
-        <span className="flex h-10 w-10 items-center justify-center rounded-[12px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]" style={{ background: tone }}>
-          <Icon size={18} />
-        </span>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[13px] font-medium text-[#475467] dark:text-white/60">{label}</p>
+        <Icon size={16} className="text-[#98A2B3] dark:text-white/40" aria-hidden />
       </div>
-      <p className="relative mt-2 font-display text-[36px] font-semibold leading-none tracking-tight">
-        <AnimatedNumber value={value} />
-      </p>
-      {(trend || typeof trendPct === 'number') && (
-        <TrendLine trend={trend} trendPct={trendPct} value={value} label={trendLabel} newLabel={t('greet.trendNew')} noneLabel={t('admin.trend.none')} />
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <p className="font-display text-[30px] font-semibold leading-none tracking-tight">
+          <AnimatedNumber value={value} />
+        </p>
+        {(trend || typeof trendPct === 'number') && (
+          <TrendLine trend={trend} trendPct={trendPct} value={value} newLabel={t('greet.trendNew')} noneLabel={t('admin.trend.none')} />
+        )}
+      </div>
+      {trendLabel && (trend || typeof trendPct === 'number') && (
+        <p className="mt-2 text-[11.5px] text-[#98A2B3] dark:text-white/40">{trendLabel}</p>
       )}
     </motion.div>
   )
@@ -113,24 +108,26 @@ function TrendLine({
     ?? (typeof trendPct === 'number'
       ? (value > 0 && trendPct <= -100 ? { kind: 'none' } : { kind: 'pct', pct: trendPct })
       : null)
+  const chip = 'inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-semibold'
   if (!resolved || resolved.kind === 'none') {
-    return <p className="relative mt-3 text-[12px] font-medium text-[#475467] dark:text-white/50"><span className="rounded-full bg-black/[0.05] px-2 py-0.5 dark:bg-white/10">{noneLabel}</span>{label ? ` ${label}` : ''}</p>
+    return <span className={cn(chip, 'bg-black/[0.04] text-[#667085] dark:bg-white/[0.07] dark:text-white/55')}><Minus size={12} aria-hidden />{noneLabel}{label ? ` ${label}` : ''}</span>
   }
   if (resolved.kind === 'new') {
-    return <p className="relative mt-3 text-[12px] font-medium text-[#475467] dark:text-white/55"><span className="rounded-full bg-[#0A8F55]/12 px-2 py-0.5 font-semibold text-[#0A8F55] dark:text-[#4ADE9B]">{newLabel}</span>{label ? ` ${label}` : ''}</p>
+    return <span className={cn(chip, 'bg-[#0A8F55]/10 text-[#067647] dark:text-[#4ADE9B]')}><ArrowUpRight size={12} aria-hidden />{newLabel}{label ? ` ${label}` : ''}</span>
   }
   const pct = resolved.pct
   return (
-    <p
+    <span
       className={cn(
-        'relative mt-3 text-[12px] font-medium',
-        pct > 0 && 'text-[#1F8A5B]',
-        pct < 0 && 'text-red-600',
-        pct === 0 && 'text-[#33435F] dark:text-white/50',
+        chip,
+        pct > 0 && 'bg-[#0A8F55]/10 text-[#067647] dark:text-[#4ADE9B]',
+        pct < 0 && 'bg-red-500/10 text-[#B42318] dark:text-[#FCA5A5]',
+        pct === 0 && 'bg-black/[0.04] text-[#667085] dark:bg-white/[0.07] dark:text-white/55',
       )}
     >
+      {pct > 0 ? <ArrowUpRight size={12} aria-hidden /> : pct < 0 ? <ArrowDownRight size={12} aria-hidden /> : <Minus size={12} aria-hidden />}
       {pct > 0 ? '+' : ''}
       {pct}%{label ? ` ${label}` : ''}
-    </p>
+    </span>
   )
 }

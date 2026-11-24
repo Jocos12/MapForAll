@@ -9,7 +9,6 @@ import {
   BarChart3,
   Bell,
   Building2,
-  ChevronLeft,
   ClipboardList,
   Flag,
   FolderTree,
@@ -21,6 +20,9 @@ import {
   Menu,
   MessageSquareWarning,
   Moon,
+  PanelLeft,
+  Pin,
+  PinOff,
   Scale,
   Search,
   Settings,
@@ -94,7 +96,22 @@ export function AdminShell({
   const router = useRouter()
   const reduced = useReducedMotion()
   const { dark, toggle } = useTheme()
-  const [collapsed, setCollapsed] = useState(false)
+  /* Same behaviour as the business portal: pinned, the sidebar always shows; unpinned,
+   * it hides and slides in while the pointer is on the left edge or on it, and the
+   * page moves aside with it so nothing is covered. */
+  const collapsed = false
+  const [pinned, setPinned] = useState(true)
+  const [peek, setPeek] = useState(false)
+  useEffect(() => { try { setPinned(localStorage.getItem('hodari_admin_sidebar_pinned') !== '0') } catch { /* private mode */ } }, [])
+  const togglePin = () => {
+    setPinned((p) => {
+      const next = !p
+      try { localStorage.setItem('hodari_admin_sidebar_pinned', next ? '1' : '0') } catch { /* private mode */ }
+      return next
+    })
+    setPeek(false)
+  }
+  const shown = pinned || peek
   const [mobileOpen, setMobileOpen] = useState(false)
   const [cmdOpen, setCmdOpen] = useState(false)
   const [cmdQuery, setCmdQuery] = useState('')
@@ -206,6 +223,10 @@ export function AdminShell({
             <span className="mt-0.5 inline-flex rounded-[5px] bg-[#0A84FF]/20 px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.12em] text-[#7CC0FF]">{t('admin.shell.console')}</span>
           </div>
         )}
+        <button type="button" onClick={togglePin} aria-pressed={pinned} aria-label={t(pinned ? 'admin.shell.unpin' : 'admin.shell.pin')} title={t(pinned ? 'admin.shell.unpin' : 'admin.shell.pin')}
+          className={`hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors md:flex ${pinned ? 'bg-white/10 text-white' : 'text-[#94A3B8] hover:bg-white/[0.06] hover:text-white'}`}>
+          {pinned ? <PinOff size={15} aria-hidden /> : <Pin size={15} aria-hidden />}
+        </button>
       </div>
 
       {/* grouped menu */}
@@ -262,15 +283,6 @@ export function AdminShell({
           className={`mt-1 flex h-10 w-full items-center gap-3 rounded-[10px] px-3 text-[13.5px] font-medium text-[#F87171] transition-colors hover:bg-[#EF4444]/12 hover:text-[#FCA5A5] ${collapsed ? 'justify-center' : ''}`}>
           <LogOut size={17} aria-hidden />{!collapsed && t('admin.shell.logout')}
         </button>
-        <button
-          type="button"
-          onClick={() => setCollapsed((v) => !v)}
-          className={`mt-1 hidden h-9 w-full items-center gap-3 rounded-[10px] px-3 text-[12.5px] text-[#94A3B8] transition-colors hover:bg-white/[0.05] hover:text-white md:flex ${collapsed ? 'justify-center' : ''}`}
-          aria-label={collapsed ? t('admin.shell.expand') : t('admin.shell.collapse')}
-        >
-          <ChevronLeft size={16} className={`transition-transform ${collapsed ? 'rotate-180' : ''}`} />
-          {!collapsed && t('admin.shell.collapse')}
-        </button>
       </div>
     </aside>
   )
@@ -278,7 +290,14 @@ export function AdminShell({
   return (
     <div className="flex h-dvh max-h-dvh overflow-hidden bg-[#F5F7FB] text-[#0B1220] dark:bg-[#0B1220] dark:text-[#EEF3F9]">
       <AdminNavProgress />
-      <div className="hidden h-full shrink-0 md:block">{sidebar}</div>
+      {!pinned && <div aria-hidden className="fixed inset-y-0 left-0 z-40 hidden w-3 md:block" onMouseEnter={() => setPeek(true)} />}
+      <div
+        className={`hidden h-full shrink-0 overflow-hidden transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:block ${shown ? 'w-[268px]' : 'w-0'}`}
+        onMouseLeave={() => { if (!pinned) setPeek(false) }}
+        onFocus={() => { if (!pinned) setPeek(true) }}
+      >
+        {sidebar}
+      </div>
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -303,9 +322,15 @@ export function AdminShell({
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         <header style={paletteVars(dark ? CR_DARK : CR_LIGHT)} className="sticky top-0 z-30 flex h-[68px] shrink-0 items-center gap-3 border-b border-black/[0.06] bg-white/95 px-3 dark:border-white/[0.08] dark:bg-[#0B1220]/95 md:px-6">
+          <div className="flex min-w-0 flex-1 basis-0 items-center gap-2">
           <button type="button" className="rounded-lg p-2 hover:bg-black/5 md:hidden dark:hover:bg-white/10" onClick={() => setMobileOpen(true)} aria-label={t('admin.shell.openMenu')}>
             <Menu size={18} />
           </button>
+          {!shown && (
+            <button type="button" className="hidden rounded-lg p-2 hover:bg-black/5 md:flex dark:hover:bg-white/10" onClick={() => setPeek(true)} aria-label={t('admin.shell.openMenu')} title={t('admin.shell.openMenu')}>
+              <PanelLeft size={18} />
+            </button>
+          )}
           <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
             <ol className="flex items-center gap-1.5 truncate text-[13px] text-[#33435F] dark:text-white/50">
               <li><Link href="/admin/dashboard" className="hover:text-[#0066CC]">{t('admin.shell.console')}</Link></li>
@@ -313,17 +338,19 @@ export function AdminShell({
               <li className="truncate font-medium text-[#08122B] dark:text-white">{crumb}</li>
             </ol>
           </nav>
+          </div>
 
           <button
             type="button"
             onClick={() => setCmdOpen(true)}
-            className="hidden h-10 w-full max-w-[420px] items-center gap-2.5 rounded-xl border border-black/[0.08] bg-[#F5F7FB] px-3 text-[13px] text-[#667085] transition-colors hover:border-[#0A6BD6]/40 sm:flex dark:border-white/10 dark:bg-white/[0.05] dark:text-white/55"
+            className="hidden h-10 w-full max-w-[460px] shrink items-center gap-2.5 rounded-xl border border-black/[0.08] bg-[#F5F7FB] px-3 text-[13px] text-[#667085] transition-colors hover:border-[#0A6BD6]/40 sm:flex dark:border-white/10 dark:bg-white/[0.05] dark:text-white/55"
           >
             <Search size={16} />
             <span className="flex-1 text-left">{t('admin.shell.search')}</span>
             <kbd className="rounded-md border border-black/[0.08] bg-white px-1.5 py-0.5 font-sans text-[11px] dark:border-white/10 dark:bg-white/10">Ctrl K</kbd>
           </button>
 
+          <div className="flex flex-1 basis-0 items-center justify-end gap-1">
           <LangSwitch id="admin" />
 
           <button type="button" onClick={toggle} className="rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/10" aria-label={t('admin.shell.theme')}>
@@ -406,6 +433,7 @@ export function AdminShell({
                 </motion.div>
               )}
             </AnimatePresence>
+          </div>
           </div>
         </header>
 

@@ -1215,7 +1215,9 @@
       "role": {
         "admin": "Umuyobozi",
         "moderator": "Umugenzuzi"
-      }
+      },
+      "pin": "Gumisha menu",
+      "unpin": "Kuraho menu"
     },
     "dashboard": {
       "subtitle": "Incamake ya ConnectRwanda AI i Kigali.",

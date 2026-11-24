@@ -1215,7 +1215,9 @@
       "role": {
         "admin": "Administrator",
         "moderator": "Moderator"
-      }
+      },
+      "pin": "Pin the sidebar",
+      "unpin": "Unpin the sidebar"
     },
     "dashboard": {
       "subtitle": "Overview of ConnectRwanda AI in Kigali.",

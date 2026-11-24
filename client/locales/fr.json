@@ -1215,7 +1215,9 @@
       "role": {
         "admin": "Administrateur",
         "moderator": "Modérateur"
-      }
+      },
+      "pin": "Épingler le menu",
+      "unpin": "Désépingler le menu"
     },
     "dashboard": {
       "subtitle": "Vue d’ensemble de ConnectRwanda AI à Kigali.",
