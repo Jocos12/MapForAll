@@ -47,11 +47,12 @@ const DARK: Palette = {
 /* Light: same character as the dark theme (glows, gradients, depth) on a
  * cool "morning sky" background with crisp white cards. */
 const LIGHT: Palette = {
-  bg: '#EEF3F9', bg2: '#F8FAFD', surface: '#FFFFFF', surface2: '#F2F6FB', field: '#F6F9FC',
-  line: 'rgba(15,30,60,0.10)', text: '#08122B', muted: '#3A4A68', faint: '#5A6A85', grid: 'rgba(15,30,60,0.12)',
-  blue: '#0077C8', green: '#0B8A50', yellow: '#F5C400', yellowText: '#7A5E00', violet: '#5B3FD0', red: '#C42F2F',
-  glass: 'rgba(255,255,255,0.88)', glassLine: 'rgba(255,255,255,1)',
-  shadow: '0 1px 2px rgba(15,30,60,0.06), 0 24px 60px -30px rgba(15,40,90,0.30)', glow: '2a', veil: 'rgba(238,243,249,0.84)', veil2: 'rgba(238,243,249,0.96)',
+  bg: '#F5F7FB', bg2: '#FFFFFF', surface: '#FFFFFF', surface2: '#F1F4F9', field: '#F7F9FC',
+  line: 'rgba(16,24,40,0.08)', text: '#0B1220', muted: '#475467', faint: '#667085', grid: 'rgba(16,24,40,0.06)',
+  blue: '#0A6BD6', green: '#0A8F55', yellow: '#FBCB0A', yellowText: '#7A5E00', violet: '#5B3FD0', red: '#C42F2F',
+  glass: 'rgba(255,255,255,0.82)', glassLine: 'rgba(255,255,255,1)',
+  shadow: '0 0 0 1px rgba(16,24,40,0.03), 0 1px 2px rgba(16,24,40,0.05), 0 12px 32px -14px rgba(16,24,40,0.14), 0 40px 80px -48px rgba(10,60,140,0.22)',
+  glow: '24', veil: 'rgba(245,247,251,0.84)', veil2: 'rgba(245,247,251,0.96)',
 }
 const PalCtx = createContext<Palette>(DARK)
 const usePal = () => useContext(PalCtx)
@@ -61,7 +62,7 @@ const DISPLAY = 'font-[family-name:var(--font-display)]'
 const SECTION = 'relative scroll-mt-20 px-5 py-24 sm:px-8 sm:py-32 lg:px-12'
 const WRAP = 'relative mx-auto w-full max-w-[1200px]'
 const LEAD = 'text-[16px] leading-relaxed text-[var(--muted)] sm:text-[18px]'
-const CARD = 'rounded-[28px] border border-[var(--line)] bg-[var(--surface)] [box-shadow:var(--shadow)]'
+const CARD = 'cr-card rounded-[28px] border border-[var(--line)] bg-[var(--surface)] [box-shadow:var(--shadow)]'
 const H2 = `${DISPLAY} text-[clamp(2rem,4.6vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-[var(--text)]`
 
 const CSS = `
@@ -99,6 +100,28 @@ const CSS = `
 .cr-map .leaflet-control-attribution a { color: var(--muted); }
 .cr-film .leaflet-control-attribution { display: none; }
 .cr-gradtext { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cr-hero-grid { display: none; }
+/* Light mode polish: crisp white cards that lift on hover, a fine grid behind
+ * the hero, glossy primary buttons and hairline-separated sections. */
+[data-theme="light"] .cr-hero-grid {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 25%, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 25%, transparent 75%);
+}
+[data-theme="light"] .cr-card { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) {
+  [data-theme="light"] .cr-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(16,24,40,0.04), 0 2px 4px rgba(16,24,40,0.05), 0 24px 48px -18px rgba(16,24,40,0.20), 0 60px 100px -50px rgba(10,60,140,0.28); }
+}
+[data-theme="light"] .cr-btn-primary {
+  background: linear-gradient(180deg, #FFDB4D 0%, #FBCB0A 55%, #F2BC00 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 0 0 1px rgba(170,120,0,0.18), 0 1px 2px rgba(120,80,0,0.18), 0 14px 30px -12px rgba(220,160,0,0.60);
+}
+[data-theme="light"] .cr-btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 1px rgba(170,120,0,0.22), 0 2px 4px rgba(120,80,0,0.18), 0 20px 40px -14px rgba(220,160,0,0.70); }
+[data-theme="light"] .cr-btn-ghost { background: #FFFFFF; border-color: rgba(16,24,40,0.10); box-shadow: 0 1px 2px rgba(16,24,40,0.06), 0 8px 20px -12px rgba(16,24,40,0.18); }
+[data-theme="light"] main > section + section { border-top: 1px solid rgba(16,24,40,0.05); }
+[data-theme="light"] h1, [data-theme="light"] h2 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
   .cr-dash, .cr-ping-html, .cr-travel, .cr-spin, .cr-marquee, .cr-you i, .cr-bar { animation: none !important; }
 }
@@ -299,8 +322,8 @@ function Button({ href, children, variant = 'primary', className = '' }: { href:
   const goTo = useGoTo()
   const base = 'group relative inline-flex min-h-[50px] items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition-all duration-300 active:scale-[0.97]'
   const look = variant === 'primary'
-    ? 'bg-[var(--yellow)] text-[#050A16] shadow-[0_14px_40px_-14px_rgba(242,197,0,0.8)] hover:shadow-[0_18px_50px_-12px_rgba(242,197,0,0.95)]'
-    : 'border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] [box-shadow:var(--shadow)] hover:border-[var(--muted)]'
+    ? 'cr-btn-primary bg-[var(--yellow)] text-[#050A16] shadow-[0_14px_40px_-14px_rgba(242,197,0,0.8)] hover:shadow-[0_18px_50px_-12px_rgba(242,197,0,0.95)]'
+    : 'cr-btn-ghost border border-[var(--line)] bg-[var(--surface)] text-[var(--text)] [box-shadow:var(--shadow)] hover:border-[var(--muted)]'
   const inner = (
     <>
       {variant === 'primary' && <span aria-hidden className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/50 to-transparent transition-transform duration-700 group-hover:translate-x-full" />}
@@ -1150,7 +1173,13 @@ export default function ConnectRwandaLanding() {
           <a href="#main" onClick={link('#main')} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[2000] focus:rounded-full focus:bg-[#FAD201] focus:px-4 focus:py-2 focus:text-[#050A16]">{t('cr.skip')}</a>
 
           <header className="sticky top-0 z-[1000] transition-[background,border-color] duration-500"
-            style={{ background: scrolled || menu ? `color-mix(in srgb, ${P.bg} 97%, transparent)` : 'transparent', borderBottom: `1px solid ${scrolled || menu ? P.line : 'transparent'}` }}>
+            style={{
+              background: scrolled || menu ? (theme === 'light' ? 'rgba(255,255,255,0.80)' : `color-mix(in srgb, ${P.bg} 97%, transparent)`) : 'transparent',
+              backdropFilter: (scrolled || menu) && theme === 'light' ? 'saturate(180%) blur(18px)' : undefined,
+              WebkitBackdropFilter: (scrolled || menu) && theme === 'light' ? 'saturate(180%) blur(18px)' : undefined,
+              borderBottom: `1px solid ${scrolled || menu ? P.line : 'transparent'}`,
+              boxShadow: (scrolled || menu) && theme === 'light' ? '0 8px 24px -18px rgba(16,24,40,0.25)' : undefined,
+            }}>
             <motion.div aria-hidden className="absolute inset-x-0 bottom-[-1px] h-[2px] origin-left" style={{ scaleX: progress, background: `linear-gradient(90deg, ${P.blue}, ${P.green}, ${P.yellow})` }} />
             <div className="mx-auto flex h-[68px] w-full max-w-[1360px] items-center gap-3 whitespace-nowrap px-5 sm:px-8">
               <a href="#top" onClick={link('#top')} className="shrink-0" aria-label="ConnectRwanda AI"><Wordmark /></a>
@@ -1167,7 +1196,7 @@ export default function ConnectRwandaLanding() {
                 <div className="hidden sm:block"><LangSwitch id="head" /></div>
                 <ThemeSwitch theme={theme} onToggle={toggleTheme} />
                 <Link href="/login" className="hidden min-h-[38px] items-center whitespace-nowrap rounded-full px-3 text-[14px] text-[var(--muted)] hover:text-[var(--text)] min-[1440px]:inline-flex">{t('cr.nav.signin')}</Link>
-                <Link href={cta} className="hidden min-h-[38px] items-center whitespace-nowrap rounded-full bg-[var(--yellow)] px-4 text-[14px] font-semibold text-[#050A16] sm:inline-flex">{t('cr.nav.open')}</Link>
+                <Link href={cta} className="hidden min-h-[38px] items-center whitespace-nowrap cr-btn-primary rounded-full bg-[var(--yellow)] px-4 text-[14px] font-semibold text-[#050A16] sm:inline-flex">{t('cr.nav.open')}</Link>
                 <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label={t(menu ? 'landing.nav.close' : 'landing.nav.menu')} className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] min-[1280px]:hidden">
                   {menu ? <X size={17} /> : <Menu size={17} />}
                 </button>
@@ -1187,7 +1216,7 @@ export default function ConnectRwandaLanding() {
                       <LangSwitch id="menu" up />
                       <div className="flex gap-2">
                         <Link href="/login" className="inline-flex min-h-[44px] items-center rounded-full border border-[var(--line)] px-5 text-[15px]">{t('cr.nav.signin')}</Link>
-                        <Link href={cta} className="inline-flex min-h-[44px] items-center rounded-full bg-[var(--yellow)] px-5 text-[15px] font-semibold text-[#050A16]">{t('cr.nav.open')}</Link>
+                        <Link href={cta} className="inline-flex min-h-[44px] items-center cr-btn-primary rounded-full bg-[var(--yellow)] px-5 text-[15px] font-semibold text-[#050A16]">{t('cr.nav.open')}</Link>
                       </div>
                     </div>
                   </div>
@@ -1199,6 +1228,7 @@ export default function ConnectRwandaLanding() {
           <main id="main">
             {/* Hero */}
             <section id="top" className="relative -mt-[68px] overflow-hidden px-5 pb-14 pt-28 sm:px-8 sm:pt-32 lg:px-12">
+              <div aria-hidden className="cr-hero-grid" />
               <Glow color={P.blue} className="-right-40 -top-20 h-[720px] w-[720px]" />
               <Glow color={P.green} className="-left-48 bottom-[-200px] h-[620px] w-[620px]" />
               <Glow color={P.yellow} className="left-[35%] top-[-260px] h-[480px] w-[480px]" />
@@ -1213,7 +1243,7 @@ export default function ConnectRwandaLanding() {
                     {[t('cr.hero.title1'), t('cr.hero.title2')].map((line, i) => (
                       <span key={i} className="block overflow-hidden pb-[0.08em]">
                         <motion.span className={`block ${i === 1 ? 'cr-gradtext' : ''}`} initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 + i * 0.14 }}
-                          style={i === 1 ? { backgroundImage: `linear-gradient(90deg, ${P.blue}, ${P.green} 55%, ${theme === 'dark' ? P.yellow : '#B08A00'})` } : undefined}>
+                          style={i === 1 ? { backgroundImage: theme === 'dark' ? `linear-gradient(90deg, ${P.blue}, ${P.green} 55%, ${P.yellow})` : 'linear-gradient(90deg, #0A5BD3 0%, #0091C8 45%, #0A9A5B 100%)' } : undefined}>
                           {line}
                         </motion.span>
                       </span>
