@@ -222,7 +222,8 @@
     "retry": "Retry",
     "loading": "Loading details…",
     "photo": "Photo",
-    "streetView": "Street view nearby · Mapillary"
+    "streetView": "Street view nearby · Mapillary",
+    "satellite": "Satellite view"
   },
   "saved": {
     "title": "Saved places",

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Globe, Star, X } from 'lucide-react'
 import type { Place } from '@/lib/types'
 import { dedupePlaces, placeKey } from '@/lib/placeDedupe'
@@ -8,6 +8,7 @@ import { MapsChooser } from './MapsChooser'
 import { PlaceBadges } from './PlaceBadges'
 import { PlaceImage } from './PlaceImage'
 import { placePhotoList } from '@/lib/placePhoto'
+import { useI18n } from './I18nProvider'
 
 interface Props {
   places: Place[]
@@ -24,11 +25,13 @@ interface Props {
  * the message so photos are still there on scroll-back.
  */
 export function InlinePlaceGallery({ places, onDetails, onFocusPlace, activePlaceId }: Props) {
+  const { t } = useI18n()
   const unique = dedupePlaces(places)
+  const row = useFullWidth()
   if (!unique.length) return null
 
   return (
-    <div className="ios-carousel mt-3" role="list">
+    <div ref={row} className="ios-carousel cr-bleed mt-3" role="list">
       {unique.map((place, index) => {
         const active = !!activePlaceId && place.place_id === activePlaceId
         const meta = [place.categories?.[0]?.replace(/_/g, ' '), place.distance].filter(Boolean).join(' · ')
@@ -66,7 +69,7 @@ export function InlinePlaceGallery({ places, onDetails, onFocusPlace, activePlac
                 )}
                 {place.open_now != null && (
                   <span className={`text-[12px] font-semibold ${place.open_now ? 'text-[var(--ios-green)]' : 'text-[var(--ios-red)]'}`}>
-                    {place.open_now ? 'Ouvert' : 'Fermé'}
+                    {place.open_now ? t('placeCard.open') : t('placeCard.closed')}
                   </span>
                 )}
                 <PlaceBadges place={place} />
@@ -78,7 +81,7 @@ export function InlinePlaceGallery({ places, onDetails, onFocusPlace, activePlac
                 onClick={() => onDetails?.(place)}
                 className="ios-btn-tint h-8 flex-1 px-3 text-[13px]"
               >
-                Détails
+                {t('placeCard.seeDetails')}
               </button>
               {place.website && (
                 <a
@@ -86,7 +89,7 @@ export function InlinePlaceGallery({ places, onDetails, onFocusPlace, activePlac
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  aria-label="Site web"
+                  aria-label={t('placeCard.website')}
                   className="ios-icon-btn h-8 w-8 bg-[var(--ios-fill)]"
                 >
                   <Globe className="h-4 w-4" />
@@ -105,8 +108,40 @@ export function InlinePlaceGallery({ places, onDetails, onFocusPlace, activePlac
   )
 }
 
+/**
+ * The card row uses the whole width of the conversation area (left to right edge),
+ * while its first card stays aligned with the reply text above it.
+ */
+function useFullWidth() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    const area = el?.closest('.chat-scroll') as HTMLElement | null
+    const column = el?.parentElement
+    if (!el || !area || !column) return
+    const fit = () => {
+      const a = area.getBoundingClientRect()
+      const c = column.getBoundingClientRect()
+      const pad = window.innerWidth >= 640 ? 24 : 16
+      const left = Math.max(0, Math.round(c.left - a.left - pad))
+      const right = Math.max(0, Math.round(a.right - c.right - pad))
+      el.style.marginLeft = `${-left}px`
+      el.style.marginRight = `${-right}px`
+      el.style.paddingLeft = `${left + 2}px`
+      el.style.paddingRight = `${right + 2}px`
+      el.style.scrollPaddingLeft = `${left}px`
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(area)
+    ro.observe(column)
+    return () => ro.disconnect()
+  }, [])
+  return ref
+}
+
 function GalleryPhoto({ place, index }: { place: Place; index: number }) {
-  const urls = placePhotoList(place, 600).slice(0, 4)
+  const urls = placePhotoList(place, 600).filter((url) => !url.includes('/place-icons/')).slice(0, 4)
   const [open, setOpen] = useState<number | null>(null)
 
   return (

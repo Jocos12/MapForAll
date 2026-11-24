@@ -28,6 +28,7 @@ import {
   RotateCw,
   Search,
   ShoppingBasket,
+  Sparkles,
   Square,
   SquarePen,
   Store,
@@ -52,6 +53,7 @@ import { googleCalendarUrl } from '@/lib/calendar'
 import { shownMessages } from '@/lib/animationMemory'
 import { DUR, EASE } from './ui/motion'
 import { useI18n, type Lang } from './I18nProvider'
+import { CRMark } from './landing/crTheme'
 
 const SHOW_MODEL = process.env.NEXT_PUBLIC_SHOW_MODEL_SWITCHER === '1'
 
@@ -551,7 +553,7 @@ export function ChatPanel({
             {isEmpty && (
               <div className="ios-rise flex flex-col items-center px-2 pb-4 pt-[7vh] text-center sm:pt-[11vh]">
                 <div className="ios-glass mb-5 flex h-[68px] w-[68px] items-center justify-center rounded-[22px]">
-                  <span className="ios-avatar-ai h-12 w-12 rounded-[15px] text-[15px]">CR</span>
+                  <CRMark size={48} />
                 </div>
                 <h1 className="ios-large-title text-[var(--ios-label)]">
                   {userName ? tr(`Bonjour, ${userName.split(' ')[0]}`, `Hi, ${userName.split(' ')[0]}`, `Muraho, ${userName.split(' ')[0]}`) : t('empty.title')}
@@ -637,7 +639,7 @@ export function ChatPanel({
                   )
                 ) : (
                   <div className="flex w-full min-w-0 gap-3">
-                    <span className="ios-avatar-ai mt-0.5 hidden sm:inline-flex">CR</span>
+                    <span className="mt-0.5 hidden shrink-0 sm:inline-flex"><CRMark size={30} /></span>
                     <div className="min-w-0 flex-1">
                       <p className="mb-1 text-[13px] font-semibold tracking-[-0.01em] text-[var(--ios-label)]">ConnectRwanda AI</p>
                       {msg.content ? (
@@ -703,7 +705,7 @@ export function ChatPanel({
 
             {showThinking && (
               <div className="flex w-full gap-3">
-                <span className="ios-avatar-ai mt-0.5 hidden sm:inline-flex">CR</span>
+                <span className="mt-0.5 hidden shrink-0 sm:inline-flex"><CRMark size={30} /></span>
                 <div className="min-w-0 flex-1">
                   <p className="mb-1 text-[13px] font-semibold text-[var(--ios-label)]">ConnectRwanda AI</p>
                   <div className="ios-glass ios-rise inline-block rounded-[18px] px-3.5 py-2.5">
@@ -769,27 +771,77 @@ export function ChatPanel({
     if (typeof window !== 'undefined' && !window.matchMedia('(min-width: 1024px)').matches) setHistoryOpen(false)
   }
 
+  const TIPS = [
+    tr('Quel bus va au marché de Kimironko ?', 'Which bus goes to Kimironko market?', 'Ni iyihe bisi ijya ku isoko rya Kimironko?'),
+    tr('Une pharmacie ouverte près de moi', 'An open pharmacy near me', 'Farumasi ifunguye hafi yanjye'),
+    tr('Un café accessible en fauteuil à Remera', 'A wheelchair-accessible café in Remera', 'Kafe igerwaho n’abafite ubumuga i Remera'),
+    tr('Comment aller à AUCA Gishushu ?', 'How do I get to AUCA Gishushu?', 'Nagera nte kuri AUCA Gishushu?'),
+  ]
+  const tip = TIPS[new Date().getDate() % TIPS.length]
+  const applyTip = () => {
+    const el = inputRef.current
+    if (!el) return
+    el.value = tip
+    el.focus()
+    closeSidebarOnMobile()
+  }
+
+  // Conversations grouped by day, like a messaging app.
+  const dayStart = (offset: number) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - offset); return d.getTime() }
+  const today = dayStart(0), yesterday = dayStart(1), week = dayStart(7)
+  const stamp = (v: unknown) => (typeof v === 'number' ? v : typeof v === 'string' ? Date.parse(v) : NaN)
+  const valid = (ts: number) => Number.isFinite(ts) && ts > Date.UTC(2020, 0, 1)
+  const groupOf = (raw: number) => { const ts = stamp(raw); return (!valid(ts) ? 'earlier' : ts >= today ? 'today' : ts >= yesterday ? 'yesterday' : ts >= week ? 'week' : 'earlier') }
+  const GROUP_LABEL: Record<string, string> = {
+    today: tr('Aujourd’hui', 'Today', 'Uyu munsi'),
+    yesterday: tr('Hier', 'Yesterday', 'Ejo hashize'),
+    week: tr('Cette semaine', 'This week', 'Iki cyumweru'),
+    earlier: tr('Plus ancien', 'Earlier', 'Mbere'),
+  }
+  const locale = lang === 'en' ? 'en-GB' : 'fr-FR'
+  const when = (raw: number) => {
+    const ts = stamp(raw)
+    if (!valid(ts)) return ''
+    const d = new Date(ts)
+    if (ts >= today) return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
+    if (ts >= week) return d.toLocaleDateString(locale, { weekday: 'short' })
+    return d.toLocaleDateString(locale, { day: 'numeric', month: 'short' })
+  }
+  const grouped = (['today', 'yesterday', 'week', 'earlier'] as const)
+    .map((g) => ({ g, rows: visibleHistoryItems.filter((item) => groupOf(item.updatedAt) === g) }))
+    .filter((x) => x.rows.length)
+
+  const explore = [
+    { key: 'saved', href: '/saved', icon: Bookmark, tone: 'bg-[#0A84FF]', title: t('header.saved'), hint: tr('Tes lieux favoris', 'Your favourite spots', 'Ahantu ukunda') },
+    ...(onOpenCommunity ? [{ key: 'community', onClick: () => { onOpenCommunity(); closeSidebarOnMobile() }, icon: Users, tone: 'bg-[#AF52DE]', title: t('header.community'), hint: tr('Personnes et lieux partagés', 'People and shared places', 'Abantu n’ahantu basangiye'), badge: communityInviteCount }] : []),
+    ...(workspace ? [{ key: 'workspace', href: workspace.href, icon: Store, tone: 'bg-[#22C47A]', title: workspace.cta, hint: tr('Gère ton établissement', 'Manage your business', 'Cunga ubucuruzi bwawe') }] : []),
+  ]
+
   const sidebar = (
-    <div className="flex h-full w-[280px] flex-col">
-      <div className="flex shrink-0 items-center gap-2.5 px-4 pb-2 pt-[calc(env(safe-area-inset-top,0px)+14px)]">
-        <span className="ios-avatar-ai h-8 w-8 rounded-[10px]">CR</span>
+    <div className="flex h-full w-[288px] flex-col">
+      {/* brand */}
+      <div className="flex shrink-0 items-center gap-3 px-4 pb-3 pt-[calc(env(safe-area-inset-top,0px)+16px)]">
+        <CRMark size={38} />
         <div className="min-w-0 flex-1 leading-tight">
           <p className="truncate text-[17px] font-semibold tracking-[-0.02em] text-[var(--ios-label)]">ConnectRwanda AI</p>
-          <p className="truncate text-[12px] text-[var(--ios-label-2)]">{t('app.subtitle')}</p>
+          <p className="mt-0.5 flex items-center gap-1.5 truncate text-[12px] text-[var(--ios-label-2)]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#22C47A]" aria-hidden />{t('app.subtitle')}
+          </p>
         </div>
         <button type="button" onClick={() => setHistoryOpen(false)} aria-label={tr('Masquer la barre latérale', 'Hide sidebar')} className="ios-icon-btn text-[var(--ios-label-2)]">
           <PanelLeft className="h-[18px] w-[18px]" />
         </button>
       </div>
 
-      <div className="px-3 pt-2">
+      <div className="px-3">
         <button
           type="button"
           onClick={() => { onNewChat(); closeSidebarOnMobile() }}
-          className="ios-btn-tint h-10 w-full justify-start gap-2.5 rounded-xl px-3 text-[15px]"
+          className="flex h-11 w-full items-center gap-2.5 rounded-[14px] bg-[linear-gradient(180deg,#2B8CFF,#0A6CDB)] px-3.5 text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_24px_-12px_rgba(10,108,219,0.8)] transition-[filter,transform] hover:brightness-110 active:scale-[0.985]"
         >
           <SquarePen className="h-[18px] w-[18px]" />
-          {t('header.newChat')}
+          <span className="flex-1 text-left">{t('header.newChat')}</span>
+          <Plus className="h-4 w-4 opacity-70" aria-hidden />
         </button>
         <div className="relative mt-3">
           <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ios-label-2)]" />
@@ -803,79 +855,91 @@ export function ChatPanel({
         </div>
       </div>
 
-      <nav className="mt-3 space-y-0.5 px-3">
-        <a href="/saved" className="ios-row">
-          <Bookmark className="h-[18px] w-[18px] text-[var(--ios-tint)]" />
-          {t('header.saved')}
-        </a>
-        {onOpenCommunity && (
-          <button type="button" onClick={() => { onOpenCommunity(); closeSidebarOnMobile() }} className="ios-row">
-            <Users className="h-[18px] w-[18px] text-[var(--ios-blue)]" />
-            {t('header.community')}
-            {!!communityInviteCount && (
-              <span className="ml-auto rounded-full bg-[var(--ios-red)] px-1.5 text-[11px] font-semibold text-white">{communityInviteCount}</span>
-            )}
-          </button>
-        )}
-        {workspace && (
-          <a href={workspace.href} className="ios-row">
-            <Store className="h-[18px] w-[18px] text-[var(--ios-green)]" />
-            {workspace.cta}
-          </a>
-        )}
-      </nav>
+      <div className="mt-2 min-h-0 flex-1 overflow-y-auto px-3 pb-3 chat-scroll">
+        {/* explore */}
+        <p className="mb-1.5 mt-3 px-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ios-label-3)]">{tr('Explorer', 'Explore', 'Shakisha')}</p>
+        <nav className="space-y-0.5">
+          {explore.map((item) => {
+            const Icon = item.icon
+            const inner = (
+              <>
+                <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] ${item.tone}`}><Icon className="h-[16px] w-[16px]" /></span>
+                <span className="min-w-0 flex-1 leading-tight">
+                  <span className="block truncate text-[14.5px] font-medium text-[var(--ios-label)]">{item.title}</span>
+                  <span className="block truncate text-[12px] text-[var(--ios-label-2)]">{item.hint}</span>
+                </span>
+                {'badge' in item && !!item.badge && <span className="rounded-full bg-[var(--ios-red)] px-1.5 text-[11px] font-semibold text-white">{item.badge}</span>}
+              </>
+            )
+            return 'href' in item && item.href
+              ? <a key={item.key} href={item.href} className="ios-row !gap-3 !py-1.5">{inner}</a>
+              : <button key={item.key} type="button" onClick={'onClick' in item ? item.onClick : undefined} className="ios-row !gap-3 !py-1.5">{inner}</button>
+          })}
+        </nav>
 
-      <div className="mt-4 min-h-0 flex-1 overflow-y-auto px-3 pb-3 chat-scroll">
-        <p className="mb-1 px-2.5 text-[13px] font-semibold text-[var(--ios-label-2)]">{t('header.recent')}</p>
+        {/* a suggestion to try, changes every day */}
+        <button type="button" onClick={applyTip}
+          className="mt-4 block w-full overflow-hidden rounded-[16px] border border-[var(--ios-separator)] bg-[linear-gradient(135deg,rgba(10,132,255,0.12),rgba(34,196,122,0.10))] p-3 text-left transition-transform active:scale-[0.99]">
+          <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ios-tint)]">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden />{tr('Essaie de demander', 'Try asking', 'Gerageza kubaza')}
+          </span>
+          <span className="mt-1.5 block text-[14px] leading-snug text-[var(--ios-label)]">“{tip}”</span>
+        </button>
+
+        {/* conversations */}
         {mapArchive.length > 0 && (
-          <div className="mb-2 space-y-0.5">
-            {mapArchive.slice(0, 6).map((snap) => (
-              <button key={snap.id} type="button" onClick={() => { onSelectMapArchive?.(snap.id); closeSidebarOnMobile() }} className="ios-row">
-                <MapIcon className="h-4 w-4 shrink-0 text-[var(--ios-label-2)]" />
-                <span className="truncate">{snap.title}</span>
-              </button>
-            ))}
-          </div>
-        )}
-        {visibleHistoryItems.length === 0 ? (
-          <p className="px-2.5 py-2 text-[14px] text-[var(--ios-label-2)]">{t('header.noChats')}</p>
-        ) : (
-          <div className="space-y-0.5">
-            {visibleHistoryItems.map((item) => (
-              <div key={item.id} className="group relative">
-                <button
-                  type="button"
-                  onClick={() => { onSelectHistory(item.id); closeSidebarOnMobile() }}
-                  className="ios-row pr-9"
-                  title={item.title}
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate">{item.title}</span>
-                    <span className="block text-[12px] text-[var(--ios-label-2)]">
-                      {new Date(item.updatedAt).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'short' })}
-                      {' · '}
-                      {new Date(item.updatedAt).toLocaleTimeString(lang === 'en' ? 'en-GB' : 'fr-FR', { hour: '2-digit', minute: '2-digit' })}
-                    </span>
-                  </span>
+          <>
+            <p className="mb-1 mt-5 px-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ios-label-3)]">{tr('Cartes', 'Maps', 'Amakarita')}</p>
+            <div className="space-y-0.5">
+              {mapArchive.slice(0, 6).map((snap) => (
+                <button key={snap.id} type="button" onClick={() => { onSelectMapArchive?.(snap.id); closeSidebarOnMobile() }} className="ios-row">
+                  <MapIcon className="h-4 w-4 shrink-0 text-[var(--ios-label-2)]" />
+                  <span className="truncate">{snap.title}</span>
                 </button>
-                {onDeleteHistory && (
+              ))}
+            </div>
+          </>
+        )}
+        {grouped.length === 0 ? (
+          <>
+            <p className="mb-1 mt-5 px-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ios-label-3)]">{t('header.recent')}</p>
+            <p className="px-2 py-2 text-[14px] text-[var(--ios-label-2)]">{t('header.noChats')}</p>
+          </>
+        ) : grouped.map(({ g, rows }) => (
+          <div key={g}>
+            <p className="mb-1 mt-5 px-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--ios-label-3)]">{GROUP_LABEL[g]}</p>
+            <div className="space-y-0.5">
+              {rows.map((item) => (
+                <div key={item.id} className="group relative">
                   <button
                     type="button"
-                    onClick={(e) => { e.stopPropagation(); onDeleteHistory(item.id) }}
-                    aria-label={tr('Supprimer la conversation', 'Delete chat')}
-                    className="ios-icon-btn absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 text-[var(--ios-label-2)] opacity-0 hover:text-[var(--ios-red)] group-hover:opacity-100 max-md:opacity-100"
+                    onClick={() => { onSelectHistory(item.id); closeSidebarOnMobile() }}
+                    className="ios-row !gap-2.5 pr-9"
+                    title={item.title}
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <MessageSquare className="h-4 w-4 shrink-0 text-[var(--ios-label-3)]" aria-hidden />
+                    <span className="min-w-0 flex-1 truncate text-[14.5px]">{item.title}</span>
+                    <span className="shrink-0 text-[11.5px] text-[var(--ios-label-3)] group-hover:opacity-0">{when(item.updatedAt)}</span>
                   </button>
-                )}
-              </div>
-            ))}
+                  {onDeleteHistory && (
+                    <button
+                      type="button"
+                      onClick={(e) => { e.stopPropagation(); onDeleteHistory(item.id) }}
+                      aria-label={tr('Supprimer la conversation', 'Delete chat')}
+                      className="ios-icon-btn absolute right-1 top-1/2 h-7 w-7 -translate-y-1/2 text-[var(--ios-label-2)] opacity-0 hover:text-[var(--ios-red)] group-hover:opacity-100 max-md:opacity-100"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
-        )}
+        ))}
       </div>
 
       <div className="shrink-0 border-t border-[var(--ios-separator)] p-3 pb-[calc(env(safe-area-inset-bottom,0px)+12px)]">
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 rounded-[16px] bg-[var(--ios-fill)] p-1">
           <button
             ref={accountTriggerRef}
             type="button"
@@ -883,17 +947,17 @@ export function ChatPanel({
             aria-haspopup="dialog"
             aria-expanded={accountOpen}
             aria-label={t('accountPanel.open')}
-            className="ios-row min-w-0 flex-1 !py-1.5"
+            className="flex min-w-0 flex-1 items-center gap-2.5 rounded-[12px] p-1.5 text-left transition-colors hover:bg-[var(--ios-fill)]"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#A1A1AA] to-[#71717A] text-[15px] font-semibold text-white">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#21B3F2,#22C47A)] text-[15px] font-semibold text-white">
               {(userName?.trim()?.[0] ?? 'U').toUpperCase()}
             </span>
             <span className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate text-[15px] font-semibold">{userName || t('header.signedIn')}</span>
+              <span className="block truncate text-[14.5px] font-semibold text-[var(--ios-label)]">{userName || t('header.signedIn')}</span>
               <span className="block text-[12px] text-[var(--ios-label-2)]">{t('header.account')}</span>
             </span>
           </button>
-          <button type="button" onClick={onToggleTheme} aria-label={t('header.theme')} className="ios-icon-btn text-[var(--ios-label-2)]">
+          <button type="button" onClick={onToggleTheme} aria-label={t('header.theme')} title={t('header.theme')} className="ios-icon-btn text-[var(--ios-label-2)]">
             {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           </button>
           {onLogout && (
@@ -919,8 +983,8 @@ export function ChatPanel({
       )}
       <aside
         aria-label={t('header.history')}
-        className={`ios-glass-bar z-50 h-full shrink-0 overflow-hidden border-r border-[var(--ios-separator)] transition-[width,transform] duration-[420ms] ease-[var(--ios-ease)] motion-reduce:transition-none max-lg:fixed max-lg:left-0 max-lg:top-0 max-lg:w-[280px] max-lg:shadow-[0_0_60px_rgba(0,0,0,0.25)] ${
-          historyOpen ? 'lg:w-[280px] max-lg:translate-x-0' : 'lg:w-0 max-lg:-translate-x-full max-lg:pointer-events-none'
+        className={`ios-glass-bar z-50 h-full shrink-0 overflow-hidden border-r border-[var(--ios-separator)] transition-[width,transform] duration-[420ms] ease-[var(--ios-ease)] motion-reduce:transition-none max-lg:fixed max-lg:left-0 max-lg:top-0 max-lg:w-[288px] max-lg:shadow-[0_0_60px_rgba(0,0,0,0.25)] ${
+          historyOpen ? 'lg:w-[288px] max-lg:translate-x-0' : 'lg:w-0 max-lg:-translate-x-full max-lg:pointer-events-none'
         }`}
       >
         {sidebar}
@@ -1010,7 +1074,7 @@ export function ChatPanel({
           </div>
         </header>
 
-        <div className="relative grid min-h-0 flex-1 grid-rows-[1fr_auto] overflow-hidden">
+        <div className="relative grid min-h-0 min-w-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[1fr_auto] overflow-hidden">
           {messageList}
         </div>
       </div>

@@ -10,6 +10,7 @@ import { PlaceRatePopover, PlaceReviews } from '@/components/PlaceReviews'
 import { useI18n } from '@/components/I18nProvider'
 import type { Place } from '@/lib/types'
 import { placePhotoError } from './PlaceImage'
+import { AerialPhoto } from './AerialPhoto'
 import { placePhotoList } from '@/lib/placePhoto'
 import { WEEK_DAYS, type WeekHours } from '@/lib/hours'
 import { trackPlace } from '@/lib/trackPlace'
@@ -502,6 +503,8 @@ export function PlaceDetailsPanel({
                   {t('placeCard.streetView')}
                 </span>
               </>
+            ) : place?.coordinates && (place.coordinates.lat || place.coordinates.lng) ? (
+              <AerialPhoto lat={place.coordinates.lat} lng={place.coordinates.lng} label={t('placeCard.satellite')} />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[#7CC0FF] to-[#0A84FF]">
                 <span className="text-[44px] font-bold tracking-[-0.03em] text-white/90">

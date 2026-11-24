@@ -8,6 +8,8 @@ import {
   fallbackPlacePhoto,
   placePhotoList,
 } from '@/lib/placePhoto'
+import { AerialPhoto } from './AerialPhoto'
+import { useI18n } from './I18nProvider'
 
 interface Props {
   place: Pick<Place, 'name' | 'photos' | 'photo_url' | 'photo_reference'> & Partial<Pick<Place, 'place_id' | 'google_place_id' | 'maps_place_id'>>
@@ -101,16 +103,21 @@ export function PlaceImage({ place, src, className, width, height, loading = 'la
   const list = useMemo(() => {
     const all = placePhotoList(place, requestWidth)
     const first = photoSource(place, src, requestWidth)
-    const ordered = first ? [first, ...all.filter((item) => item !== first)] : all
+    // Category illustrations are not photos: they never count as the place's picture.
+    const ordered = (first ? [first, ...all.filter((item) => item !== first)] : all).filter((url) => !url.includes('/place-icons/'))
     // No real photo yet: ask the server for one (Wikipedia, Commons, the web). It answers
-    // 404 when none exists, and the category illustration stays.
-    if (!src && place.name && !ordered.some((url) => !url.includes('/place-icons/'))) {
-      return [`/api/place-cover?name=${encodeURIComponent(place.name)}`]
-    }
+    // 404 when none exists, and the street view or the satellite view stays.
+    if (!ordered.length && place.name) return [`/api/place-cover?name=${encodeURIComponent(place.name)}`]
     return ordered
   }, [place, src, requestWidth])
   const resolved = list[index] ?? null
   const categories = 'categories' in place ? (place as { categories?: string[] }).categories : undefined
+  const { t } = useI18n()
+  const extra = place as { coordinates?: { lat?: number; lng?: number }; lat?: number; lng?: number; street_photo_url?: string }
+  const cLat = extra.coordinates?.lat ?? extra.lat
+  const cLng = extra.coordinates?.lng ?? extra.lng
+  const coords = typeof cLat === 'number' && typeof cLng === 'number' && (cLat || cLng) ? { lat: cLat, lng: cLng } : null
+  const streetPhoto = extra.street_photo_url || null
   const notifiedRef = useRef(false)
 
   useEffect(() => {
@@ -173,9 +180,20 @@ export function PlaceImage({ place, src, className, width, height, loading = 'la
       style={{ aspectRatio: `${boxW} / ${boxH}` }}
       aria-label={place.name}
     >
-      {/* No photo (or it failed to load): the category illustration, never a blank tile. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={fallbackPlacePhoto(place.name, categories)} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+      {/* No photo (yet, or it failed): a real picture of the spot (street view nearby or
+          the satellite view), else the category illustration. Never a blank tile. */}
+      {!display && streetPhoto ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={streetPhoto} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" loading="lazy" onError={placePhotoError} />
+          <span className="absolute bottom-2 left-2 rounded-full bg-black/55 px-2 py-0.5 text-[10.5px] font-medium text-white">{t('placeCard.streetView')}</span>
+        </>
+      ) : !display && coords ? (
+        visible && <AerialPhoto lat={coords.lat} lng={coords.lng} label={t('placeCard.satellite')} />
+      ) : (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img src={fallbackPlacePhoto(place.name, categories)} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+      )}
       {allowAddPhotos && !display && (
         <a href={addPhotosHref} className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/45 px-2.5 py-1 text-[11px] text-white underline">
           Add photos

@@ -222,7 +222,8 @@
     "retry": "Réessayer",
     "loading": "Chargement des détails…",
     "photo": "Photo",
-    "streetView": "Vue de la rue à proximité · Mapillary"
+    "streetView": "Vue de la rue à proximité · Mapillary",
+    "satellite": "Vue satellite"
   },
   "saved": {
     "title": "Lieux sauvegardés",

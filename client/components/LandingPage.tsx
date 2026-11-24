@@ -2228,7 +2228,8 @@ export default function LandingPage() {
       />
 
       {/* ── iOS chat layout: the conversation is the whole screen ─────────── */}
-      <div className="absolute inset-0 flex animate-fade-up">
+      {/* The details panel sits beside the conversation (never on top of it) on wide screens. */}
+      <div className={`absolute inset-0 flex animate-fade-up transition-[right] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${detailsPlace?.place_id ? 'md:right-[424px]' : ''}`}>
         <div className="relative flex h-full w-full flex-col">
           {chatPanel}
         </div>
