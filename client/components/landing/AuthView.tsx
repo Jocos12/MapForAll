@@ -85,7 +85,7 @@ function Showcase() {
   const pill = PILLS[SHOWCASE[i].pill]
   const TrustIcons = [ShieldCheck, Languages, Sparkles]
   return (
-    <aside className="relative hidden shrink-0 overflow-hidden rounded-[28px] bg-[#050A16] text-white lg:sticky lg:top-3 lg:flex lg:h-[calc(100vh-24px)] lg:w-[48%] lg:max-w-[820px] lg:flex-col">
+    <aside className="cr-showcase relative hidden shrink-0 overflow-hidden text-white lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[54%] lg:max-w-[920px] lg:flex-col">
       {SHOWCASE.map((sl, k) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={sl.img} src={sl.img} alt="" aria-hidden decoding="async" loading={k === 0 ? 'eager' : 'lazy'}
@@ -94,7 +94,7 @@ function Showcase() {
       ))}
       <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,10,22,0.62) 0%, rgba(5,10,22,0.10) 28%, rgba(5,10,22,0.35) 55%, rgba(5,10,22,0.96) 100%)' }} />
 
-      <div className="relative flex h-full flex-col p-9 xl:p-12">
+      <div className="relative flex h-full flex-col py-10 pl-10 pr-[26%] xl:py-12 xl:pl-14">
         <Link href="/" className="group flex items-center gap-2.5 self-start rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold ring-1 ring-white/15 transition-colors hover:bg-white/[0.16]">
           <CRMark size={28} />ConnectRwanda AI
         </Link>
@@ -116,7 +116,7 @@ function Showcase() {
             </AnimatePresence>
           </div>
 
-          <h2 className="mt-7 font-[family-name:var(--font-display)] text-[clamp(2.3rem,3.7vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+          <h2 className="mt-7 font-[family-name:var(--font-display)] text-[clamp(2.1rem,3.3vw,3.3rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
             {t('cr.hero.title1')}<br />
             <span className="bg-[linear-gradient(90deg,#21B3F2,#22C47A_55%,#FAD201)] bg-clip-text text-transparent">{t('cr.hero.title2')}</span>
           </h2>
@@ -443,6 +443,8 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
   const cardCss = `
 .cr-auth-card { background: ${dark ? 'rgba(18,27,46,0.96)' : '#FFFFFF'}; border: 1px solid ${dark ? 'rgba(255,255,255,0.10)' : 'rgba(16,24,40,0.08)'};
   box-shadow: ${dark ? 'inset 0 1px 0 rgba(255,255,255,0.08), 0 40px 100px -50px rgba(0,0,0,0.85)' : '0 1px 2px rgba(16,24,40,0.05), 0 30px 80px -40px rgba(15,40,90,0.35)'}; }
+/* the photo melts into the page instead of sitting on it like a card */
+.cr-showcase { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 66%, rgba(0,0,0,0.6) 84%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 66%, rgba(0,0,0,0.6) 84%, transparent 100%); }
 @media (min-width: 1024px) { .cr-auth-card { background: transparent; border-color: transparent; box-shadow: none; padding: 0; } }`
 
   return (
@@ -453,7 +455,7 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
         ? 'radial-gradient(55% 45% at 100% 0%, rgba(33,179,242,0.12), transparent 70%), radial-gradient(45% 40% at 70% 100%, rgba(34,196,122,0.09), transparent 70%)'
         : 'radial-gradient(55% 45% at 100% 0%, rgba(10,107,214,0.09), transparent 70%), radial-gradient(45% 40% at 70% 100%, rgba(10,143,85,0.07), transparent 70%), radial-gradient(30% 30% at 0% 100%, rgba(250,210,1,0.08), transparent 70%)' }} />
 
-      <div className="relative flex min-h-full lg:p-3">
+      <div className="relative flex min-h-full">
         <Showcase />
 
         <div className="flex min-h-full min-w-0 flex-1 flex-col">
@@ -534,7 +536,7 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
                       </form>
 
                       {!signup && (
-                        <button type="button" onClick={() => go('forgot')} className="mx-auto mt-4 block rounded-lg px-2 py-1 text-[15px] text-[var(--accent)] hover:underline">{t('auth.forgot')}</button>
+                        <button type="button" onClick={() => go('forgot')} className="mx-auto mt-4 block rounded-lg px-2 py-1 text-[15px] font-medium text-[var(--red)] hover:underline">{t('auth.forgot')}</button>
                       )}
 
                       {googleEnabled && (
