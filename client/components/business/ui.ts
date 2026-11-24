@@ -4,12 +4,12 @@
  */
 export const BIZ = {
   bg: 'bg-[#F7F7F8]',
-  card: 'rounded-2xl border border-[#E4E4E7] bg-white',
+  card: 'rounded-2xl border border-[#E4E4E7] bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04),0_10px_30px_-18px_rgba(16,24,40,0.14)]',
   cardTitle: 'flex items-center gap-2 font-display text-[16px] font-semibold text-[#18181B]',
   muted: 'text-[#52525B]',
   focus: 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]',
   primary:
-    'biz-primary inline-flex items-center justify-center gap-2 rounded-lg bg-[#08122B] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#33291F] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]',
+    'biz-primary inline-flex items-center justify-center gap-2 rounded-lg bg-[#08122B] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#16244A] disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]',
   secondary:
     'inline-flex items-center justify-center gap-2 rounded-lg border border-[#D4D4D8] bg-white px-3.5 text-[13px] font-medium text-[#18181B] transition-colors hover:border-[#0066CC] hover:text-[#0052A3] disabled:opacity-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066CC]',
   accentText: 'text-[#0052A3]',

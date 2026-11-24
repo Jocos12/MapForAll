@@ -225,7 +225,7 @@ export function TrendChip({ current, previous, label }: { current: number; previ
   const { t } = useI18n()
   const caption = label ?? t('biz.charts.vsLastWeek')
   const change = trend(current, previous)
-  if (change.kind === 'none') return <span className="text-[11.5px] font-semibold text-[#71717A]" title={caption}>—</span>
+  if (change.kind === 'none') return <span className="text-[11.5px] font-semibold text-[#71717A]" title={caption}>-</span>
   const up = change.kind === 'new' || (change.kind === 'pct' && change.pct >= 0)
   const text = change.kind === 'new' ? t('greet.trendNew') : `${change.pct > 0 ? '+' : ''}${change.pct}%`
   return (

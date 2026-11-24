@@ -297,7 +297,7 @@
     "navRecenter": "Recenter",
     "eta": "ETA",
     "navDone": "Done",
-    "realisticFallback": "Photorealistic 3D is not available for this area yet — showing satellite",
+    "realisticFallback": "Photorealistic 3D is not available for this area yet, showing satellite",
     "enableLocation": "Turn on your location to see where you are",
     "locating": "Finding your location…"
   },
@@ -488,7 +488,15 @@
         "settings": "Settings",
         "profile": "Profile"
       },
-      "profile": "My profile"
+      "profile": "My profile",
+      "groups": {
+        "workspace": "Workspace",
+        "growth": "Growth",
+        "account": "Account"
+      },
+      "pin": "Pin the sidebar",
+      "unpin": "Unpin the sidebar",
+      "open": "Open the menu"
     },
     "status": {
       "pending": "Pending verification",
@@ -502,7 +510,7 @@
       "draftHint": "Finish the form and submit it for review.",
       "archived": "Archived",
       "archivedHint": "This listing is archived and hidden.",
-      "publishedIncomplete": "Published — complete it to rank higher",
+      "publishedIncomplete": "Published, complete it to rank higher",
       "validated": "Published",
       "validatedHint": "Your listing is visible to everyone on the ConnectRwanda AI map.",
       "rejected": "Rejected",
@@ -549,7 +557,7 @@
       "previewTitle": "Customer preview",
       "detailsTitle": "Published information",
       "seeAsClient": "See my listing as customers see it",
-      "noDescription": "No description yet. Add 2–3 sentences to make people want to come.",
+      "noDescription": "No description yet. Add 2-3 sentences to make people want to come.",
       "photos": "{n} photo(s) published",
       "previewHint": "What visitors see on the map.",
       "todo": "To do",
@@ -649,9 +657,9 @@
       "filter": "Filter by rating",
       "filters": {
         "all": "All",
-        "low": "1–2 ★",
+        "low": "1-2 ★",
         "mid": "3 ★",
-        "high": "4–5 ★",
+        "high": "4-5 ★",
         "unanswered": "Unanswered"
       },
       "noneForFilter": "No review matches this filter."
@@ -667,7 +675,7 @@
       "address": "Full address",
       "addressHint": "e.g. KN 2 Ave, near Kimisagara market, Kigali",
       "addressLooking": "Looking up address…",
-      "addressNotFound": "Address not found automatically — please type it if needed.",
+      "addressNotFound": "Address not found automatically, please type it if needed.",
       "position": "Location on the map",
       "useLocation": "Use my location",
       "mapClickHint": "Click the map to place your business",
@@ -796,13 +804,13 @@
       "business": "View, edit, pause or delete your listings.",
       "stats": "How visitors discover and rate your business.",
       "reviews": "Read and publicly answer your customers’ reviews.",
-      "team": "Manage staff presence — simple attendance for local businesses.",
+      "team": "Manage staff presence. Simple attendance for local businesses.",
       "promotion": "Free tools to get your business known.",
       "settings": "Dashboard language and appearance.",
       "profile": "Your personal details, password and businesses."
     },
     "team": {
-      "mission": "A lightweight attendance tool for small local businesses — no expensive biometric system required. Manual clock-in always works; RFID is optional.",
+      "mission": "A lightweight attendance tool for small local businesses. No expensive biometric system required. Manual clock-in always works; RFID is optional.",
       "tabEmployees": "Employees",
       "tabToday": "Today’s attendance",
       "tabReports": "Reports",
@@ -818,7 +826,7 @@
       "markLeave": "On leave",
       "backActive": "Back to work",
       "emptyTitle": "No team members yet",
-      "emptyBody": "Add your first employee to start tracking attendance — perfect for demos and daily use.",
+      "emptyBody": "Add your first employee to start tracking attendance. Perfect for demos and daily use.",
       "fieldName": "Full name",
       "fieldRole": "Role",
       "fieldPhone": "Phone (optional)",
@@ -848,9 +856,9 @@
       "colDays": "Days",
       "apiKeyTitle": "Device API key",
       "apiKeyHint": "One key per business for your ESP32 RFID reader. Never share it globally.",
-      "apiKeyNone": "No key yet — generate one before wiring the reader.",
+      "apiKeyNone": "No key yet, generate one before wiring the reader.",
       "apiKeySet": "Key active (starts with {prefix}…)",
-      "apiKeyOnce": "Copy this key now — it won’t be shown again:",
+      "apiKeyOnce": "Copy this key now, it won’t be shown again:",
       "createKey": "Generate API key",
       "rotateKey": "Rotate API key",
       "confirmRotateKey": "Rotate the key? The old key on the ESP32 will stop working.",
@@ -866,10 +874,10 @@
       "loadTodayFailed": "Could not load today’s attendance (HTTP {status}). Tap Retry.",
       "loadEmployeesFailed": "Could not load employees (HTTP {status}). Tap Retry.",
       "loadReportFailed": "Could not load the report (HTTP {status}). Tap Retry.",
-      "toastIn": "✅ {name} just arrived — {time}",
-      "toastOut": "👋 {name} just left — {time} (worked {hours})",
-      "toastOutShort": "👋 {name} just left — {time}",
-      "toastUnknown": "Unknown card {uid} — link it to an employee",
+      "toastIn": "✅ {name} just arrived, {time}",
+      "toastOut": "👋 {name} just left, {time} (worked {hours})",
+      "toastOutShort": "👋 {name} just left, {time}",
+      "toastUnknown": "Unknown card {uid}, link it to an employee",
       "toastLink": "Link it",
       "lastScanTitle": "Last scanned UID",
       "lastScanHint": "An unrecognized card shows up here on its own, so you don’t need the Serial Monitor to link it.",
@@ -882,7 +890,9 @@
       "profile": "My profile",
       "skip": "Skip to content",
       "lightMode": "Switch to light mode",
-      "darkMode": "Switch to dark mode"
+      "darkMode": "Switch to dark mode",
+      "map": "Public map",
+      "search": "Search pages, businesses, actions"
     },
     "notifications": {
       "title": "Notifications",
@@ -971,7 +981,7 @@
       },
       "why": {
         "photos": "Listings with photos get far more views.",
-        "description": "2–3 sentences about what makes you unique.",
+        "description": "2-3 sentences about what makes you unique.",
         "hours": "Set hours per day and re-confirm them every 3 months.",
         "access": "Even “none of these” helps people with reduced mobility plan ahead.",
         "phone": "Customers can call you in one tap.",
@@ -1094,12 +1104,25 @@
     },
     "completion": {
       "title": "Listing completeness",
-      "progress": "{done} of {total} items — a complete listing ranks higher in results.",
+      "progress": "{done} of {total} items. A complete listing ranks higher in results.",
       "done": "Complete listing: it has every chance of being featured.",
       "cta": "Complete my listing",
       "next": "Next step:",
       "itemDone": "done",
       "itemTodo": "to do"
+    },
+    "search": {
+      "sections": "Pages",
+      "places": "My businesses",
+      "actions": "Actions",
+      "empty": "No result",
+      "addPlace": "Add a business",
+      "theme": "Switch light or dark mode"
+    },
+    "role": {
+      "business_owner": "Business owner",
+      "admin": "Administrator",
+      "client": "Member"
     }
   },
   "admin": {
@@ -1146,7 +1169,7 @@
     "insights": {
       "subtitle": "Ask factual questions about ConnectRwanda AI data in Kigali.",
       "welcome": "Admin insights assistant",
-      "welcomeHint": "Answers use live MongoDB snapshots only — no invented stats.",
+      "welcomeHint": "Answers use live MongoDB snapshots only, no invented stats.",
       "placeholder": "Ask about places, accessibility gaps, searches…",
       "send": "Send",
       "thinking": "Reading the data…",
@@ -1284,7 +1307,7 @@
         "local": "Places flagged as local businesses. Compared with how many of them existed before this period.",
         "accessible": "Places flagged as accessible. Compared with how many of them existed before this period.",
         "users": "Accounts that are not suspended. Compared with how many of them existed before this period.",
-        "reports": "Reports that are still open. Compared with how many of those open reports were created before this period — not the number of new reports alone."
+        "reports": "Reports that are still open. Compared with how many of those open reports were created before this period, not the number of new reports alone."
       }
     },
     "moderation": {
@@ -1603,7 +1626,7 @@
       "seriesHint": "Composite score from local visibility, accessibility, and sector spread.",
       "sdgTitle": "UN Sustainable Development Goals",
       "undercoveredTitle": "Under-covered sectors",
-      "undercoveredHint": "Sectors with fewer than five listings — candidates for outreach.",
+      "undercoveredHint": "Sectors with fewer than five listings, candidates for outreach.",
       "places": "places"
     },
     "translations": {
@@ -1615,7 +1638,7 @@
       "complete": "Complete",
       "name": "Name",
       "summary": "Summary",
-      "empty": "All caught up — no rows match."
+      "empty": "All caught up, no rows match."
     },
     "audit": {
       "subtitle": "Append-only log of admin actions with export.",
@@ -1645,7 +1668,7 @@
     "demo": {
       "start": "Start demo",
       "starting": "Starting…",
-      "started": "Demo place created — follow the banner steps.",
+      "started": "Demo place created, follow the banner steps.",
       "failed": "Demo could not start.",
       "bannerTitle": "Demo mode walkthrough",
       "dismiss": "Dismiss",

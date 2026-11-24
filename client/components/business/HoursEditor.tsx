@@ -69,7 +69,7 @@ export function HoursEditor({ value, legacy, onChange }: Props) {
                     onChange={(e) => patchDay(day, { open: e.target.value })}
                     className="h-9 rounded-lg border border-[#D4D4D8] bg-white px-2 text-[13px] tabular-nums outline-none focus:border-[#0066CC] focus:ring-2 focus:ring-[#0066CC]/20"
                   />
-                  <span aria-hidden className="text-[#71717A]">–</span>
+                  <span aria-hidden className="text-[#71717A]">-</span>
                   <label htmlFor={`${id}-close`} className="sr-only">{t('biz.hours.to')} {t(`biz.days.${day}`)}</label>
                   <input
                     id={`${id}-close`}

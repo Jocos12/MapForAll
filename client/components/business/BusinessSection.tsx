@@ -70,7 +70,7 @@ export function BusinessSection({ data, formKey, saving, saveError, saveOk, onSa
                   onClick={() => !active && onSwitch(row.place_id)}
                   aria-current={active ? 'true' : undefined}
                   className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-colors ${BIZ.focus} ${
-                    active ? 'border-[#0066CC] bg-[#FFF7F2] ring-1 ring-[#0066CC]' : 'border-[#E4E4E7] hover:border-[#A1A1AA]'
+                    active ? 'border-[#0066CC] bg-[#E3EEFB] ring-1 ring-[#0066CC]' : 'border-[#E4E4E7] hover:border-[#A1A1AA]'
                   }`}
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F4F5] text-[#3F3F46]">

@@ -297,7 +297,7 @@
     "navRecenter": "Recentrer",
     "eta": "Arrivée",
     "navDone": "OK",
-    "realisticFallback": "Vue 3D photoréaliste pas encore disponible pour cette zone — affichage satellite",
+    "realisticFallback": "Vue 3D photoréaliste pas encore disponible pour cette zone, affichage satellite",
     "enableLocation": "Active ta position pour voir où tu es",
     "locating": "Localisation en cours…"
   },
@@ -488,7 +488,15 @@
         "settings": "Réglages",
         "profile": "Profil"
       },
-      "profile": "Mon profil"
+      "profile": "Mon profil",
+      "groups": {
+        "workspace": "Espace de travail",
+        "growth": "Croissance",
+        "account": "Compte"
+      },
+      "pin": "Épingler le menu",
+      "unpin": "Désépingler le menu",
+      "open": "Ouvrir le menu"
     },
     "status": {
       "pending": "En attente de vérification",
@@ -502,7 +510,7 @@
       "draftHint": "Terminez le formulaire et envoyez-le en relecture.",
       "archived": "Archivée",
       "archivedHint": "Cette fiche est archivée et masquée.",
-      "publishedIncomplete": "Publiée — complétez-la pour mieux vous classer",
+      "publishedIncomplete": "Publiée, complétez-la pour mieux vous classer",
       "validated": "Publié",
       "validatedHint": "Votre fiche est visible par tous sur la carte ConnectRwanda AI.",
       "rejected": "Rejeté",
@@ -549,7 +557,7 @@
       "previewTitle": "Aperçu client",
       "detailsTitle": "Informations publiées",
       "seeAsClient": "Voir ma fiche telle que les clients la voient",
-      "noDescription": "Aucune description. Ajoutez 2–3 phrases pour donner envie de venir.",
+      "noDescription": "Aucune description. Ajoutez 2-3 phrases pour donner envie de venir.",
       "photos": "{n} photo(s) publiée(s)",
       "previewHint": "Ce que voient les visiteurs sur la carte.",
       "todo": "À faire",
@@ -649,9 +657,9 @@
       "filter": "Filtrer par note",
       "filters": {
         "all": "Tous",
-        "low": "1–2 ★",
+        "low": "1-2 ★",
         "mid": "3 ★",
-        "high": "4–5 ★",
+        "high": "4-5 ★",
         "unanswered": "Sans réponse"
       },
       "noneForFilter": "Aucun avis ne correspond à ce filtre."
@@ -796,13 +804,13 @@
       "business": "Consultez, modifiez, mettez en pause ou supprimez vos fiches.",
       "stats": "Comment les visiteurs découvrent et évaluent votre commerce.",
       "reviews": "Lisez et répondez publiquement aux avis de vos clients.",
-      "team": "Gérez la présence de votre équipe — pointage simple pour commerces locaux.",
+      "team": "Gérez la présence de votre équipe. Pointage simple pour commerces locaux.",
       "promotion": "Des outils gratuits pour faire connaître votre commerce.",
       "settings": "Langue et apparence du tableau de bord.",
       "profile": "Vos informations personnelles, votre mot de passe et vos commerces."
     },
     "team": {
-      "mission": "Un outil de présence léger pour les petits commerces locaux — sans biométrie coûteuse. Le pointage manuel fonctionne toujours ; le RFID est optionnel.",
+      "mission": "Un outil de présence léger pour les petits commerces locaux. Sans biométrie coûteuse. Le pointage manuel fonctionne toujours ; le RFID est optionnel.",
       "tabEmployees": "Employés",
       "tabToday": "Présences du jour",
       "tabReports": "Rapports",
@@ -818,7 +826,7 @@
       "markLeave": "En congé",
       "backActive": "Reprise",
       "emptyTitle": "Aucun membre d’équipe",
-      "emptyBody": "Ajoutez votre premier employé pour démarrer le pointage — idéal en démo et au quotidien.",
+      "emptyBody": "Ajoutez votre premier employé pour démarrer le pointage. Idéal en démo et au quotidien.",
       "fieldName": "Nom complet",
       "fieldRole": "Poste",
       "fieldPhone": "Téléphone (optionnel)",
@@ -848,9 +856,9 @@
       "colDays": "Jours",
       "apiKeyTitle": "Clé API lecteur",
       "apiKeyHint": "Une clé par commerce pour votre lecteur RFID ESP32. Jamais de clé globale partagée.",
-      "apiKeyNone": "Pas encore de clé — générez-en une avant de brancher le lecteur.",
+      "apiKeyNone": "Pas encore de clé, générez-en une avant de brancher le lecteur.",
       "apiKeySet": "Clé active (commence par {prefix}…)",
-      "apiKeyOnce": "Copiez cette clé maintenant — elle ne sera plus affichée :",
+      "apiKeyOnce": "Copiez cette clé maintenant, elle ne sera plus affichée :",
       "createKey": "Générer la clé API",
       "rotateKey": "Régénérer la clé",
       "confirmRotateKey": "Régénérer la clé ? L’ancienne sur l’ESP32 ne fonctionnera plus.",
@@ -866,10 +874,10 @@
       "loadTodayFailed": "Impossible de charger les présences du jour (HTTP {status}). Réessaie.",
       "loadEmployeesFailed": "Impossible de charger les employés (HTTP {status}). Réessaie.",
       "loadReportFailed": "Impossible de charger le rapport (HTTP {status}). Réessaie.",
-      "toastIn": "✅ {name} vient d’arriver — {time}",
-      "toastOut": "👋 {name} vient de partir — {time} (travaillé {hours})",
-      "toastOutShort": "👋 {name} vient de partir — {time}",
-      "toastUnknown": "Carte inconnue {uid} — associez-la à un employé",
+      "toastIn": "✅ {name} vient d’arriver, {time}",
+      "toastOut": "👋 {name} vient de partir, {time} (travaillé {hours})",
+      "toastOutShort": "👋 {name} vient de partir, {time}",
+      "toastUnknown": "Carte inconnue {uid}, associez-la à un employé",
       "toastLink": "Associer",
       "lastScanTitle": "Dernier UID scanné",
       "lastScanHint": "Une carte non reconnue apparaît ici automatiquement, sans ouvrir le moniteur série.",
@@ -882,7 +890,9 @@
       "profile": "Mon profil",
       "skip": "Aller au contenu",
       "lightMode": "Passer en mode clair",
-      "darkMode": "Passer en mode sombre"
+      "darkMode": "Passer en mode sombre",
+      "map": "Carte publique",
+      "search": "Rechercher pages, établissements, actions"
     },
     "notifications": {
       "title": "Notifications",
@@ -1094,12 +1104,25 @@
     },
     "completion": {
       "title": "Complétion de votre fiche",
-      "progress": "{done} éléments sur {total} — une fiche complète remonte mieux dans les résultats.",
+      "progress": "{done} éléments sur {total}. Une fiche complète remonte mieux dans les résultats.",
       "done": "Fiche complète : elle a toutes les chances d'être mise en avant.",
       "cta": "Compléter ma fiche",
       "next": "Prochaine étape :",
       "itemDone": "fait",
       "itemTodo": "à faire"
+    },
+    "search": {
+      "sections": "Pages",
+      "places": "Mes établissements",
+      "actions": "Actions",
+      "empty": "Aucun résultat",
+      "addPlace": "Ajouter un établissement",
+      "theme": "Passer en mode clair ou sombre"
+    },
+    "role": {
+      "business_owner": "Propriétaire",
+      "admin": "Administrateur",
+      "client": "Membre"
     }
   },
   "admin": {
@@ -1146,7 +1169,7 @@
     "insights": {
       "subtitle": "Posez des questions factuelles sur les données ConnectRwanda AI à Kigali.",
       "welcome": "Assistant insights admin",
-      "welcomeHint": "Les réponses s’appuient uniquement sur un instantané MongoDB — aucune invention.",
+      "welcomeHint": "Les réponses s’appuient uniquement sur un instantané MongoDB, aucune invention.",
       "placeholder": "Lieux, accessibilité, recherches…",
       "send": "Envoyer",
       "thinking": "Lecture des données…",
@@ -1603,7 +1626,7 @@
       "seriesHint": "Score composite : visibilité locale, accessibilité, secteurs.",
       "sdgTitle": "Objectifs de développement durable",
       "undercoveredTitle": "Secteurs sous-représentés",
-      "undercoveredHint": "Secteurs avec moins de cinq fiches — pistes de mobilisation.",
+      "undercoveredHint": "Secteurs avec moins de cinq fiches, pistes de mobilisation.",
       "places": "lieux"
     },
     "translations": {
@@ -1645,7 +1668,7 @@
     "demo": {
       "start": "Lancer la démo",
       "starting": "Démarrage…",
-      "started": "Lieu démo créé — suivez les étapes.",
+      "started": "Lieu démo créé, suivez les étapes.",
       "failed": "La démo n'a pas pu démarrer.",
       "bannerTitle": "Parcours démo",
       "dismiss": "Fermer",

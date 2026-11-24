@@ -12,7 +12,7 @@ export type StatTarget = 'business' | 'stats' | 'reviews' | 'promotion'
 const COUNT_MS = 250
 
 export function formatAverage(value: number | null, lang: string): string {
-  if (value == null) return '—'
+  if (value == null) return '-'
   return lang === 'fr' ? value.toFixed(1).replace('.', ',') : value.toFixed(1)
 }
 
@@ -102,7 +102,7 @@ export function StatCards({ stats, published, onOpen, delay = 0 }: { stats: Owne
             </span>
           </span>
           <span className={`mt-2 block text-[32px] font-semibold leading-none tracking-tight tabular-nums ${empty ? 'text-[#A1A1AA]' : 'text-[#18181B]'}`}>
-            <CountUp value={value} decimals={decimals} format={(n) => (decimals ? formatAverage(n, lang) : n == null ? '—' : String(n))} />
+            <CountUp value={value} decimals={decimals} format={(n) => (decimals ? formatAverage(n, lang) : n == null ? '-' : String(n))} />
           </span>
           {empty ? (
             <span className="mt-2 flex flex-1 flex-col justify-between gap-2">

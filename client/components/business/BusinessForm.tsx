@@ -602,8 +602,8 @@ export function BusinessForm({ mode, initial, busy, error, success, onSubmit }: 
           <h3 id="biz-review" className={BIZ.cardTitle}>{t('biz.form.reviewTitle')}</h3>
           <dl className="mt-4 grid gap-2 text-[13.5px] text-[#27272A]">
             <div><dt className="text-[12px] text-[#71717A]">{t('business.name')}</dt><dd className="font-medium">{values.name}</dd></div>
-            <div><dt className="text-[12px] text-[#71717A]">{t('business.category')}</dt><dd>{values.category ? t(`categories.${values.category}`) : '—'}</dd></div>
-            <div><dt className="text-[12px] text-[#71717A]">{t('biz.form.address')}</dt><dd>{values.address || '—'}</dd></div>
+            <div><dt className="text-[12px] text-[#71717A]">{t('business.category')}</dt><dd>{values.category ? t(`categories.${values.category}`) : '-'}</dd></div>
+            <div><dt className="text-[12px] text-[#71717A]">{t('biz.form.address')}</dt><dd>{values.address || '-'}</dd></div>
             <div><dt className="text-[12px] text-[#71717A]">{t('biz.form.photos')}</dt><dd>{values.photos.length}</dd></div>
           </dl>
         </section>

@@ -297,7 +297,7 @@
     "navRecenter": "Ongera urebe",
     "eta": "Igihe cyo kuhagera",
     "navDone": "Byarangiye",
-    "realisticFallback": "Igaragaza 3D ry'ukuri ntiraboneka muri iki gice — satelite iragaragara.",
+    "realisticFallback": "Igaragaza 3D ry'ukuri ntiraboneka muri iki gice, satelite iragaragara.",
     "enableLocation": "Fungura aho uri kugira ngo ubone aho uri",
     "locating": "Turimo gushaka aho uri…"
   },
@@ -488,7 +488,15 @@
         "settings": "Igenamiterere",
         "profile": "Umwirondoro"
       },
-      "profile": "Umwirondoro wanjye"
+      "profile": "Umwirondoro wanjye",
+      "groups": {
+        "workspace": "Aho ukorera",
+        "growth": "Iterambere",
+        "account": "Konti"
+      },
+      "pin": "Gumisha menu",
+      "unpin": "Kuraho menu",
+      "open": "Fungura menu"
     },
     "status": {
       "pending": "Birategereje kugenzurwa",
@@ -502,7 +510,7 @@
       "draftHint": "Rangiza ifishi uhite uyohereza kugenzurwa.",
       "archived": "Yabitswe",
       "archivedHint": "Iyi fishi yabitswe kandi irahishe.",
-      "publishedIncomplete": "Yatangajwe — uyuzuze kugira ngo igarukire hejuru",
+      "publishedIncomplete": "Yatangajwe, uyuzuze kugira ngo igarukire hejuru",
       "validated": "Byatangajwe",
       "validatedHint": "Amakuru yawe agaragara kuri bose ku ikarita ya ConnectRwanda AI.",
       "rejected": "Byanzwe",
@@ -549,7 +557,7 @@
       "previewTitle": "Uko abakiriya babibona",
       "detailsTitle": "Amakuru yatangajwe",
       "seeAsClient": "Reba amakuru yanjye nk’uko abakiriya bayabona",
-      "noDescription": "Nta bisobanuro. Ongeraho interuro 2–3.",
+      "noDescription": "Nta bisobanuro. Ongeraho interuro 2-3.",
       "photos": "Amafoto {n} yatangajwe",
       "previewHint": "Ibyo abashyitsi babona ku ikarita.",
       "todo": "Ibyo gukora",
@@ -649,9 +657,9 @@
       "filter": "Shungura ukurikije amanota",
       "filters": {
         "all": "Byose",
-        "low": "1–2 ★",
+        "low": "1-2 ★",
         "mid": "3 ★",
-        "high": "4–5 ★",
+        "high": "4-5 ★",
         "unanswered": "Bitarasubizwa"
       },
       "noneForFilter": "Nta gitekerezo gihuye n’iri hitamo."
@@ -667,7 +675,7 @@
       "address": "Aderesi yuzuye",
       "addressHint": "urugero: KN 2 Ave, hafi y’isoko rya Kimisagara, Kigali",
       "addressLooking": "Turashakisha aderesi…",
-      "addressNotFound": "Aderesi ntiyabonetse ku buryo bwikora — yandike niba bikenewe.",
+      "addressNotFound": "Aderesi ntiyabonetse ku buryo bwikora, yandike niba bikenewe.",
       "position": "Aho uri ku ikarita",
       "useLocation": "Koresha aho ndi",
       "mapClickHint": "Kanda ku ikarita ushyireho ubucuruzi bwawe",
@@ -796,13 +804,13 @@
       "business": "Reba, hindura, hagarika by’agateganyo cyangwa usibe amakuru yawe.",
       "stats": "Uko abashyitsi babona kandi batanga amanota ku bucuruzi bwawe.",
       "reviews": "Soma kandi usubize ku mugaragaro ibitekerezo by’abakiriya.",
-      "team": "Gucunga abakozi n’uko baba bahari — igikoresho cyoroshye cy’ubucuruzi bw’aho.",
+      "team": "Gucunga abakozi n’uko baba bahari. Igikoresho cyoroshye cy’ubucuruzi bw’aho.",
       "promotion": "Ibikoresho by’ubuntu byo kumenyekanisha ubucuruzi bwawe.",
       "settings": "Ururimi n'isura by'urubuga.",
       "profile": "Amakuru yawe bwite, ijambo ry'ibanga n'ubucuruzi bwawe."
     },
     "team": {
-      "mission": "Igikoresho cyoroshye cyo gukurikirana abo bahari ku bucuruzi buto — nta sisitemu ya biometric ihendutse. Gupima n’intoki birakora buri gihe; RFID ni inyongera.",
+      "mission": "Igikoresho cyoroshye cyo gukurikirana abo bahari ku bucuruzi buto. Nta sisitemu ya biometric ihendutse. Gupima n’intoki birakora buri gihe; RFID ni inyongera.",
       "tabEmployees": "Abakozi",
       "tabToday": "Abo bahari uyu munsi",
       "tabReports": "Raporo",
@@ -818,7 +826,7 @@
       "markLeave": "Yuri mu kiruhuko",
       "backActive": "Yagarutse",
       "emptyTitle": "Nta bakozi",
-      "emptyBody": "Ongeraho umukozi wa mbere kugira ngo utangire gupima — byiza mu demo no mu buryo bwa buri munsi.",
+      "emptyBody": "Ongeraho umukozi wa mbere kugira ngo utangire gupima. Byiza mu demo no mu buryo bwa buri munsi.",
       "fieldName": "Amazina yose",
       "fieldRole": "Akazi",
       "fieldPhone": "Telefone (biteganyijwe)",
@@ -848,9 +856,9 @@
       "colDays": "Iminsi",
       "apiKeyTitle": "Urufunguzo rwa API",
       "apiKeyHint": "Urufunguzo rumwe ku bucuruzi ku musomyi wa RFID ESP32.",
-      "apiKeyNone": "Nta rufunguzo — kora rimwe mbere yo guhuza umusomyi.",
+      "apiKeyNone": "Nta rufunguzo, kora rimwe mbere yo guhuza umusomyi.",
       "apiKeySet": "Urufunguzo rukora (rutangira na {prefix}…)",
-      "apiKeyOnce": "Kopiya uru rufunguzo ubu — ntiruzongera kugaragara:",
+      "apiKeyOnce": "Kopiya uru rufunguzo ubu, ntiruzongera kugaragara:",
       "createKey": "Kora urufunguzo rwa API",
       "rotateKey": "Hindura urufunguzo",
       "confirmRotateKey": "Hindura urufunguzo? Icyashize kuri ESP32 nticyakora.",
@@ -866,10 +874,10 @@
       "loadTodayFailed": "Ntibishoboka gushaka abo bahari uyu munsi (HTTP {status}). Ongera ugerageze.",
       "loadEmployeesFailed": "Ntibishoboka gushaka abakozi (HTTP {status}). Ongera ugerageze.",
       "loadReportFailed": "Ntibishoboka gushaka raporo (HTTP {status}). Ongera ugerageze.",
-      "toastIn": "✅ {name} ageze — {time}",
-      "toastOut": "👋 {name} yagiye — {time} (yakoze {hours})",
-      "toastOutShort": "👋 {name} yagiye — {time}",
-      "toastUnknown": "Ikarita itazwi {uid} — yihuze n’umukozi",
+      "toastIn": "✅ {name} ageze, {time}",
+      "toastOut": "👋 {name} yagiye, {time} (yakoze {hours})",
+      "toastOutShort": "👋 {name} yagiye, {time}",
+      "toastUnknown": "Ikarita itazwi {uid}, yihuze n’umukozi",
       "toastLink": "Huza",
       "lastScanTitle": "UID isomwe ubwa nyuma",
       "lastScanHint": "Ikarita itazwi igaragara hano ubwayo, nta Serial Monitor ikenewe kugira ngo uyihuze.",
@@ -882,7 +890,9 @@
       "profile": "Umwirondoro wanjye",
       "skip": "Jya ku bikubiyemo",
       "lightMode": "Koresha isura y'umucyo",
-      "darkMode": "Koresha isura y'umwijima"
+      "darkMode": "Koresha isura y'umwijima",
+      "map": "Ikarita rusange",
+      "search": "Shakisha impapuro, ubucuruzi, ibikorwa"
     },
     "notifications": {
       "title": "Imenyesha",
@@ -971,7 +981,7 @@
       },
       "why": {
         "photos": "Amakuru afite amafoto arebwa cyane.",
-        "description": "Interuro 2–3 ku bigutandukanya n’abandi.",
+        "description": "Interuro 2-3 ku bigutandukanya n’abandi.",
         "hours": "Shyiraho amasaha ya buri munsi kandi uyemeze buri mezi 3.",
         "access": "Na « nta na kimwe » bifasha abafite ubumuga kwitegura.",
         "phone": "Abakiriya bagushobora guhamagara vuba.",
@@ -1094,12 +1104,25 @@
     },
     "completion": {
       "title": "Uko ifishi yawe yuzuye",
-      "progress": "Ibintu {done} kuri {total} — ifishi yuzuye igaragara imbere mu bisubizo.",
+      "progress": "Ibintu {done} kuri {total}. Ifishi yuzuye igaragara imbere mu bisubizo.",
       "done": "Ifishi yuzuye: ifite amahirwe yose yo kugaragazwa.",
       "cta": "Uzuza ifishi yanjye",
       "next": "Intambwe ikurikira:",
       "itemDone": "byakozwe",
       "itemTodo": "birakenewe"
+    },
+    "search": {
+      "sections": "Impapuro",
+      "places": "Ubucuruzi bwanjye",
+      "actions": "Ibikorwa",
+      "empty": "Nta gisubizo",
+      "addPlace": "Ongeramo ubucuruzi",
+      "theme": "Hindura urumuri cyangwa umwijima"
+    },
+    "role": {
+      "business_owner": "Nyir'ubucuruzi",
+      "admin": "Umuyobozi",
+      "client": "Umunyamuryango"
     }
   },
   "admin": {
@@ -1146,7 +1169,7 @@
     "insights": {
       "subtitle": "Baza ibibazo by’ukuri ku makuru ya ConnectRwanda AI i Kigali.",
       "welcome": "Umujyanama w’ubuyobozi",
-      "welcomeHint": "Ibisubizo biva ku MongoDB gusa — nta bipangwa.",
+      "welcomeHint": "Ibisubizo biva ku MongoDB gusa, nta bipangwa.",
       "placeholder": "Ahantu, uburyo bwo kugera, amashakisha…",
       "send": "Ohereza",
       "thinking": "Gusoma amakuru…",
@@ -1603,7 +1626,7 @@
       "seriesHint": "Amanota akomatanyije.",
       "sdgTitle": "Intego z'iterambere rirambye",
       "undercoveredTitle": "Ibice bitagwiye",
-      "undercoveredHint": "Ibice bifite ahantu make — shaka gukora outreach.",
+      "undercoveredHint": "Ibice bifite ahantu make, shaka gukora outreach.",
       "places": "ahantu"
     },
     "translations": {

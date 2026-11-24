@@ -139,7 +139,7 @@ function CompletionCard({ data, jump, style }: { data: OwnerDashboard; jump: (an
         {checklist.map((item, i) => (
           <span
             key={item.id}
-            title={`${label(item)} — ${t(item.done ? 'biz.completion.itemDone' : 'biz.completion.itemTodo')}`}
+            title={`${label(item)}: ${t(item.done ? 'biz.completion.itemDone' : 'biz.completion.itemTodo')}`}
             className={`biz-bar-x relative flex h-3 flex-1 items-center justify-center rounded-full ${
               item.done ? 'bg-[#2E8B57]' : 'bg-[var(--biz-empty-bar)]'
             }`}
@@ -262,7 +262,7 @@ function ImpactCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; j
       <div className="pointer-events-none absolute -bottom-20 left-1/3 h-48 w-48 rounded-full bg-[#2E8B57]/25 blur-3xl" aria-hidden />
       <div className="relative grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-center">
         <div>
-          <p id="impact-title" className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-[#FFB38A]">
+          <p id="impact-title" className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-wider text-[#7CC0FF]">
             <Sparkles size={14} aria-hidden />
             {t('biz.impact.kicker')}
           </p>
@@ -278,7 +278,7 @@ function ImpactCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; j
           </div>
           <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-[#D3DBE6]">{t('biz.impact.how')}</p>
           {!accessible && (
-            <button type="button" onClick={() => jump('biz-access')} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#FFB38A] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
+            <button type="button" onClick={() => jump('biz-access')} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#7CC0FF] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
               {t('biz.impact.addAccess')}<ArrowRight size={14} aria-hidden />
             </button>
           )}
@@ -308,7 +308,7 @@ function ImpactCard({ data, go, jump, style }: { data: OwnerDashboard; go: Go; j
                 <dt className="sr-only">{text}</dt>
                 <dd>
                   <button type="button" onClick={() => go(to)} className="w-full rounded-lg px-1 py-1 transition-colors hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0066CC]">
-                    <Icon size={14} className="mx-auto text-[#FFB38A]" aria-hidden />
+                    <Icon size={14} className="mx-auto text-[#7CC0FF]" aria-hidden />
                     <span className="mt-1 block text-[18px] font-semibold tabular-nums text-white">{value}</span>
                     <span className="block text-[11px] leading-tight text-[#D3DBE6]" aria-hidden>{text}</span>
                   </button>

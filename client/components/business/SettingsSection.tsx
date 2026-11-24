@@ -13,7 +13,7 @@ const LANGS: Array<{ code: Lang; label: string }> = [
 
 function optionClass(active: boolean) {
   return `flex items-center justify-between rounded-xl border px-4 py-3 text-left text-[14px] transition-colors ${BIZ.focus} ${
-    active ? 'border-[#0066CC] bg-[#FFF7F2] font-semibold text-[#18181B] ring-1 ring-[#0066CC]' : 'border-[#E4E4E7] text-[#27272A] hover:border-[#A1A1AA]'
+    active ? 'border-[#0066CC] bg-[#E3EEFB] font-semibold text-[#18181B] ring-1 ring-[#0066CC]' : 'border-[#E4E4E7] text-[#27272A] hover:border-[#A1A1AA]'
   }`
 }
 

@@ -207,7 +207,7 @@ export function RecommendCard({ placeId, initial, recommendedBy, onSaved }: Reco
       <div className="mt-4 flex flex-wrap gap-2">
         {selected.length === 0 && <p className="text-[13px] text-[#52525B]">{t('biz.reco.none')}</p>}
         {selected.map((row) => (
-          <span key={row.place_id} className="inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/40 bg-[#FFF7F2] py-1 pl-2.5 pr-1.5 text-[12.5px] font-medium text-[#003F7F]">
+          <span key={row.place_id} className="inline-flex items-center gap-1.5 rounded-full border border-[#0066CC]/40 bg-[#E3EEFB] py-1 pl-2.5 pr-1.5 text-[12.5px] font-medium text-[#003F7F]">
             <CategoryIcon categories={row.categories} className="h-3.5 w-3.5" />
             {row.name}
             <button

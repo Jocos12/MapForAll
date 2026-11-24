@@ -692,7 +692,7 @@ export function TeamSection({ placeId, placeName }: Props) {
                       className={`h-10 rounded-lg px-3.5 text-[13px] font-semibold transition-colors disabled:opacity-45 ${BIZ.focus} ${
                         isOut
                           ? 'border border-[#D4D4D8] bg-white text-[#18181B] hover:border-[#0066CC]'
-                          : 'bg-[#08122B] text-white hover:bg-[#33291F]'
+                          : 'bg-[#08122B] text-white hover:bg-[#16244A]'
                       }`}
                     >
                       {punching === emp.employee_id ? '…' : isOut ? t('biz.team.clockOut') : t('biz.team.clockIn')}

@@ -590,36 +590,36 @@ a:active,
    sidebar and the Impact card are dark in both themes. `:where()` keeps each
    rule at utility specificity so hover/focus variants still win. Orange and
    green fills keep the brand values; orange/green/red TEXT is lightened
-   because #0052A3 / #1F6B43 / #B91C1C fall under 4.5:1 on #2A2A2D. */
+   because #0052A3 / #1F6B43 / #B91C1C fall under 4.5:1 on #111A2E. */
 :root {
   --biz-grid: #E4E4E7;
   --biz-ink: #18181B;
   --biz-empty-bar: #E4E4E7;
 }
 html.biz-dark {
-  --biz-grid: #45454B;
+  --biz-grid: #24314A;
   --biz-ink: #F4F4F5;
-  --biz-empty-bar: #4A4A50;
+  --biz-empty-bar: #2A3854;
   color-scheme: dark;
 }
-html.biz-dark #biz-scroll { background-color: #1E1E20; }
-html.biz-dark header.biz-surface { background-color: rgb(30 30 32 / 0.95); border-color: #3A3A3F; }
+html.biz-dark #biz-scroll { background-color: #0B1220; }
+html.biz-dark header.biz-surface { background-color: rgb(11 18 32 / 0.92); border-color: #1F2B45; }
 html.biz-theming #biz-scroll,
 html.biz-theming #biz-scroll * {
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, fill 200ms ease, stroke 200ms ease !important;
 }
 
 :where(html.biz-dark .biz-surface) .bg-white:not(:where(.biz-native, .biz-native *)),
-:where(html.biz-dark .biz-surface) .focus\:bg-white:focus:not(:where(.biz-native, .biz-native *)) { background-color: #2A2A2D; }
-:where(html.biz-dark .biz-surface) .bg-white\/95 { background-color: rgb(30 30 32 / 0.95); }
-:where(html.biz-dark .biz-surface) .bg-white\/80 { background-color: rgb(42 42 45 / 0.85); }
-:where(html.biz-dark .biz-surface) :is(.bg-\[\#F4F4F5\], .bg-\[\#F7F7F8\], .bg-\[\#FAFAFA\], .bg-\[\#EEF0F2\], .bg-\[\#E4E4E7\]):not(:where(.biz-native, .biz-native *)) { background-color: #333337; }
-:where(html.biz-dark .biz-surface) :is(.hover\:bg-\[\#F4F4F5\], .hover\:bg-\[\#F7F7F8\], .hover\:bg-\[\#F1F1F3\], .hover\:bg-white):hover:not(:where(.biz-native, .biz-native *)) { background-color: #3A3A3F; }
+:where(html.biz-dark .biz-surface) .focus\:bg-white:focus:not(:where(.biz-native, .biz-native *)) { background-color: #111A2E; }
+:where(html.biz-dark .biz-surface) .bg-white\/95 { background-color: rgb(11 18 32 / 0.92); }
+:where(html.biz-dark .biz-surface) .bg-white\/80 { background-color: rgb(17 26 46 / 0.85); }
+:where(html.biz-dark .biz-surface) :is(.bg-\[\#F4F4F5\], .bg-\[\#F7F7F8\], .bg-\[\#FAFAFA\], .bg-\[\#EEF0F2\], .bg-\[\#E4E4E7\]):not(:where(.biz-native, .biz-native *)) { background-color: #18233A; }
+:where(html.biz-dark .biz-surface) :is(.hover\:bg-\[\#F4F4F5\], .hover\:bg-\[\#F7F7F8\], .hover\:bg-\[\#F1F1F3\], .hover\:bg-white):hover:not(:where(.biz-native, .biz-native *)) { background-color: #1F2B45; }
 
-:where(html.biz-dark .biz-surface) :is(.border-\[\#E4E4E7\], .border-\[\#F4F4F5\], .border-\[\#F0F0F2\], .divide-\[\#F4F4F5\] > *):not(:where(.biz-native, .biz-native *)) { border-color: #3A3A3F; }
-:where(html.biz-dark .biz-surface) .border-\[\#D4D4D8\]:not(:where(.biz-native, .biz-native *)) { border-color: #4A4A50; }
-:where(html.biz-dark .biz-surface) .border-\[\#A1A1AA\] { border-color: #71717A; }
-:where(html.biz-dark .biz-surface) .hover\:border-\[\#A1A1AA\]:hover { border-color: #71717A; }
+:where(html.biz-dark .biz-surface) :is(.border-\[\#E4E4E7\], .border-\[\#F4F4F5\], .border-\[\#F0F0F2\], .divide-\[\#F4F4F5\] > *):not(:where(.biz-native, .biz-native *)) { border-color: #1F2B45; }
+:where(html.biz-dark .biz-surface) .border-\[\#D4D4D8\]:not(:where(.biz-native, .biz-native *)) { border-color: #2A3854; }
+:where(html.biz-dark .biz-surface) .border-\[\#A1A1AA\] { border-color: #3B4A66; }
+:where(html.biz-dark .biz-surface) .hover\:border-\[\#A1A1AA\]:hover { border-color: #3B4A66; }
 
 :where(html.biz-dark .biz-surface) :is(.text-\[\#18181B\], .text-\[\#27272A\], .text-gray-900):not(:where(.biz-native, .biz-native *)) { color: #F4F4F5; }
 :where(html.biz-dark .biz-surface) .hover\:text-\[\#18181B\]:hover { color: #F4F4F5; }
@@ -628,10 +628,10 @@ html.biz-theming #biz-scroll * {
 :where(html.biz-dark .biz-surface) .text-\[\#A1A1AA\]:not(:where(.biz-native, .biz-native *)) { color: #8B8B93; }
 :where(html.biz-dark .biz-surface) .placeholder\:text-\[\#A1A1AA\]::placeholder { color: #7C7C85; }
 
-:where(html.biz-dark .biz-surface) :is(.text-\[\#0052A3\], .text-\[\#003F7F\]):not(:where(.biz-native, .biz-native *)) { color: #FF9D66; }
-:where(html.biz-dark .biz-surface) .hover\:text-\[\#0052A3\]:hover { color: #FF9D66; }
-:where(html.biz-dark .biz-surface) :is(.bg-\[\#E3EEFB\], .bg-\[\#FFF7F2\]):not(:where(.biz-native, .biz-native *)) { background-color: rgb(232 103 42 / 0.16); }
-:where(html.biz-dark .biz-surface) .hover\:bg-\[\#FFF7F2\]:hover { background-color: rgb(232 103 42 / 0.16); }
+:where(html.biz-dark .biz-surface) :is(.text-\[\#0052A3\], .text-\[\#003F7F\]):not(:where(.biz-native, .biz-native *)) { color: #6CB4FF; }
+:where(html.biz-dark .biz-surface) .hover\:text-\[\#0052A3\]:hover { color: #6CB4FF; }
+:where(html.biz-dark .biz-surface) :is(.bg-\[\#E3EEFB\], .bg-\[\#FFF7F2\]):not(:where(.biz-native, .biz-native *)) { background-color: rgb(10 132 255 / 0.16); }
+:where(html.biz-dark .biz-surface) .hover\:bg-\[\#FFF7F2\]:hover { background-color: rgb(10 132 255 / 0.16); }
 :where(html.biz-dark .biz-surface) :is(.text-\[\#1F6B43\], .text-\[\#2E8B57\]):not(:where(.biz-native, .biz-native *)) { color: #6FD39B; }
 :where(html.biz-dark .biz-surface) .bg-\[\#2E8B57\]\/10 { background-color: rgb(46 139 87 / 0.2); }
 :where(html.biz-dark .biz-surface) :is(.text-\[\#B91C1C\], .text-\[\#991B1B\], .text-\[\#DC2626\], .text-\[\#7F1D1D\]):not(:where(.biz-native, .biz-native *)) { color: #FCA5A5; }
@@ -646,8 +646,8 @@ html.biz-theming #biz-scroll * {
 
 :where(html.biz-dark .biz-surface) .biz-primary { background-color: #F4F4F5; color: #18181B; }
 :where(html.biz-dark .biz-surface) .biz-primary:hover:not(:disabled) { background-color: #D4D4D8; }
-:where(html.biz-dark .biz-surface) .ring-white { --tw-ring-color: #2A2A2D; }
-:where(html.biz-dark .biz-surface) .border-white { border-color: #2A2A2D; }
+:where(html.biz-dark .biz-surface) .ring-white { --tw-ring-color: #111A2E; }
+:where(html.biz-dark .biz-surface) .border-white { border-color: #111A2E; }
 :where(html.biz-dark .biz-surface) .bg-\[\#2E8B57\]\/\[0\.07\] { background-color: rgb(46 139 87 / 0.16); }
 :where(html.biz-dark .biz-surface) .bg-\[\#2E8B57\]\/\[0\.06\] { background-color: rgb(46 139 87 / 0.12); }
 
