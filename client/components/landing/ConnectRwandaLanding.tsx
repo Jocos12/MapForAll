@@ -20,7 +20,7 @@
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { AnimatePresence, motion, useInView, useMotionTemplate, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import {
   Accessibility, ArrowRight, ArrowUp, BadgeCheck, Bus, Check, Clock, Cpu, Footprints, Languages, Menu, Mic, Moon, Navigation,
   Pause, Play, Radio, Satellite, Search, Smartphone, Sparkles, Store, Sun, Users, X,
@@ -101,8 +101,6 @@ const CSS = `
 .cr-film .leaflet-control-attribution { display: none; }
 .cr-gradtext { -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cr-hero-grid { display: none; }
-@keyframes cr-kb { from { transform: scale(1.04) } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0) } }
-.cr-kb { animation: cr-kb 30s ease-in-out infinite alternate; will-change: transform; }
 /* Light mode polish: crisp white cards that lift on hover, a fine grid behind
  * the hero, glossy primary buttons and hairline-separated sections. */
 [data-theme="light"] .cr-hero-grid {
@@ -125,7 +123,7 @@ const CSS = `
 [data-theme="light"] main > section + section { border-top: 1px solid rgba(16,24,40,0.05); }
 [data-theme="light"] h1, [data-theme="light"] h2 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
-  .cr-dash, .cr-ping-html, .cr-travel, .cr-spin, .cr-marquee, .cr-you i, .cr-bar, .cr-kb { animation: none !important; }
+  .cr-dash, .cr-ping-html, .cr-travel, .cr-spin, .cr-marquee, .cr-you i, .cr-bar { animation: none !important; }
 }
 `
 
@@ -665,8 +663,7 @@ function ProblemWidgets() {
  * forwards when scrolling down and backwards when scrolling up. */
 function useSceneProgress(ref: React.RefObject<HTMLElement>) {
   const scroller = useContext(ScrollCtx)
-  const { scrollYProgress } = useScroll({ container: scroller, target: ref, offset: ['start end', 'end start'] })
-  return useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.35 })
+  return useScroll({ container: scroller, target: ref, offset: ['start end', 'end start'] }).scrollYProgress
 }
 
 const DARK_VARS = Object.fromEntries(Object.entries(DARK).map(([k, v]) => [`--${k}`, v])) as React.CSSProperties
@@ -676,14 +673,14 @@ function DarkScene({ id, image, overlay, className = '', children }: { id?: stri
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const p = useSceneProgress(ref)
-  const y = useTransform(p, [0, 1], reduce ? ['0%', '0%'] : ['-7%', '7%'])
+  const y = useTransform(p, [0, 1], reduce ? ['0%', '0%'] : ['-5%', '5%'])
   return (
     <PalCtx.Provider value={DARK}>
       <section id={id} ref={ref} data-scene="dark" className={`relative overflow-hidden ${className}`}
         style={{ ...DARK_VARS, colorScheme: 'dark', background: DARK.bg, color: DARK.text }}>
-        <motion.div aria-hidden className="absolute inset-x-0 -inset-y-[9%]" style={{ y }}>
+        <motion.div aria-hidden className="absolute inset-x-0 -inset-y-[6%]" style={{ y, willChange: 'transform' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} alt="" className="cr-kb h-full w-full object-cover" decoding="async" />
+          <img src={image} alt="" className="h-full w-full object-cover" decoding="async" />
         </motion.div>
         <div aria-hidden className="absolute inset-0" style={{ background: overlay }} />
         {children}
@@ -698,14 +695,14 @@ function TiltScene({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion()
   const p = useSceneProgress(ref)
   const k = [0, 0.38, 0.72, 1]
-  const rotateX = useTransform(p, k, [28, 0, 0, -10])
+  const rotateX = useTransform(p, k, [18, 0, 0, -6])
   const scale = useTransform(p, k, [0.84, 1, 1, 0.94])
   const y = useTransform(p, k, [160, 0, 0, -40])
   const opacity = useTransform(p, k, [0, 1, 1, 0.45])
   if (reduce) return <div ref={ref}>{children}</div>
   return (
     <div ref={ref} style={{ perspective: 1600 }}>
-      <motion.div style={{ rotateX, scale, y, opacity, transformOrigin: '50% 0%' }}>{children}</motion.div>
+      <motion.div style={{ rotateX, scale, y, opacity, transformOrigin: '50% 0%', willChange: 'transform, opacity' }}>{children}</motion.div>
     </div>
   )
 }
@@ -717,28 +714,26 @@ function SlideScene({ from, children, className = '' }: { from: 'left' | 'right'
   const p = useSceneProgress(ref)
   const s = from === 'left' ? -1 : 1
   const k = [0, 0.36, 0.74, 1]
-  const x = useTransform(p, k, [s * 180, 0, 0, s * 60])
-  const rotateY = useTransform(p, k, [s * -14, 0, 0, s * 6])
+  const x = useTransform(p, k, [s * 160, 0, 0, s * 50])
   const opacity = useTransform(p, k, [0, 1, 1, 0.5])
-  const scale = useTransform(p, k, [0.92, 1, 1, 0.97])
   if (reduce) return <div ref={ref} className={className}>{children}</div>
   return (
-    <div ref={ref} className={className} style={{ perspective: 1800 }}>
-      <motion.div className="h-full" style={{ x, rotateY, opacity, scale }}>{children}</motion.div>
+    <div ref={ref} className={className}>
+      <motion.div className="h-full" style={{ x, opacity, willChange: 'transform, opacity' }}>{children}</motion.div>
     </div>
   )
 }
 
-/** The voice card opens like a sound wave: a circle that grows from the microphone. */
+/** The voice card grows out of the microphone, then drifts up as it leaves. */
 function CircleScene({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const p = useSceneProgress(ref)
-  const r = useTransform(p, [0.05, 0.42, 0.8, 1], [4, 85, 85, 60])
+  const scale = useTransform(p, [0.05, 0.42, 0.8, 1], [0.55, 1, 1, 0.94])
+  const opacity = useTransform(p, [0.05, 0.35, 0.85, 1], [0, 1, 1, 0.5])
   const y = useTransform(p, [0, 0.42, 1], [60, 0, -30])
-  const clipPath = useMotionTemplate`circle(${r}% at 50% 22%)`
   if (reduce) return <div ref={ref}>{children}</div>
-  return <div ref={ref}><motion.div style={{ clipPath, y }}>{children}</motion.div></div>
+  return <div ref={ref}><motion.div style={{ scale, opacity, y, transformOrigin: '50% 18%', willChange: 'transform, opacity' }}>{children}</motion.div></div>
 }
 
 function VoiceScene({ children }: { children: (p: MotionValue<number>) => React.ReactNode }) {
@@ -751,7 +746,7 @@ function ParallaxText({ children, p }: { children: React.ReactNode; p: MotionVal
   const reduce = useReducedMotion()
   const x = useTransform(p, [0, 0.4, 1], reduce ? [0, 0, 0] : [-90, 0, 0])
   const opacity = useTransform(p, [0, 0.35, 0.85, 1], reduce ? [1, 1, 1, 1] : [0, 1, 1, 0.5])
-  return <motion.div style={{ x, opacity }}>{children}</motion.div>
+  return <motion.div style={{ x, opacity, willChange: 'transform, opacity' }}>{children}</motion.div>
 }
 
 /* ── Platform film: a real video, captions in the visitor's language ───── */
@@ -790,6 +785,7 @@ function PlatformVideo() {
   const box = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const inView = useInView(box, { amount: 0.35 })
+  const near = useInView(box, { once: true, margin: '400px 0px' })
   const [time, setTime] = useState(0)
   const [playing, setPlaying] = useState(false)
   const userPaused = useRef(false)
@@ -799,9 +795,9 @@ function PlatformVideo() {
   useEffect(() => {
     const v = video.current
     if (!v) return
-    if (inView && !userPaused.current && !reduce) v.play().catch(() => { /* autoplay blocked: the play button stays */ })
+    if (inView && near && !userPaused.current && !reduce) v.play().catch(() => { /* autoplay blocked: the play button stays */ })
     else if (!inView) v.pause()
-  }, [inView, reduce])
+  }, [inView, near, reduce])
 
   const toggle = () => {
     const v = video.current
@@ -819,8 +815,8 @@ function PlatformVideo() {
 
   return (
     <div ref={box} className="relative overflow-hidden rounded-[32px] border border-white/10 bg-black shadow-[0_50px_120px_-40px_rgba(5,20,60,0.55)]">
-      <video ref={video} className="block aspect-video w-full object-cover" src="/landing/platform-explainer.mp4" poster="/landing/platform-explainer-poster.jpg"
-        muted playsInline loop preload="metadata" aria-label={texts[0].caption}
+      <video ref={video} className="block aspect-video w-full object-cover" src={near ? '/landing/platform-explainer.mp4' : undefined} poster="/landing/platform-explainer-poster.jpg"
+        muted playsInline loop preload="none" aria-label={texts[0].caption}
         onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_58%,rgba(0,0,0,0.78)_100%)]" />
       <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 text-white sm:p-6">
@@ -837,7 +833,7 @@ function PlatformVideo() {
         <div className="mx-auto mb-4 flex min-h-[3.5rem] max-w-[720px] items-end justify-center sm:mb-5">
           <AnimatePresence mode="wait" initial={false}>
             <motion.p key={`${lang}-${chapter}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4, ease: EASE }}
-              className="rounded-2xl bg-black/55 px-4 py-2.5 text-center text-[14px] font-medium leading-snug text-white backdrop-blur-sm sm:text-[17px]">
+              className="rounded-2xl bg-black/65 px-4 py-2.5 text-center text-[14px] font-medium leading-snug text-white sm:text-[17px]">
               {texts[chapter].caption}
             </motion.p>
           </AnimatePresence>
@@ -864,7 +860,7 @@ function PlatformVideo() {
         </div>
       </div>
       {!playing && time === 0 && (
-        <button type="button" onClick={toggle} aria-label="Play" className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#050A16] shadow-2xl backdrop-blur transition-transform hover:scale-105">
+        <button type="button" onClick={toggle} aria-label="Play" className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#050A16] shadow-2xl transition-transform hover:scale-105">
           <Play size={30} fill="currentColor" className="translate-x-[2px]" />
         </button>
       )}
@@ -1320,9 +1316,7 @@ export default function ConnectRwandaLanding() {
           <header className="sticky top-0 z-[1000] transition-[background,border-color] duration-500"
             style={{
               ...(scrolled || menu ? {} : DARK_VARS),
-              background: scrolled || menu ? (theme === 'light' ? 'rgba(255,255,255,0.80)' : `color-mix(in srgb, ${P.bg} 97%, transparent)`) : 'transparent',
-              backdropFilter: (scrolled || menu) && theme === 'light' ? 'saturate(180%) blur(18px)' : undefined,
-              WebkitBackdropFilter: (scrolled || menu) && theme === 'light' ? 'saturate(180%) blur(18px)' : undefined,
+              background: scrolled || menu ? (theme === 'light' ? 'rgba(255,255,255,0.97)' : `color-mix(in srgb, ${P.bg} 97%, transparent)`) : 'transparent',
               borderBottom: `1px solid ${scrolled || menu ? P.line : 'transparent'}`,
               boxShadow: (scrolled || menu) && theme === 'light' ? '0 8px 24px -18px rgba(16,24,40,0.25)' : undefined,
             }}>
@@ -1373,7 +1367,7 @@ export default function ConnectRwandaLanding() {
 
           <main id="main">
             {/* Hero */}
-            <DarkScene id="top" image="/landing/kigali-city-real.jpg" className="-mt-[68px] px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:px-12"
+            <DarkScene id="top" image="/landing/kigali-city-hero.jpg" className="-mt-[68px] px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:px-12"
               overlay="linear-gradient(90deg, rgba(5,10,22,0.90) 0%, rgba(5,10,22,0.70) 45%, rgba(5,10,22,0.45) 100%), linear-gradient(180deg, rgba(5,10,22,0.70) 0%, rgba(5,10,22,0.20) 35%, rgba(5,10,22,0.30) 70%, rgba(5,10,22,0.96) 100%)">
               <Glow color={DARK.blue} className="-right-40 -top-20 h-[720px] w-[720px]" />
               <Glow color={DARK.green} className="-left-48 bottom-[-200px] h-[620px] w-[620px]" />
@@ -1495,7 +1489,7 @@ export default function ConnectRwandaLanding() {
             </section>
 
             {/* Navigation: dark scene over Kigali at night */}
-            <DarkScene id="navigate" image="/landing/kigali-convention-center.jpg" className={SECTION}
+            <DarkScene id="navigate" image="/landing/kigali-night-nav.jpg" className={SECTION}
               overlay="linear-gradient(270deg, rgba(5,10,22,0.94) 0%, rgba(5,10,22,0.70) 45%, rgba(5,10,22,0.55) 100%), linear-gradient(180deg, rgba(5,10,22,0.85) 0%, rgba(5,10,22,0.25) 30%, rgba(5,10,22,0.35) 70%, rgba(5,10,22,0.92) 100%)">
               <div className={`${WRAP} grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]`}>
                 <Unveil className="order-2 lg:order-1"><NavigationMap theme="dark" labels={mapLabels} /></Unveil>
