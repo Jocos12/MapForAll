@@ -92,7 +92,10 @@ function Showcase() {
           className="absolute inset-0 h-full w-full object-cover ease-out"
           style={{ opacity: k === i ? 1 : 0, transform: k === i || reduce ? 'scale(1)' : 'scale(1.07)', transitionProperty: 'opacity, transform', transitionDuration: '1400ms, 7000ms' }} />
       ))}
-      <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,10,22,0.62) 0%, rgba(5,10,22,0.10) 28%, rgba(5,10,22,0.35) 55%, rgba(5,10,22,0.96) 100%)' }} />
+      {/* shade only where the text is (top and bottom left), so the rest of the photo stays bright */}
+      <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,10,22,0.50) 0%, rgba(5,10,22,0) 22%), radial-gradient(120% 75% at 0% 100%, rgba(5,10,22,0.92) 0%, rgba(5,10,22,0.62) 38%, rgba(5,10,22,0) 72%)' }} />
+      {/* a long, soft mist into the page colour: no hard edge and no grey band */}
+      <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(90deg, transparent 45%, color-mix(in srgb, var(--bg) 22%, transparent) 62%, color-mix(in srgb, var(--bg) 62%, transparent) 80%, color-mix(in srgb, var(--bg) 85%, transparent) 92%)' }} />
 
       <div className="relative flex h-full flex-col py-10 pl-10 pr-[26%] xl:py-12 xl:pl-14">
         <Link href="/" className="group flex items-center gap-2.5 self-start rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold ring-1 ring-white/15 transition-colors hover:bg-white/[0.16]">
@@ -443,8 +446,8 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
   const cardCss = `
 .cr-auth-card { background: ${dark ? 'rgba(18,27,46,0.96)' : '#FFFFFF'}; border: 1px solid ${dark ? 'rgba(255,255,255,0.10)' : 'rgba(16,24,40,0.08)'};
   box-shadow: ${dark ? 'inset 0 1px 0 rgba(255,255,255,0.08), 0 40px 100px -50px rgba(0,0,0,0.85)' : '0 1px 2px rgba(16,24,40,0.05), 0 30px 80px -40px rgba(15,40,90,0.35)'}; }
-/* the photo melts into the page instead of sitting on it like a card */
-.cr-showcase { -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 66%, rgba(0,0,0,0.6) 84%, transparent 100%); mask-image: linear-gradient(90deg, #000 0%, #000 66%, rgba(0,0,0,0.6) 84%, transparent 100%); }
+/* the last strip of the photo dissolves into the real page background: no edge */
+.cr-showcase { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent 100%); mask-image: linear-gradient(90deg, #000 82%, transparent 100%); }
 @media (min-width: 1024px) { .cr-auth-card { background: transparent; border-color: transparent; box-shadow: none; padding: 0; } }`
 
   return (
