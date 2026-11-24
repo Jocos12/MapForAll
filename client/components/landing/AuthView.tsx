@@ -463,9 +463,10 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
 
         <div className="flex min-h-full min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between px-5 py-4 sm:px-8 lg:px-10 lg:py-5">
-          <Link href="/" className="group flex items-center gap-1 rounded-full py-1.5 pl-1 pr-3 text-[15px] font-medium text-[var(--accent)] lg:invisible">
+          <Link href="/" className="group flex items-center gap-1 rounded-full py-1.5 pl-1 pr-3 text-[15px] font-medium text-[var(--accent)]">
             <ChevronLeft size={20} className="transition-transform duration-150 group-hover:-translate-x-0.5" />
-            <span className="flex items-center gap-2"><CRMark size={22} /><span className="text-[var(--text)]">ConnectRwanda AI</span></span>
+            <span className="flex items-center gap-2 lg:hidden"><CRMark size={22} /><span className="text-[var(--text)]">ConnectRwanda AI</span></span>
+            <span className="hidden lg:inline">{t('auth.back')}</span>
           </Link>
           <div className="flex items-center gap-2 rounded-full border border-[var(--line)] p-1" style={{ background: dark ? 'rgba(22,30,50,0.6)' : 'rgba(255,255,255,0.9)', boxShadow: dark ? 'none' : '0 4px 14px -6px rgba(15,40,90,0.2)' }}>
             <LangSwitch id="auth" /><ThemeSwitch theme={theme} onToggle={toggle} />
@@ -475,8 +476,7 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
         <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10 lg:px-10">
             <motion.section animate={shake}
               className="cr-auth-card w-full max-w-[440px] rounded-[32px] px-6 py-8 sm:px-9 sm:py-10 lg:max-w-[420px]">
-              <AnimatePresence initial={false}>
-                <motion.div key={view} initial={{ opacity: 0, y: reduced ? 0 : 4 }} animate={{ opacity: 1, y: 0 }} transition={QUICK}>
+                <div key={isAccount ? 'account' : view}>
 
                   {isAccount && (
                     <>
@@ -621,8 +621,7 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
                       <div className="mt-7"><Primary type="button" onClick={() => toSignIn()}>{t('cr.auth.done.cta')}</Primary></div>
                     </div>
                   )}
-                </motion.div>
-              </AnimatePresence>
+                </div>
             </motion.section>
         </main>
 
