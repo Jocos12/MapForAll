@@ -28,12 +28,12 @@ export const CR_DARK: Palette = {
   accent: '#0A84FF', seg: 'rgba(118,118,128,0.24)', segThumb: '#636366',
 }
 export const CR_LIGHT: Palette = {
-  bg: '#EEF3F9', bg2: '#F8FAFD', surface: '#FFFFFF', surface2: '#F2F6FB', field: '#F7F9FC',
-  line: 'rgba(15,30,60,0.11)', text: '#08122B', muted: '#3A4A68', faint: '#5A6A85', grid: 'rgba(15,30,60,0.12)',
-  blue: '#0077C8', green: '#0B8A50', yellow: '#F5C400', yellowText: '#7A5E00', violet: '#5B3FD0', red: '#C42F2F',
+  bg: '#F5F7FB', bg2: '#FFFFFF', surface: '#FFFFFF', surface2: '#F2F5FA', field: '#FFFFFF',
+  line: 'rgba(16,24,40,0.10)', text: '#0B1220', muted: '#475467', faint: '#667085', grid: 'rgba(16,24,40,0.07)',
+  blue: '#0A6BD6', green: '#0A8F55', yellow: '#F5C400', yellowText: '#7A5E00', violet: '#5B3FD0', red: '#C42F2F',
   glass: 'rgba(255,255,255,0.9)', glassLine: 'rgba(255,255,255,1)',
-  shadow: '0 1px 2px rgba(15,30,60,0.06), 0 24px 60px -30px rgba(15,40,90,0.30)', glow: '2a',
-  accent: '#0071E3', seg: 'rgba(118,118,128,0.12)', segThumb: '#FFFFFF',
+  shadow: '0 1px 2px rgba(16,24,40,0.05), 0 24px 60px -30px rgba(15,40,90,0.25)', glow: '24',
+  accent: '#0A6BD6', seg: 'rgba(118,118,128,0.12)', segThumb: '#FFFFFF',
 }
 export const CR_EASE = [0.22, 1, 0.36, 1] as const
 export const CR_DISPLAY = 'font-[family-name:var(--font-display)]'

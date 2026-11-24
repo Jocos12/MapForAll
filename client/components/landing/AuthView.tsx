@@ -3,11 +3,11 @@
 /**
  * ConnectRwanda AI: sign in, create account and password reset.
  *
- * Design: Apple ID / iOS "Liquid Glass" inspired. One centred glass card on
- * a still, colourful backdrop with the "thousand hills" contour motif; iOS
- * segmented control, grouped input lists, list-style role picker, system
- * font (SF Pro on Apple devices). No map and no running animation in the
- * background, so the page loads and responds instantly.
+ * Design: split screen. On large screens a showcase panel (photos of Kigali
+ * that crossfade, a live event, the headline) sits next to a clean form
+ * column; on phones the form is a card on a quiet background. iOS segmented
+ * control, grouped inputs, list-style role picker, system font. Only opacity
+ * and transform change over time, so the page stays light.
  *
  *   login   → password, then the 6-digit code (OtpStep) → session
  *   signup  → account created → success → sign in
@@ -21,7 +21,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { AnimatePresence, motion, useAnimationControls, useReducedMotion } from 'framer-motion'
 import {
-  Accessibility, AlertCircle, Bus, Check, CheckCircle2, ChevronLeft, Clock, Compass, Eye, EyeOff, KeyRound, Loader2, Mic, Navigation, RotateCcw, ShieldCheck, Store,
+  Accessibility, AlertCircle, Bus, Check, CheckCircle2, ChevronLeft, Clock, Compass, Eye, EyeOff, KeyRound, Languages, Loader2, Mic, Navigation, RotateCcw, ShieldCheck, Sparkles, Store,
 } from 'lucide-react'
 import { useI18n } from '@/components/I18nProvider'
 import { clearLocalAuth } from '@/lib/authClient'
@@ -49,21 +49,6 @@ function strength(pw: string) {
   return pw ? Math.max(1, s) : 0
 }
 
-const BACKDROP_CSS = `
-@keyframes crb-sun { to { transform: rotate(360deg) } }
-@keyframes crb-pill { 0% { opacity: 0; transform: translate3d(0, 8px, 0) } 3% { opacity: 1; transform: none } 14% { opacity: 1; transform: none } 17% { opacity: 0; transform: translate3d(0, -6px, 0) } 100% { opacity: 0 } }
-.crb-sun { animation: crb-sun 140s linear infinite; will-change: transform; }
-.crb-pill { opacity: 0; animation: crb-pill 30s ease-in-out infinite; will-change: opacity, transform; }
-@media (prefers-reduced-motion: reduce) { .crb-sun, .crb-pill { animation: none !important; } .crb-pill { opacity: 0; } }
-`
-
-/* Bus routes crossing the hills; the moving lights are buses. */
-const ROUTES = [
-  { id: 'crb-r1', color: '#21B3F2', d: 'M-60 760 C 200 700, 300 560, 470 520 S 760 430, 980 470 S 1300 560, 1500 500', dur: 26, stops: [[470, 520], [980, 470]] },
-  { id: 'crb-r2', color: '#FAD201', d: 'M120 -40 C 180 140, 260 260, 380 330 S 560 600, 720 720 S 900 920, 980 960', dur: 22, stops: [[380, 330], [720, 720]] },
-  { id: 'crb-r3', color: '#22C47A', d: 'M1500 180 C 1300 240, 1180 300, 1060 380 S 820 560, 640 640 S 280 820, -40 860', dur: 30, stops: [[1060, 380], [640, 640]] },
-] as const
-
 /* What the platform says while you sign in: buses, accessibility, local shops, voice. */
 const PILLS = [
   { k: 'cr.auth.live1t', s: 'cr.auth.live1s', Icon: Bus, color: '#21B3F2', pos: 'left-[5%] top-[22%]' },
@@ -74,87 +59,88 @@ const PILLS = [
   { k: 'cr.ticker.m3', s: 'cr.ticker.network', Icon: Bus, color: '#FAD201', pos: 'right-[8%] top-[56%]' },
 ] as const
 
-/* ── Backdrop: drifting light in the flag colours, the thousand hills,
- *    bus routes with moving lights, the sun of the flag, live events ─────── */
-function Backdrop({ P, dark }: { P: Palette; dark: boolean }) {
-  const { t } = useI18n()
-  const reduce = useReducedMotion()
-  const a = dark ? 0.34 : 0.3
-  const ink = dark ? '#FFFFFF' : '#0A1430'
-  const sunRays = Array.from({ length: 48 }).map((_, i) => {
-    const r = i % 2 === 0 ? 150 : 98
-    const ang = (i * Math.PI) / 24 - Math.PI / 2
-    return `${r * Math.cos(ang)},${r * Math.sin(ang)}`
-  }).join(' ')
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 overflow-hidden">
-      <style dangerouslySetInnerHTML={{ __html: BACKDROP_CSS }} />
-      <div className="absolute inset-0" style={{ background: P.bg }} />
-      {/* light in the flag colours: painted once, never animated */}
-      <div className="absolute inset-0" style={{
-        background: `radial-gradient(50% 45% at 10% 6%, rgba(0,161,222,${a}), transparent 70%),
-          radial-gradient(45% 40% at 94% 14%, rgba(140,110,255,${a * 0.75}), transparent 70%),
-          radial-gradient(60% 50% at 65% 104%, rgba(32,160,90,${a * 0.9}), transparent 70%),
-          radial-gradient(35% 30% at 14% 96%, rgba(250,210,1,${a * 0.4}), transparent 70%)`,
-      }} />
-      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
-        {/* the thousand hills: two contour layers drifting at different speeds */}
-        <g stroke={ink} strokeOpacity={dark ? 0.07 : 0.09} strokeWidth="1">
-          {Array.from({ length: 9 }).map((_, i) => (
-            <path key={`w${i}`} d={`M-60 ${640 - i * 26} C 180 ${540 - i * 30}, 360 ${720 - i * 22}, 560 ${620 - i * 28} S 900 ${490 - i * 24}, 1100 ${580 - i * 26} S 1380 ${660 - i * 20}, 1520 ${540 - i * 24}`} />
-          ))}
-        </g>
-        <g stroke={ink} strokeOpacity={dark ? 0.08 : 0.1} strokeWidth="1">
-          {Array.from({ length: 6 }).map((_, i) => <ellipse key={`h${i}`} cx="1190" cy="250" rx={60 + i * 44} ry={34 + i * 27} transform="rotate(-12 1190 250)" />)}
-          {Array.from({ length: 5 }).map((_, i) => <ellipse key={`g${i}`} cx="220" cy="260" rx={50 + i * 40} ry={30 + i * 23} transform="rotate(8 220 260)" />)}
-          {Array.from({ length: 4 }).map((_, i) => <ellipse key={`k${i}`} cx="1260" cy="760" rx={50 + i * 36} ry={28 + i * 20} transform="rotate(-6 1260 760)" />)}
-        </g>
-
-        {/* bus routes over the hills, buses as moving lights */}
-        {ROUTES.map((r) => (
-          <g key={r.id}>
-            <path id={r.id} d={r.d} stroke={r.color} strokeOpacity={dark ? 0.1 : 0.16} strokeWidth="10" strokeLinecap="round" />
-            <path d={r.d} stroke={r.color} strokeOpacity={dark ? 0.4 : 0.75} strokeWidth="1.6" strokeDasharray="2 9" strokeLinecap="round" />
-            {r.stops.map(([x, y], i) => (
-              <g key={i}>
-                <circle cx={x} cy={y} r="9" fill="none" stroke={r.color} strokeOpacity="0.35" strokeWidth="1.5" />
-                <circle cx={x} cy={y} r="4.5" fill={P.bg} stroke={r.color} strokeWidth="2" />
-              </g>
-            ))}
-            {!reduce && (
-              <circle r="4" fill={r.color}>
-                <animateMotion dur={`${r.dur}s`} repeatCount="indefinite" rotate="auto"><mpath href={`#${r.id}`} /></animateMotion>
-              </circle>
-            )}
-          </g>
-        ))}
-      </svg>
-
-      {/* the sun of the flag, slowly turning on its own GPU layer */}
-      <svg className="crb-sun absolute right-[6%] top-[4%] h-[300px] w-[300px]" viewBox="-160 -160 320 320" style={{ opacity: dark ? 0.1 : 0.2 }}>
-        <polygon points={sunRays} fill="none" stroke="#E5BE01" strokeWidth="1.6" />
-        <circle r="62" fill="none" stroke="#E5BE01" strokeWidth="1.6" />
-      </svg>
-
-      {/* live events, one at a time, around the card (large screens) */}
-      <div className="absolute inset-0 hidden xl:block">
-        {PILLS.map((p, i) => (
-          <div key={p.k} className={`crb-pill absolute ${p.pos} flex max-w-[300px] items-center gap-3 rounded-2xl border px-3.5 py-3`}
-            style={{ animationDelay: `${i * 5}s`, background: dark ? 'rgba(14,24,44,0.72)' : 'rgba(255,255,255,0.78)', borderColor: dark ? 'rgba(255,255,255,0.10)' : 'rgba(15,30,60,0.08)', boxShadow: dark ? '0 20px 50px -24px rgba(0,0,0,0.8)' : '0 20px 50px -24px rgba(15,40,90,0.3)' }}>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] text-white" style={{ background: p.color === '#FAD201' ? '#E0B800' : p.color }}><p.Icon size={17} strokeWidth={2.2} /></span>
-            <span className="min-w-0 leading-tight">
-              <span className="block text-[13.5px] font-semibold text-[var(--text)]">{t(p.k)}</span>
-              <span className="mt-0.5 block truncate text-[12px] text-[var(--faint)]">{t(p.s)}</span>
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 flex h-[3px]"><span className="flex-[2] bg-[#00A1DE]" /><span className="flex-1 bg-[#FAD201]" /><span className="flex-1 bg-[#20603D]" /></div>
-    </div>
-  )
+/* ── Showcase: the left panel on large screens ─────────────────────────── */
+const SHOWCASE = [
+  { img: '/landing/kigali-city-hero.jpg', pill: 0 },
+  { img: '/landing/kigali-ramp-auth.jpg', pill: 1 },
+  { img: '/landing/kigali-market-auth.jpg', pill: 2 },
+  { img: '/landing/kigali-night-nav.jpg', pill: 3 },
+] as const
+const SHOWCASE_TEXT: Record<string, { sub: string; trust: [string, string, string] }> = {
+  en: { sub: 'Buses, routes, places and accessibility, in one assistant that speaks your language.', trust: ['Secure sign-in', '3 languages', 'Free'] },
+  fr: { sub: 'Bus, trajets, lieux et accessibilité, dans un assistant qui parle votre langue.', trust: ['Connexion sécurisée', '3 langues', 'Gratuit'] },
+  rw: { sub: 'Bisi, inzira, ahantu no kugerwaho, mu mufasha umwe uvuga ururimi rwawe.', trust: ['Kwinjira kwizewe', 'Indimi 3', 'Ku buntu'] },
 }
 
+function Showcase() {
+  const { t, lang } = useI18n()
+  const reduce = useReducedMotion()
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    if (reduce) return
+    const id = window.setInterval(() => { if (!document.hidden) setI((n) => (n + 1) % SHOWCASE.length) }, 6500)
+    return () => window.clearInterval(id)
+  }, [reduce, i])
+  const copy = SHOWCASE_TEXT[lang] ?? SHOWCASE_TEXT.en
+  const pill = PILLS[SHOWCASE[i].pill]
+  const TrustIcons = [ShieldCheck, Languages, Sparkles]
+  return (
+    <aside className="relative hidden shrink-0 overflow-hidden rounded-[28px] bg-[#050A16] text-white lg:sticky lg:top-3 lg:flex lg:h-[calc(100vh-24px)] lg:w-[48%] lg:max-w-[820px] lg:flex-col">
+      {SHOWCASE.map((sl, k) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={sl.img} src={sl.img} alt="" aria-hidden decoding="async" loading={k === 0 ? 'eager' : 'lazy'}
+          className="absolute inset-0 h-full w-full object-cover ease-out"
+          style={{ opacity: k === i ? 1 : 0, transform: k === i || reduce ? 'scale(1)' : 'scale(1.07)', transitionProperty: 'opacity, transform', transitionDuration: '1400ms, 7000ms' }} />
+      ))}
+      <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(5,10,22,0.62) 0%, rgba(5,10,22,0.10) 28%, rgba(5,10,22,0.35) 55%, rgba(5,10,22,0.96) 100%)' }} />
+
+      <div className="relative flex h-full flex-col p-9 xl:p-12">
+        <Link href="/" className="group flex items-center gap-2.5 self-start rounded-full bg-white/10 py-1.5 pl-1.5 pr-4 text-[15px] font-semibold ring-1 ring-white/15 transition-colors hover:bg-white/[0.16]">
+          <CRMark size={28} />ConnectRwanda AI
+        </Link>
+
+        <div className="mt-auto">
+          <div className="h-[64px]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={i} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="inline-flex max-w-full items-center gap-3 rounded-2xl bg-[rgba(10,18,36,0.78)] px-3.5 py-3 ring-1 ring-white/10 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.9)]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[11px] text-white" style={{ background: pill.color === '#FAD201' ? '#E0B800' : pill.color }}><pill.Icon size={19} strokeWidth={2.2} /></span>
+                <span className="min-w-0 leading-tight">
+                  <span className="block text-[15px] font-semibold">{t(pill.k)}</span>
+                  <span className="mt-0.5 block truncate text-[12.5px] text-white/60">{t(pill.s)}</span>
+                </span>
+                <span className="ml-2 flex items-center gap-1.5 self-start rounded-full bg-[#22C47A]/15 px-2 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#4ADE9B]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#4ADE9B]" />Live
+                </span>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <h2 className="mt-7 font-[family-name:var(--font-display)] text-[clamp(2.3rem,3.7vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.04em]">
+            {t('cr.hero.title1')}<br />
+            <span className="bg-[linear-gradient(90deg,#21B3F2,#22C47A_55%,#FAD201)] bg-clip-text text-transparent">{t('cr.hero.title2')}</span>
+          </h2>
+          <p className="mt-4 max-w-[46ch] text-[16px] leading-relaxed text-white/70">{copy.sub}</p>
+
+          <div className="mt-9 flex flex-wrap items-center justify-between gap-5 border-t border-white/15 pt-6">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/75">
+              {copy.trust.map((label, k) => {
+                const Icon = TrustIcons[k]
+                return <li key={label} className="flex items-center gap-1.5"><Icon size={14} className="text-[#4ADE9B]" aria-hidden />{label}</li>
+              })}
+            </ul>
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Kigali">
+              {SHOWCASE.map((sl, k) => (
+                <button key={sl.img} type="button" role="tab" aria-selected={k === i} aria-label={t(PILLS[sl.pill].k)} onClick={() => setI(k)}
+                  className="h-1.5 rounded-full transition-all duration-300" style={{ width: k === i ? 28 : 8, background: k === i ? '#FFFFFF' : 'rgba(255,255,255,0.35)' }} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  )
+}
 
 /* ── iOS-style building blocks ─────────────────────────────────────────── */
 function FieldError({ id, children }: { id: string; children?: ReactNode }) {
@@ -197,7 +183,7 @@ function Row({ id, label, type = 'text', value, onChange, autoComplete, invalid,
 function Primary({ busy, children, busyLabel, type = 'submit', onClick }: { busy?: boolean; children: ReactNode; busyLabel?: string; type?: 'submit' | 'button'; onClick?: () => void }) {
   return (
     <button type={type} onClick={onClick} disabled={busy}
-      className="flex h-[50px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] text-[17px] font-semibold text-white transition-[filter,transform] duration-150 enabled:hover:brightness-110 enabled:active:scale-[0.985] disabled:opacity-80">
+      className="flex h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] bg-[linear-gradient(180deg,rgba(255,255,255,0.16),rgba(255,255,255,0))] text-[17px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_28px_-12px_color-mix(in_srgb,var(--accent)_80%,transparent)] transition-[filter,transform,box-shadow] duration-150 enabled:hover:brightness-110 enabled:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_16px_34px_-12px_color-mix(in_srgb,var(--accent)_90%,transparent)] enabled:active:scale-[0.985] disabled:opacity-80">
       {busy ? <><Loader2 size={18} className="animate-spin motion-reduce:animate-none" aria-hidden /><span aria-live="polite">{busyLabel}</span></> : children}
     </button>
   )
@@ -273,10 +259,10 @@ function CodeBoxes({ value, onChange, error, disabled }: { value: string[]; onCh
 /** Card header: app icon (or a symbol tile), title and one line of text. */
 function Header({ icon, title, body }: { icon?: ReactNode; title: string; body: ReactNode }) {
   return (
-    <div className="text-center">
-      <div className="mx-auto flex justify-center">{icon ?? <span className="rounded-[18px] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)]"><CRMark size={64} /></span>}</div>
-      <h1 className="mt-5 text-[28px] font-semibold leading-[1.12] tracking-[-0.022em] text-[var(--text)]">{title}</h1>
-      <p className="mx-auto mt-2 max-w-[34ch] text-[15px] leading-[1.45] text-[var(--muted)]">{body}</p>
+    <div className="text-center lg:text-left">
+      <div className="mx-auto flex justify-center lg:mx-0 lg:justify-start">{icon ?? <span className="rounded-[18px] shadow-[0_12px_30px_-10px_rgba(0,0,0,0.5)]"><CRMark size={56} /></span>}</div>
+      <h1 className="mt-5 text-[30px] font-semibold leading-[1.1] tracking-[-0.028em] text-[var(--text)] lg:text-[34px]">{title}</h1>
+      <p className="mx-auto mt-2 max-w-[36ch] text-[15px] leading-[1.5] text-[var(--muted)] lg:mx-0">{body}</p>
     </div>
   )
 }
@@ -454,21 +440,25 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
   const isAccount = view === 'login' || view === 'signup'
   const signup = view === 'signup'
   const dark = theme === 'dark'
-  const cardStyle: React.CSSProperties = {
-    background: dark ? 'rgba(18,27,46,0.94)' : 'rgba(244,247,251,0.97)',
-    border: `1px solid ${dark ? 'rgba(255,255,255,0.10)' : 'rgba(15,30,60,0.10)'}`,
-    boxShadow: dark
-      ? 'inset 0 1px 0 rgba(255,255,255,0.10), 0 50px 120px -50px rgba(0,0,0,0.85)'
-      : 'inset 0 1px 0 rgba(255,255,255,1), 0 2px 6px rgba(15,30,60,0.06), 0 50px 110px -40px rgba(15,40,90,0.45)',
-  }
+  const cardCss = `
+.cr-auth-card { background: ${dark ? 'rgba(18,27,46,0.96)' : '#FFFFFF'}; border: 1px solid ${dark ? 'rgba(255,255,255,0.10)' : 'rgba(16,24,40,0.08)'};
+  box-shadow: ${dark ? 'inset 0 1px 0 rgba(255,255,255,0.08), 0 40px 100px -50px rgba(0,0,0,0.85)' : '0 1px 2px rgba(16,24,40,0.05), 0 30px 80px -40px rgba(15,40,90,0.35)'}; }
+@media (min-width: 1024px) { .cr-auth-card { background: transparent; border-color: transparent; box-shadow: none; padding: 0; } }`
 
   return (
     <div style={{ ...paletteVars(P), colorScheme: theme, fontFamily: SYSTEM_FONT }} className="fixed inset-0 overflow-y-auto bg-[var(--bg)] text-[var(--text)] antialiased">
-      <Backdrop P={P} dark={dark} />
+      <style dangerouslySetInnerHTML={{ __html: cardCss }} />
+      {/* quiet light, painted once */}
+      <div aria-hidden className="pointer-events-none fixed inset-0" style={{ background: dark
+        ? 'radial-gradient(55% 45% at 100% 0%, rgba(33,179,242,0.12), transparent 70%), radial-gradient(45% 40% at 70% 100%, rgba(34,196,122,0.09), transparent 70%)'
+        : 'radial-gradient(55% 45% at 100% 0%, rgba(10,107,214,0.09), transparent 70%), radial-gradient(45% 40% at 70% 100%, rgba(10,143,85,0.07), transparent 70%), radial-gradient(30% 30% at 0% 100%, rgba(250,210,1,0.08), transparent 70%)' }} />
 
-      <div className="relative flex min-h-full flex-col">
-        <header className="flex items-center justify-between px-5 py-4 sm:px-8">
-          <Link href="/" className="group flex items-center gap-1 rounded-full py-1.5 pl-1 pr-3 text-[15px] font-medium text-[var(--accent)]">
+      <div className="relative flex min-h-full lg:p-3">
+        <Showcase />
+
+        <div className="flex min-h-full min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between px-5 py-4 sm:px-8 lg:px-10 lg:py-5">
+          <Link href="/" className="group flex items-center gap-1 rounded-full py-1.5 pl-1 pr-3 text-[15px] font-medium text-[var(--accent)] lg:invisible">
             <ChevronLeft size={20} className="transition-transform duration-150 group-hover:-translate-x-0.5" />
             <span className="flex items-center gap-2"><CRMark size={22} /><span className="text-[var(--text)]">ConnectRwanda AI</span></span>
           </Link>
@@ -477,9 +467,9 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
           </div>
         </header>
 
-        <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10">
+        <main className="flex flex-1 items-center justify-center px-4 py-6 sm:py-10 lg:px-10">
             <motion.section animate={shake}
-              className="w-full max-w-[440px] rounded-[32px] px-6 py-8 sm:px-9 sm:py-10" style={cardStyle}>
+              className="cr-auth-card w-full max-w-[440px] rounded-[32px] px-6 py-8 sm:px-9 sm:py-10 lg:max-w-[420px]">
               <AnimatePresence initial={false}>
                 <motion.div key={view} initial={{ opacity: 0, y: reduced ? 0 : 4 }} animate={{ opacity: 1, y: 0 }} transition={QUICK}>
 
@@ -631,11 +621,13 @@ export default function AuthView({ googleEnabled = false }: { googleEnabled?: bo
             </motion.section>
         </main>
 
-        <footer className="flex flex-col items-center gap-2 px-5 pb-6 text-center text-[12px] text-[var(--faint)]">
+        <footer className="flex flex-col items-center gap-2 px-5 pb-6 text-center text-[12px] text-[var(--faint)] lg:pb-8">
           {isAccount && <p className="flex items-center gap-1.5"><ShieldCheck size={13} className="text-[var(--green)]" />{signup ? t('cr.auth.secureUp') : t('cr.auth.secureIn')}</p>}
           <p className="flex items-center gap-2"><span className="h-[10px] w-[15px] overflow-hidden rounded-[2px]"><RwandaFlag className="h-full w-full" /></span>© {new Date().getFullYear()} ConnectRwanda AI · {t('cr.footer.made')}</p>
         </footer>
+        </div>
       </div>
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 flex h-[3px] lg:hidden"><span className="flex-[2] bg-[#00A1DE]" /><span className="flex-1 bg-[#FAD201]" /><span className="flex-1 bg-[#20603D]" /></div>
     </div>
   )
 }
