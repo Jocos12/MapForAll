@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { cookies } from 'next/headers'
-import { DM_Mono, Inter, Space_Grotesk } from 'next/font/google'
+import { DM_Mono, Inter, Space_Grotesk, Tinos } from 'next/font/google'
 import { I18nProvider, type Lang } from '@/components/I18nProvider'
 import './globals.css'
 
@@ -9,6 +9,8 @@ import './globals.css'
 // titles. (The CSS variables keep their historical names, used across globals.css.)
 const playfair = Space_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-playfair', display: 'swap' })
 const dmMono = DM_Mono({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-dm-mono', display: 'swap' })
+// The whole interface uses Tinos (a Times-style serif); see globals.css.
+const serif = Tinos({ subsets: ['latin'], weight: ['400', '700'], style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' })
 const outfit = Inter({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-outfit', display: 'swap' })
 
 export const metadata: Metadata = {
@@ -34,7 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const saved = jar.get('hodari_lang')?.value
   const lang: Lang = saved === 'en' || saved === 'rw' || saved === 'fr' ? saved : 'fr'
   return (
-    <html lang={lang} suppressHydrationWarning className={`${playfair.variable} ${dmMono.variable} ${outfit.variable}`}>
+    <html lang={lang} suppressHydrationWarning className={`${playfair.variable} ${dmMono.variable} ${outfit.variable} ${serif.variable}`}>
       <head>
         {/* Map tiles and routes: open the connections early so the first map loads faster. */}
         <link rel="preconnect" href="https://server.arcgisonline.com" />

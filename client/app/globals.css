@@ -1274,3 +1274,12 @@ html.biz-theming #biz-scroll * {
 /* Guard: Tailwind's img { max-width: 100% } must never shrink Leaflet tiles */
 .ios-sheetmap img.leaflet-tile,
 .ios-minimap img.leaflet-tile, .ios-minimap-plain img.leaflet-tile { max-width: none !important; max-height: none !important; }
+
+/* ── One typeface everywhere ─────────────────────────────────────────────
+   Every page (landing, sign-in, chat, business, admin) uses the same serif,
+   Tinos, whatever font a component asked for. Code and figures written in
+   monospace keep their monospace font. */
+body,
+body *:not(code):not(kbd):not(pre):not(samp):not(.font-mono):not(.font-mono *) {
+  font-family: var(--font-serif), 'Tinos', 'Times New Roman', Times, serif !important;
+}
