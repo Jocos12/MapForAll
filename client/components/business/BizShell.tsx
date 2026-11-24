@@ -475,7 +475,8 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
   const unanswered = reviews.filter((row) => !row.reply).length
 
   /* Pinned: the sidebar always shows. Unpinned: hidden, it slides in while the
-   * pointer is on the left edge or on the sidebar, and leaves with it. */
+   * pointer is on the left edge or on the sidebar, and leaves with it; the
+   * header and the page move aside with it so nothing is covered. */
   const [pinned, setPinned] = useState(true)
   const [peek, setPeek] = useState(false)
   useEffect(() => { try { setPinned(localStorage.getItem(PIN_KEY) !== '0') } catch { /* private mode */ } }, [])
@@ -488,7 +489,8 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
     setPeek(false)
   }
   const shown = pinned || peek
-  const offset = pinned ? 'md:ml-[272px]' : 'md:ml-0'
+  // The page always makes room for the sidebar while it is visible, pinned or not.
+  const offset = shown ? 'md:ml-[272px]' : 'md:ml-0'
 
   const searchItems: SearchItem[] = [
     ...SECTIONS.map(({ id, icon }) => ({ id: `s-${id}`, group: 'sections' as const, label: t(`biz.nav.${id}`), icon, run: () => onSection(id) })),
@@ -511,7 +513,7 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
         onMouseLeave={() => { if (!pinned) setPeek(false) }}
         onFocus={() => { if (!pinned) setPeek(true) }}
         onKeyDown={(e) => { if (e.key === 'Escape' && !pinned) setPeek(false) }}
-        className={`fixed inset-y-0 left-0 z-50 hidden ${SIDEBAR_W} flex-col bg-[#0A1226] text-[#E2E8F0] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:flex ${shown ? 'translate-x-0' : '-translate-x-full'} ${!pinned && peek ? 'shadow-[24px_0_60px_-20px_rgba(0,0,0,0.55)]' : ''}`}
+        className={`fixed inset-y-0 left-0 z-50 hidden ${SIDEBAR_W} flex-col bg-[#0A1226] text-[#E2E8F0] transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:flex ${shown ? 'translate-x-0' : '-translate-x-full'}`}
         style={{ backgroundImage: 'radial-gradient(120% 50% at 0% 0%, rgba(10,132,255,0.16), transparent 60%), radial-gradient(100% 40% at 100% 100%, rgba(34,196,122,0.08), transparent 60%)' }}
         aria-label={t('biz.nav.kicker')}
       >
@@ -580,10 +582,10 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
         </div>
       </aside>
 
-      <header className={`biz-surface sticky top-0 z-30 border-b border-[#E4E4E7] bg-white/95 backdrop-blur transition-[margin] duration-300 ${offset}`}>
+      <header className={`biz-surface sticky top-0 z-30 border-b border-[#E4E4E7] bg-white/95 backdrop-blur transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${offset}`}>
         <div className="flex h-[68px] items-center gap-3 px-3 sm:px-6">
           <span className="flex shrink-0 items-center md:hidden"><CRMark size={30} /></span>
-          {!pinned && (
+          {!shown && (
             <button type="button" onClick={() => setPeek(true)} aria-label={t('biz.nav.open')} title={t('biz.nav.open')}
               className={`hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#3F3F46] transition-colors hover:bg-[#F4F4F5] md:flex ${BIZ.focus}`}>
               <PanelLeft size={18} aria-hidden />
@@ -616,7 +618,7 @@ export function BizShell({ section, onSection, places, placesLoading, activeId, 
         </div>
       </header>
 
-      <main id="biz-main" className={`biz-surface px-3 pb-28 pt-5 transition-[margin] duration-300 sm:px-6 md:pb-10 md:pt-8 ${offset}`}>
+      <main id="biz-main" className={`biz-surface px-3 pb-28 pt-5 transition-[margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-6 md:pb-10 md:pt-8 ${offset}`}>
         <div className="mx-auto w-full max-w-6xl">{children}</div>
       </main>
 
