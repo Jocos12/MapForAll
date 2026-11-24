@@ -20,7 +20,7 @@
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
-import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, useInView, useMotionTemplate, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import {
   Accessibility, ArrowRight, ArrowUp, BadgeCheck, Bus, Check, Clock, Cpu, Footprints, Languages, Menu, Mic, Moon, Navigation,
   Pause, Play, Radio, Satellite, Search, Smartphone, Sparkles, Store, Sun, Users, X,
@@ -101,6 +101,8 @@ const CSS = `
 .cr-film .leaflet-control-attribution { display: none; }
 .cr-gradtext { -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cr-hero-grid { display: none; }
+@keyframes cr-kb { from { transform: scale(1.04) } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0) } }
+.cr-kb { animation: cr-kb 30s ease-in-out infinite alternate; will-change: transform; }
 /* Light mode polish: crisp white cards that lift on hover, a fine grid behind
  * the hero, glossy primary buttons and hairline-separated sections. */
 [data-theme="light"] .cr-hero-grid {
@@ -119,11 +121,11 @@ const CSS = `
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 0 0 1px rgba(170,120,0,0.18), 0 1px 2px rgba(120,80,0,0.18), 0 14px 30px -12px rgba(220,160,0,0.60);
 }
 [data-theme="light"] .cr-btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 0 0 1px rgba(170,120,0,0.22), 0 2px 4px rgba(120,80,0,0.18), 0 20px 40px -14px rgba(220,160,0,0.70); }
-[data-theme="light"] .cr-btn-ghost { background: #FFFFFF; border-color: rgba(16,24,40,0.10); box-shadow: 0 1px 2px rgba(16,24,40,0.06), 0 8px 20px -12px rgba(16,24,40,0.18); }
+[data-theme="light"] .cr-btn-ghost:not([data-scene="dark"] *) { background: #FFFFFF; border-color: rgba(16,24,40,0.10); box-shadow: 0 1px 2px rgba(16,24,40,0.06), 0 8px 20px -12px rgba(16,24,40,0.18); }
 [data-theme="light"] main > section + section { border-top: 1px solid rgba(16,24,40,0.05); }
 [data-theme="light"] h1, [data-theme="light"] h2 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) {
-  .cr-dash, .cr-ping-html, .cr-travel, .cr-spin, .cr-marquee, .cr-you i, .cr-bar { animation: none !important; }
+  .cr-dash, .cr-ping-html, .cr-travel, .cr-spin, .cr-marquee, .cr-you i, .cr-bar, .cr-kb { animation: none !important; }
 }
 `
 
@@ -658,71 +660,214 @@ function ProblemWidgets() {
   )
 }
 
-/* ── Platform orbit ────────────────────────────────────────────────────── */
-function PlatformOrbit() {
-  const { t } = useI18n()
-  const P = usePal()
-  const services = [
-    { n: 1, Icon: Navigation, color: P.blue, pos: 'left-1/2 top-0 -translate-x-1/2' },
-    { n: 2, Icon: Bus, color: P.yellow, pos: 'right-0 top-1/2 -translate-y-1/2' },
-    { n: 3, Icon: Mic, color: P.green, pos: 'bottom-0 left-1/2 -translate-x-1/2' },
-    { n: 4, Icon: Accessibility, color: P.violet, pos: 'left-0 top-1/2 -translate-y-1/2' },
-  ]
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { amount: 0.2 })
-  const [active, setActive] = useState(0)
-  const [touched, setTouched] = useState(false)
-  const tick = useTicker(4600, !touched && inView)
-  useEffect(() => { if (!touched) setActive(tick % 4) }, [tick, touched])
-  const s = services[active]
-  const ink = (c: string) => (c === P.yellow ? P.yellowText : c)
+/* ── Scroll scenes ─────────────────────────────────────────────────────────
+ * Scroll-linked transitions: they follow the scroll position, so they play
+ * forwards when scrolling down and backwards when scrolling up. */
+function useSceneProgress(ref: React.RefObject<HTMLElement>) {
+  const scroller = useContext(ScrollCtx)
+  const { scrollYProgress } = useScroll({ container: scroller, target: ref, offset: ['start end', 'end start'] })
+  return useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.35 })
+}
+
+const DARK_VARS = Object.fromEntries(Object.entries(DARK).map(([k, v]) => [`--${k}`, v])) as React.CSSProperties
+
+/** A section that stays dark in both themes, over a slowly moving photo of Kigali. */
+function DarkScene({ id, image, overlay, className = '', children }: { id?: string; image: string; overlay: string; className?: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  const p = useSceneProgress(ref)
+  const y = useTransform(p, [0, 1], reduce ? ['0%', '0%'] : ['-7%', '7%'])
   return (
-    <div ref={ref} className="grid items-center gap-12 lg:grid-cols-2">
-      <Unveil className="relative mx-auto aspect-square w-full max-w-[470px]">
-        <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden>
-          <circle cx="200" cy="200" r="150" fill="none" stroke={P.grid} strokeDasharray="3 7" />
-          <circle cx="200" cy="200" r="95" fill="none" stroke={P.grid} />
-          {[[200, 40], [360, 200], [200, 360], [40, 200]].map(([x, y], i) => (
-            <line key={i} x1="200" y1="200" x2={x} y2={y} stroke={services[i].color} strokeWidth={active === i ? 3 : 1.5} opacity={active === i ? 1 : 0.35} className="cr-dash" />
-          ))}
-        </svg>
-        <div className="absolute left-1/2 top-1/2 flex h-[30%] w-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-[var(--line)] text-center"
-          style={{ background: `radial-gradient(circle at 30% 30%, ${P.surface}, ${P.surface2})`, boxShadow: `0 0 80px -14px ${P.blue}` }}>
-          <span className="cr-ping-html absolute inset-0 rounded-full border" style={{ borderColor: `${P.blue}66` }} />
-          <CRMark size={40} />
-          <span className={`${DISPLAY} mt-1.5 text-[12px] font-semibold text-[var(--text)]`}>{t('cr.platform.core')}</span>
+    <PalCtx.Provider value={DARK}>
+      <section id={id} ref={ref} data-scene="dark" className={`relative overflow-hidden ${className}`}
+        style={{ ...DARK_VARS, colorScheme: 'dark', background: DARK.bg, color: DARK.text }}>
+        <motion.div aria-hidden className="absolute inset-x-0 -inset-y-[9%]" style={{ y }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" className="cr-kb h-full w-full object-cover" decoding="async" />
+        </motion.div>
+        <div aria-hidden className="absolute inset-0" style={{ background: overlay }} />
+        {children}
+      </section>
+    </PalCtx.Provider>
+  )
+}
+
+/** Cards rise and tilt up into place, then settle back as they leave. */
+function TiltScene({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const p = useSceneProgress(ref)
+  const k = [0, 0.38, 0.72, 1]
+  const rotateX = useTransform(p, k, [28, 0, 0, -10])
+  const scale = useTransform(p, k, [0.84, 1, 1, 0.94])
+  const y = useTransform(p, k, [160, 0, 0, -40])
+  const opacity = useTransform(p, k, [0, 1, 1, 0.45])
+  if (reduce) return <div ref={ref}>{children}</div>
+  return (
+    <div ref={ref} style={{ perspective: 1600 }}>
+      <motion.div style={{ rotateX, scale, y, opacity, transformOrigin: '50% 0%' }}>{children}</motion.div>
+    </div>
+  )
+}
+
+/** Slides in from one side while turning to face the reader, and drifts away on exit. */
+function SlideScene({ from, children, className = '' }: { from: 'left' | 'right'; children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const p = useSceneProgress(ref)
+  const s = from === 'left' ? -1 : 1
+  const k = [0, 0.36, 0.74, 1]
+  const x = useTransform(p, k, [s * 180, 0, 0, s * 60])
+  const rotateY = useTransform(p, k, [s * -14, 0, 0, s * 6])
+  const opacity = useTransform(p, k, [0, 1, 1, 0.5])
+  const scale = useTransform(p, k, [0.92, 1, 1, 0.97])
+  if (reduce) return <div ref={ref} className={className}>{children}</div>
+  return (
+    <div ref={ref} className={className} style={{ perspective: 1800 }}>
+      <motion.div className="h-full" style={{ x, rotateY, opacity, scale }}>{children}</motion.div>
+    </div>
+  )
+}
+
+/** The voice card opens like a sound wave: a circle that grows from the microphone. */
+function CircleScene({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const p = useSceneProgress(ref)
+  const r = useTransform(p, [0.05, 0.42, 0.8, 1], [4, 85, 85, 60])
+  const y = useTransform(p, [0, 0.42, 1], [60, 0, -30])
+  const clipPath = useMotionTemplate`circle(${r}% at 50% 22%)`
+  if (reduce) return <div ref={ref}>{children}</div>
+  return <div ref={ref}><motion.div style={{ clipPath, y }}>{children}</motion.div></div>
+}
+
+function VoiceScene({ children }: { children: (p: MotionValue<number>) => React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const p = useSceneProgress(ref)
+  return <div ref={ref}>{children(p)}</div>
+}
+
+function ParallaxText({ children, p }: { children: React.ReactNode; p: MotionValue<number> }) {
+  const reduce = useReducedMotion()
+  const x = useTransform(p, [0, 0.4, 1], reduce ? [0, 0, 0] : [-90, 0, 0])
+  const opacity = useTransform(p, [0, 0.35, 0.85, 1], reduce ? [1, 1, 1, 1] : [0, 1, 1, 0.5])
+  return <motion.div style={{ x, opacity }}>{children}</motion.div>
+}
+
+/* ── Platform film: a real video, captions in the visitor's language ───── */
+const EXPLAINER_CHAPTERS = [0, 6, 13, 20, 27, 33]
+const EXPLAINER_TOTAL = 38
+const EXPLAINER_TEXT: Record<string, { title: string; caption: string }[]> = {
+  en: [
+    { title: 'ConnectRwanda AI', caption: 'One assistant to move around Kigali and the whole of Rwanda.' },
+    { title: 'Smart navigation', caption: 'Say where you want to go: it plans the walk and the bus, door to door.' },
+    { title: 'Live buses', caption: 'Every bus on the map, with the exact time yours reaches your stop.' },
+    { title: 'Voice assistant', caption: 'Ask out loud in Kinyarwanda, French or English, and hear the answer.' },
+    { title: 'Accessible maps', caption: 'Ramps, step-free entrances and accessible toilets, confirmed by the community.' },
+    { title: 'Four services, one app', caption: 'Built in Rwanda, for everyone who lives here or visits.' },
+  ],
+  fr: [
+    { title: 'ConnectRwanda AI', caption: 'Un seul assistant pour se déplacer à Kigali et partout au Rwanda.' },
+    { title: 'Navigation intelligente', caption: 'Dites où vous allez : il prévoit la marche et le bus, de porte à porte.' },
+    { title: 'Bus en direct', caption: 'Chaque bus sur la carte, avec l’heure exacte d’arrivée à votre arrêt.' },
+    { title: 'Assistant vocal', caption: 'Posez votre question en kinyarwanda, français ou anglais, et écoutez la réponse.' },
+    { title: 'Cartes accessibles', caption: 'Rampes, entrées sans marche et toilettes accessibles, confirmées par la communauté.' },
+    { title: 'Quatre services, une app', caption: 'Conçue au Rwanda, pour tous ceux qui y vivent ou le visitent.' },
+  ],
+  rw: [
+    { title: 'ConnectRwanda AI', caption: 'Umufasha umwe wo kugenda muri Kigali no mu Rwanda hose.' },
+    { title: 'Kuyobora inzira', caption: 'Vuga aho ujya: ikwereka inzira y’amaguru na bisi, kugeza ku muryango.' },
+    { title: 'Bisi ako kanya', caption: 'Bisi zose ku ikarita, n’igihe nyacyo iyawe igera aho uyitegereje.' },
+    { title: 'Umufasha w’ijwi', caption: 'Baza mu Kinyarwanda, Igifaransa cyangwa Icyongereza, wumve igisubizo.' },
+    { title: 'Amakarita agerwaho', caption: 'Inzira zinyerera, kwinjira nta ntambwe n’ubwiherero, byemejwe n’abaturage.' },
+    { title: 'Serivisi enye, porogaramu imwe', caption: 'Yakorewe mu Rwanda, ku bantu bose bahatuye cyangwa bahasura.' },
+  ],
+}
+
+function PlatformVideo() {
+  const { lang } = useI18n()
+  const reduce = useReducedMotion()
+  const box = useRef<HTMLDivElement>(null)
+  const video = useRef<HTMLVideoElement>(null)
+  const inView = useInView(box, { amount: 0.35 })
+  const [time, setTime] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const userPaused = useRef(false)
+  const texts = EXPLAINER_TEXT[lang] ?? EXPLAINER_TEXT.en
+  const chapter = EXPLAINER_CHAPTERS.reduce((c, at, i) => (time >= at ? i : c), 0)
+
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    if (inView && !userPaused.current && !reduce) v.play().catch(() => { /* autoplay blocked: the play button stays */ })
+    else if (!inView) v.pause()
+  }, [inView, reduce])
+
+  const toggle = () => {
+    const v = video.current
+    if (!v) return
+    if (v.paused) { userPaused.current = false; v.play().catch(() => {}) } else { userPaused.current = true; v.pause() }
+  }
+  const seek = (i: number) => {
+    const v = video.current
+    if (!v) return
+    v.currentTime = EXPLAINER_CHAPTERS[i] + 0.05
+    setTime(v.currentTime)
+    if (v.paused) { userPaused.current = false; v.play().catch(() => {}) }
+  }
+  const fmt = (s: number) => `00:${String(Math.floor(s)).padStart(2, '0')}`
+
+  return (
+    <div ref={box} className="relative overflow-hidden rounded-[32px] border border-white/10 bg-black shadow-[0_50px_120px_-40px_rgba(5,20,60,0.55)]">
+      <video ref={video} className="block aspect-video w-full object-cover" src="/landing/platform-explainer.mp4" poster="/landing/platform-explainer-poster.jpg"
+        muted playsInline loop preload="metadata" aria-label={texts[0].caption}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0)_22%,rgba(0,0,0,0)_58%,rgba(0,0,0,0.78)_100%)]" />
+      <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-3 p-4 text-white sm:p-6">
+        <span className="flex items-center gap-2.5 text-[13px] font-semibold sm:text-[14px]">
+          <span className="h-3.5 w-5 overflow-hidden rounded-[2px]"><RwandaFlag className="h-full w-full" /></span>
+          <span className="font-mono text-white/70">{String(chapter + 1).padStart(2, '0')}</span>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span key={`${lang}-${chapter}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }}>{texts[chapter].title}</motion.span>
+          </AnimatePresence>
+        </span>
+        <span className="font-mono text-[12px] text-white/70">{fmt(time)} / {fmt(EXPLAINER_TOTAL)}</span>
+      </div>
+      <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
+        <div className="mx-auto mb-4 flex min-h-[3.5rem] max-w-[720px] items-end justify-center sm:mb-5">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.p key={`${lang}-${chapter}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4, ease: EASE }}
+              className="rounded-2xl bg-black/55 px-4 py-2.5 text-center text-[14px] font-medium leading-snug text-white backdrop-blur-sm sm:text-[17px]">
+              {texts[chapter].caption}
+            </motion.p>
+          </AnimatePresence>
         </div>
-        {services.map((sv, i) => (
-          <button key={sv.n} type="button" onClick={() => { setTouched(true); setActive(i) }} aria-pressed={active === i}
-            className={`absolute ${sv.pos} flex h-[22%] w-[22%] flex-col items-center justify-center gap-1 rounded-[24px] border transition-all duration-500`}
-            style={{ borderColor: active === i ? sv.color : P.line, background: active === i ? `${sv.color}22` : P.surface, boxShadow: active === i ? `0 0 50px -10px ${sv.color}` : P.shadow }}>
-            <sv.Icon size={24} style={{ color: ink(sv.color) }} />
-            <span className="hidden px-1 text-[11px] font-semibold leading-tight text-[var(--text)] sm:block">{t(`landing.solution.s${sv.n}Title`)}</span>
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={toggle} aria-label={playing ? 'Pause' : 'Play'}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#050A16] shadow-lg transition-transform hover:scale-105 active:scale-95">
+            {playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" className="translate-x-[1px]" />}
           </button>
-        ))}
-      </Unveil>
-      <div>
-        <AnimatePresence mode="wait">
-          <motion.div key={active} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.45, ease: EASE }} className={`${CARD} p-7 sm:p-9`}>
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl" style={{ background: `${s.color}22`, color: ink(s.color) }}><s.Icon size={26} /></span>
-            <p className="mt-6 font-mono text-[13px] font-semibold uppercase tracking-[0.14em]" style={{ color: ink(s.color) }}>0{s.n} / 04</p>
-            <h3 className={`${DISPLAY} mt-2 text-[28px] font-semibold tracking-[-0.03em] text-[var(--text)]`}>{t(`landing.solution.s${s.n}Title`)}</h3>
-            <p className="mt-3 text-[17px] leading-relaxed text-[var(--muted)]">{t(`landing.solution.s${s.n}Body`)}</p>
-            <p className="mt-5 border-t border-[var(--line)] pt-5 text-[15px] leading-relaxed text-[var(--text)]">{t(`cr.platform.d${s.n}`)}</p>
-          </motion.div>
-        </AnimatePresence>
-        <div className="mt-5 flex gap-2">
-          {services.map((sv, i) => (
-            <button key={sv.n} type="button" aria-label={t(`landing.solution.s${sv.n}Title`)} onClick={() => { setTouched(true); setActive(i) }}
-              className="relative h-1.5 flex-1 overflow-hidden rounded-full" style={{ background: P.line }}>
-              {active === i && (
-                <motion.span key={`${i}-${tick}`} className="absolute inset-0 origin-left rounded-full" style={{ background: sv.color }}
-                  initial={{ scaleX: touched ? 1 : 0 }} animate={{ scaleX: 1 }} transition={{ duration: touched ? 0 : 4.6, ease: 'linear' }} />
-              )}
-            </button>
-          ))}
+          <div className="flex flex-1 gap-1.5">
+            {EXPLAINER_CHAPTERS.map((at, i) => {
+              const end = EXPLAINER_CHAPTERS[i + 1] ?? EXPLAINER_TOTAL
+              const fill = Math.min(1, Math.max(0, (time - at) / (end - at)))
+              return (
+                <button key={at} type="button" onClick={() => seek(i)} aria-label={texts[i].title} title={texts[i].title}
+                  className="group relative h-6 flex-1" style={{ flexGrow: end - at }}>
+                  <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/25 transition-[height] group-hover:h-[5px]">
+                    <span className="block h-full origin-left rounded-full bg-white transition-transform duration-300 ease-linear" style={{ transform: `scaleX(${fill})` }} />
+                  </span>
+                </button>
+              )
+            })}
+          </div>
         </div>
       </div>
+      {!playing && time === 0 && (
+        <button type="button" onClick={toggle} aria-label="Play" className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#050A16] shadow-2xl backdrop-blur transition-transform hover:scale-105">
+          <Play size={30} fill="currentColor" className="translate-x-[2px]" />
+        </button>
+      )}
     </div>
   )
 }
@@ -1174,6 +1319,7 @@ export default function ConnectRwandaLanding() {
 
           <header className="sticky top-0 z-[1000] transition-[background,border-color] duration-500"
             style={{
+              ...(scrolled || menu ? {} : DARK_VARS),
               background: scrolled || menu ? (theme === 'light' ? 'rgba(255,255,255,0.80)' : `color-mix(in srgb, ${P.bg} 97%, transparent)`) : 'transparent',
               backdropFilter: (scrolled || menu) && theme === 'light' ? 'saturate(180%) blur(18px)' : undefined,
               WebkitBackdropFilter: (scrolled || menu) && theme === 'light' ? 'saturate(180%) blur(18px)' : undefined,
@@ -1227,11 +1373,10 @@ export default function ConnectRwandaLanding() {
 
           <main id="main">
             {/* Hero */}
-            <section id="top" className="relative -mt-[68px] overflow-hidden px-5 pb-14 pt-28 sm:px-8 sm:pt-32 lg:px-12">
-              <div aria-hidden className="cr-hero-grid" />
-              <Glow color={P.blue} className="-right-40 -top-20 h-[720px] w-[720px]" />
-              <Glow color={P.green} className="-left-48 bottom-[-200px] h-[620px] w-[620px]" />
-              <Glow color={P.yellow} className="left-[35%] top-[-260px] h-[480px] w-[480px]" />
+            <DarkScene id="top" image="/landing/kigali-city-real.jpg" className="-mt-[68px] px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:px-12"
+              overlay="linear-gradient(90deg, rgba(5,10,22,0.90) 0%, rgba(5,10,22,0.70) 45%, rgba(5,10,22,0.45) 100%), linear-gradient(180deg, rgba(5,10,22,0.70) 0%, rgba(5,10,22,0.20) 35%, rgba(5,10,22,0.30) 70%, rgba(5,10,22,0.96) 100%)">
+              <Glow color={DARK.blue} className="-right-40 -top-20 h-[720px] w-[720px]" />
+              <Glow color={DARK.green} className="-left-48 bottom-[-200px] h-[620px] w-[620px]" />
               <div className={`${WRAP} grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14`}>
                 <div>
                   <motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
@@ -1243,7 +1388,7 @@ export default function ConnectRwandaLanding() {
                     {[t('cr.hero.title1'), t('cr.hero.title2')].map((line, i) => (
                       <span key={i} className="block overflow-hidden pb-[0.08em]">
                         <motion.span className={`block ${i === 1 ? 'cr-gradtext' : ''}`} initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 1, ease: EASE, delay: 0.1 + i * 0.14 }}
-                          style={i === 1 ? { backgroundImage: theme === 'dark' ? `linear-gradient(90deg, ${P.blue}, ${P.green} 55%, ${P.yellow})` : 'linear-gradient(90deg, #0A5BD3 0%, #0091C8 45%, #0A9A5B 100%)' } : undefined}>
+                          style={i === 1 ? { backgroundImage: `linear-gradient(90deg, ${DARK.blue}, ${DARK.green} 55%, ${DARK.yellow})` } : undefined}>
                           {line}
                         </motion.span>
                       </span>
@@ -1266,10 +1411,10 @@ export default function ConnectRwandaLanding() {
                   </motion.ul>
                 </div>
                 <motion.div initial={{ opacity: 0, y: 24, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.1, ease: EASE, delay: 0.2 }}>
-                  <HeroFilm theme={theme} labels={mapLabels} />
+                  <HeroFilm theme="dark" labels={mapLabels} />
                 </motion.div>
               </div>
-            </section>
+            </DarkScene>
 
             <LiveBulletin />
 
@@ -1283,7 +1428,7 @@ export default function ConnectRwandaLanding() {
                   </div>
                   <Reveal delay={0.1}><p className={LEAD}>{t('landing.problem.body')}</p></Reveal>
                 </div>
-                <ProblemWidgets />
+                <TiltScene><ProblemWidgets /></TiltScene>
               </div>
             </section>
 
@@ -1296,7 +1441,7 @@ export default function ConnectRwandaLanding() {
                   <Heading text={t('landing.solution.title')} />
                   <Reveal delay={0.1}><p className={`mx-auto mt-5 max-w-[62ch] ${LEAD}`}>{t('landing.solution.body')}</p></Reveal>
                 </div>
-                <div className="mt-16"><PlatformOrbit /></div>
+                <Reveal className="mx-auto mt-14 max-w-[1080px]" y={40}><PlatformVideo /></Reveal>
                 <Reveal className="mx-auto mt-16 max-w-[920px]">
                   <div className="relative overflow-hidden rounded-[28px] border p-7 text-center sm:p-10" style={{ borderColor: `${P.yellow}55`, background: `linear-gradient(110deg, ${P.yellow}18, ${P.blue}12, ${P.green}18), ${P.surface}`, boxShadow: P.shadow }}>
                     <Sparkles size={22} className="mx-auto" style={{ color: P.yellowText }} />
@@ -1319,6 +1464,7 @@ export default function ConnectRwandaLanding() {
                   <Bullets prefix="cr.transit.b" color={P.yellowText} />
                 </div>
                 <div className="mt-14 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+                  <SlideScene from="left">
                   <Unveil className={`${CARD} relative h-[480px] overflow-hidden sm:h-[560px]`}>
                     <Lazy className="absolute inset-0"><CityMap theme={theme} pal={P} labels={mapLabels} layers={TRANSIT_LAYERS} fit="lines" follow={follow} /></Lazy>
                     <div className="absolute left-3 top-3 z-[500] flex flex-wrap gap-1.5 sm:left-4 sm:top-4">
@@ -1337,40 +1483,43 @@ export default function ConnectRwandaLanding() {
                     </div>
                     <span className="pointer-events-none absolute bottom-8 left-4 z-[500] rounded-full border border-[var(--line)] px-3 py-1 text-[11px] font-medium text-[var(--muted)]" style={{ background: glass() }}>{t('cr.map.sim')}</span>
                   </Unveil>
-                  <Reveal delay={0.2} className="flex flex-col gap-5">
-                    <DeparturesBoard />
-                    <Button href={cta} className="w-full">{t('landing.transit.cta')}</Button>
-                  </Reveal>
+                  </SlideScene>
+                  <SlideScene from="right">
+                    <Reveal delay={0.2} className="flex flex-col gap-5">
+                      <DeparturesBoard />
+                      <Button href={cta} className="w-full">{t('landing.transit.cta')}</Button>
+                    </Reveal>
+                  </SlideScene>
                 </div>
               </div>
             </section>
 
-            {/* Navigation */}
-            <section id="navigate" className={`${SECTION} overflow-hidden bg-[var(--bg2)]`}>
-              <Glow color={P.blue} className="-left-40 top-10 h-[600px] w-[600px]" />
+            {/* Navigation: dark scene over Kigali at night */}
+            <DarkScene id="navigate" image="/landing/kigali-convention-center.jpg" className={SECTION}
+              overlay="linear-gradient(270deg, rgba(5,10,22,0.94) 0%, rgba(5,10,22,0.70) 45%, rgba(5,10,22,0.55) 100%), linear-gradient(180deg, rgba(5,10,22,0.85) 0%, rgba(5,10,22,0.25) 30%, rgba(5,10,22,0.35) 70%, rgba(5,10,22,0.92) 100%)">
               <div className={`${WRAP} grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]`}>
-                <Unveil className="order-2 lg:order-1"><NavigationMap theme={theme} labels={mapLabels} /></Unveil>
+                <Unveil className="order-2 lg:order-1"><NavigationMap theme="dark" labels={mapLabels} /></Unveil>
                 <div className="order-1 lg:order-2">
-                  <Reveal><Eyebrow color={P.blue} index="04">{t('landing.solution.s1Title')}</Eyebrow></Reveal>
+                  <Reveal><Eyebrow color={DARK.blue} index="04">{t('landing.solution.s1Title')}</Eyebrow></Reveal>
                   <Heading text={t('cr.navigate.title')} />
                   <Reveal delay={0.1}><p className={`mt-5 ${LEAD}`}>{t('cr.navigate.body')}</p></Reveal>
-                  <Bullets prefix="cr.navigate.b" color={P.blue} />
+                  <Bullets prefix="cr.navigate.b" color={DARK.blue} />
                 </div>
               </div>
-            </section>
+            </DarkScene>
 
             {/* Voice */}
             <section id="voice" className={`${SECTION} overflow-hidden`}>
               <Glow color={P.green} className="-right-40 top-10 h-[600px] w-[600px]" />
-              <div className={`${WRAP} grid items-center gap-14 lg:grid-cols-2`}>
-                <div>
+              <VoiceScene>{(p) => (<div className={`${WRAP} grid items-center gap-14 lg:grid-cols-2`}>
+                <ParallaxText p={p}>
                   <Reveal><Eyebrow color={P.green} index="05">{t('landing.solution.s3Title')}</Eyebrow></Reveal>
                   <Heading text={t('cr.voice.title')} />
                   <Reveal delay={0.1}><p className={`mt-5 ${LEAD}`}>{t('cr.voice.body')}</p></Reveal>
                   <Bullets prefix="cr.voice.b" color={P.green} />
-                </div>
-                <Unveil><VoiceDemo /></Unveil>
-              </div>
+                </ParallaxText>
+                <CircleScene><VoiceDemo /></CircleScene>
+              </div>)}</VoiceScene>
             </section>
 
             {/* Accessibility */}
