@@ -161,8 +161,8 @@ export default function AdminReviewsPage() {
                         <span className="ml-2 rounded bg-[#0066CC]/15 px-1.5 text-[10px] text-[#0066CC]">{r.flag}</span>
                       )}
                     </p>
-                    <p className="mt-1 text-[12px] text-[#33435F]">{r.placeName || '—'}</p>
-                    <p className="mt-2 text-[13px]">{r.comment.trim() ? r.comment : '—'}</p>
+                    <p className="mt-1 text-[12px] text-[#33435F]">{r.placeName || '-'}</p>
+                    <p className="mt-2 text-[13px]">{r.comment.trim() ? r.comment : '-'}</p>
                   </div>
                   <div className="mt-2 flex gap-2 md:mt-0">
                     <button

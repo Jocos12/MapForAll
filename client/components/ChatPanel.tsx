@@ -961,7 +961,7 @@ export function ChatPanel({
             {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
           </button>
           {onLogout && (
-            <button type="button" onClick={(e) => { e.stopPropagation(); onLogout() }} aria-label={t('header.logout')} title={t('header.logout')} className="ios-icon-btn text-[var(--ios-label-2)] hover:!text-[var(--ios-red)]">
+            <button type="button" onClick={(e) => { e.stopPropagation(); onLogout() }} aria-label={t('header.logout')} title={t('header.logout')} className="ios-icon-btn !text-[var(--ios-red)] hover:bg-[var(--ios-red)]/10">
               <LogOut className="h-[18px] w-[18px]" />
             </button>
           )}

@@ -76,14 +76,14 @@ function parseCsv(text: string): Record<string, string>[] {
 function previewRowsLocal(rows: unknown[]): ImportRowPreview[] {
   return rows.map((raw, index) => {
     if (!raw || typeof raw !== 'object') {
-      return { index, name: '—', category: '—', ok: false, reason: 'not_object' }
+      return { index, name: '-', category: '-', ok: false, reason: 'not_object' }
     }
     const r = raw as Record<string, unknown>
     const name = String(r.name ?? '').trim()
     const category = String(r.category ?? (Array.isArray(r.categories) ? r.categories[0] : '') ?? 'other')
     const lat = Number(r.latitude)
     const lng = Number(r.longitude)
-    if (name.length < 2) return { index, name: name || '—', category, ok: false, reason: 'name' }
+    if (name.length < 2) return { index, name: name || '-', category, ok: false, reason: 'name' }
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { index, name, category, ok: false, reason: 'coords' }
     return { index, name, category, ok: true }
   })
@@ -565,7 +565,7 @@ export default function AdminPlacesPage() {
                         ))}
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-[#33435F] dark:text-white/55">{row.sector ?? '—'}</td>
+                    <td className="px-3 py-2.5 text-[#33435F] dark:text-white/55">{row.sector ?? '-'}</td>
                     <td className="px-3 py-2.5 tabular-nums">{row.views ?? 0}</td>
                     <td className="px-3 py-2.5">
                       <div className="flex justify-end gap-1">

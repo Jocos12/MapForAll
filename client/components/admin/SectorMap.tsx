@@ -57,7 +57,7 @@ export function SectorMap({ points }: { points: SectorPoint[] }) {
   }, [points])
 
   if (points.length === 0) {
-    return <div className="flex h-[260px] items-center justify-center text-[13px] text-[#33435F]">—</div>
+    return <div className="flex h-[260px] items-center justify-center text-[13px] text-[#33435F]">-</div>
   }
 
   return <div ref={ref} className="h-[260px] w-full overflow-hidden rounded-xl" />

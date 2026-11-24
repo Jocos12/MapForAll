@@ -28,7 +28,7 @@ const emptyCreate = (): CreateForm => ({
 })
 
 function fmtDate(iso: string | null | undefined, locale: string) {
-  if (!iso) return '—'
+  if (!iso) return '-'
   try {
     return new Date(iso).toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })
   } catch {
@@ -361,7 +361,7 @@ export default function AdminUsersPage() {
                         <div className="flex items-center gap-2">
                           <Avatar src={row.avatar_url} name={row.name ?? row.email} seed={row.user_id} size="sm" />
                           <div>
-                            <div className="font-medium">{row.name ?? '—'}</div>
+                            <div className="font-medium">{row.name ?? '-'}</div>
                             <div className="text-[12px] text-[#33435F] dark:text-white/50">{row.email}</div>
                           </div>
                         </div>

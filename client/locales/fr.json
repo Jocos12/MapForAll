@@ -1205,7 +1205,17 @@
       "deniedBody": "Vous n’avez pas l’autorisation d’ouvrir l’espace administrateur ConnectRwanda AI.",
       "businessDenied": "Cet espace est réservé au commerce de votre compte.",
       "backApp": "Retour à l’application",
-      "loadError": "Impossible de charger les données."
+      "loadError": "Impossible de charger les données.",
+      "groups": {
+        "overview": "Vue d’ensemble",
+        "content": "Contenu",
+        "people": "Communauté",
+        "config": "Configuration"
+      },
+      "role": {
+        "admin": "Administrateur",
+        "moderator": "Modérateur"
+      }
     },
     "dashboard": {
       "subtitle": "Vue d’ensemble de ConnectRwanda AI à Kigali.",
@@ -1675,6 +1685,9 @@
       "bannerTitle": "Parcours démo",
       "dismiss": "Fermer",
       "openModeration": "Ouvrir la modération"
+    },
+    "trend": {
+      "none": "Aucun changement"
     }
   },
   "landing": {

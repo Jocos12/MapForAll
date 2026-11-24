@@ -89,9 +89,9 @@ export default function AdminAuditPage() {
             <tbody>
               {items.map((row) => (
                 <tr key={row.id} className="border-b border-black/5 dark:border-white/5">
-                  <td className="px-3 py-2 whitespace-nowrap text-[12px]">{row.at ? new Date(row.at).toLocaleString() : '—'}</td>
+                  <td className="px-3 py-2 whitespace-nowrap text-[12px]">{row.at ? new Date(row.at).toLocaleString() : '-'}</td>
                   <td className="px-3 py-2 font-mono text-[12px]">{row.action}</td>
-                  <td className="px-3 py-2">{row.actor_email || '—'} <span className="text-[11px] text-[#33435F]">({row.actor_role})</span></td>
+                  <td className="px-3 py-2">{row.actor_email || '-'} <span className="text-[11px] text-[#33435F]">({row.actor_role})</span></td>
                   <td className="px-3 py-2">{row.target_type} · <span className="font-mono text-[11px]">{row.target_id}</span></td>
                 </tr>
               ))}

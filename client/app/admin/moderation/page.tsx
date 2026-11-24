@@ -428,8 +428,8 @@ function ModerationRow({
         </div>
       </td>
       <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.categories.join(', ')}</td>
-      <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.sector ?? '—'}</td>
-      <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.created_at?.slice(0, 10) ?? '—'}</td>
+      <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.sector ?? '-'}</td>
+      <td className="px-3 py-2 text-[#33435F] dark:text-white/55">{row.created_at?.slice(0, 10) ?? '-'}</td>
     </motion.tr>
   )
 }
@@ -476,8 +476,8 @@ function DetailPanel({
       )}
       <dl className="grid grid-cols-2 gap-2 text-[12px]">
         <div><dt className="text-[#33435F]">{t('admin.places.colStatus')}</dt><dd>{place.status}</dd></div>
-        <div><dt className="text-[#33435F]">{t('admin.places.colSource')}</dt><dd>{place.source ?? '—'}</dd></div>
-        <div><dt className="text-[#33435F]">{t('admin.places.colSector')}</dt><dd>{place.sector ?? '—'}</dd></div>
+        <div><dt className="text-[#33435F]">{t('admin.places.colSource')}</dt><dd>{place.source ?? '-'}</dd></div>
+        <div><dt className="text-[#33435F]">{t('admin.places.colSector')}</dt><dd>{place.sector ?? '-'}</dd></div>
         <div><dt className="text-[#33435F]">Lat/Lng</dt><dd>{place.coordinates.lat.toFixed(5)}, {place.coordinates.lng.toFixed(5)}</dd></div>
       </dl>
       <AdminPlaceMiniMap lat={place.coordinates.lat} lng={place.coordinates.lng} label={place.name} />

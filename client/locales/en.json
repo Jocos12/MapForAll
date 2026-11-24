@@ -1205,7 +1205,17 @@
       "deniedBody": "You do not have permission to open the ConnectRwanda AI admin console.",
       "businessDenied": "This area is only for the business that belongs to your account.",
       "backApp": "Back to the app",
-      "loadError": "Could not load the data."
+      "loadError": "Could not load the data.",
+      "groups": {
+        "overview": "Overview",
+        "content": "Content",
+        "people": "Community",
+        "config": "Configuration"
+      },
+      "role": {
+        "admin": "Administrator",
+        "moderator": "Moderator"
+      }
     },
     "dashboard": {
       "subtitle": "Overview of ConnectRwanda AI in Kigali.",
@@ -1675,6 +1685,9 @@
       "bannerTitle": "Demo mode walkthrough",
       "dismiss": "Dismiss",
       "openModeration": "Open moderation queue"
+    },
+    "trend": {
+      "none": "No change"
     }
   },
   "landing": {

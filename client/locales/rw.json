@@ -1205,7 +1205,17 @@
       "deniedBody": "Ntufite uburenganzira bwo gufungura umwanya w’ubuyobozi wa ConnectRwanda AI.",
       "businessDenied": "Uyu mwanya ni uw’ubucuruzi bwa konti yawe gusa.",
       "backApp": "Subira ku porogaramu",
-      "loadError": "Ntibishoboye gupakira amakuru."
+      "loadError": "Ntibishoboye gupakira amakuru.",
+      "groups": {
+        "overview": "Incamake",
+        "content": "Ibirimo",
+        "people": "Abaturage",
+        "config": "Igenamiterere"
+      },
+      "role": {
+        "admin": "Umuyobozi",
+        "moderator": "Umugenzuzi"
+      }
     },
     "dashboard": {
       "subtitle": "Incamake ya ConnectRwanda AI i Kigali.",
@@ -1675,6 +1685,9 @@
       "bannerTitle": "Inzira ya demo",
       "dismiss": "Funga",
       "openModeration": "Fungura modération"
+    },
+    "trend": {
+      "none": "Nta mpinduka"
     }
   },
   "landing": {

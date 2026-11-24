@@ -128,7 +128,7 @@ export default function AdminImpactPage() {
         <ul className="mt-3 space-y-1 text-[13px]">
           {(data?.undercovered ?? []).slice(0, 8).map((s) => (
             <li key={s.sector}>
-              <strong>{s.sector}</strong> — {s.count} {t('admin.impact.places')}
+              <strong>{s.sector}</strong>: {s.count} {t('admin.impact.places')}
               {s.suggestion && <span className="text-[#33435F] dark:text-white/50"> · {s.suggestion}</span>}
             </li>
           ))}

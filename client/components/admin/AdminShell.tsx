@@ -30,11 +30,12 @@ import {
   Users,
   X,
 } from 'lucide-react'
-import { useI18n, type Lang } from '@/components/I18nProvider'
+import { useI18n } from '@/components/I18nProvider'
 import { Avatar } from '@/components/ui/Avatar'
 import { logoutAndRedirect } from '@/lib/authClient'
 import { ToastProvider } from '@/components/ui/Toast'
 import { AdminNavProgress } from '@/components/admin/AdminNavProgress'
+import { CR_DARK, CR_LIGHT, CRMark, LangSwitch, paletteVars } from '@/components/landing/crTheme'
 
 export const ADMIN_NAV = [
   { href: '/admin/dashboard', icon: LayoutDashboard, key: 'dashboard' },
@@ -52,6 +53,14 @@ export const ADMIN_NAV = [
   { href: '/admin/audit', icon: ClipboardList, key: 'audit' },
   { href: '/admin/settings', icon: Settings, key: 'settings' },
 ] as const
+
+/* Sidebar sections: what the team looks at, what it moderates, who, and how it is set up. */
+const ADMIN_GROUPS: { id: 'overview' | 'content' | 'people' | 'config'; keys: string[] }[] = [
+  { id: 'overview', keys: ['dashboard', 'insights', 'impact'] },
+  { id: 'content', keys: ['moderation', 'places', 'businesses', 'reviews', 'reports'] },
+  { id: 'people', keys: ['users'] },
+  { id: 'config', keys: ['categories', 'scoring', 'translations', 'settings', 'audit'] },
+]
 
 type Notif = { id: string; title: string; href: string; at: string }
 
@@ -80,7 +89,7 @@ export function AdminShell({
   children: ReactNode
   actor: { name: string | null; email: string; role: string }
 }) {
-  const { t, lang, setLang } = useI18n()
+  const { t } = useI18n()
   const pathname = usePathname()
   const router = useRouter()
   const reduced = useReducedMotion()
@@ -185,52 +194,89 @@ export function AdminShell({
 
   const sidebar = (
     <aside
-      className={`flex h-full flex-col border-r border-black/[0.06] bg-[#141210] text-[#EEF3F9] transition-[width] duration-200 ${collapsed ? 'w-[72px]' : 'w-[248px]'}`}
+      className={`relative flex h-full flex-col bg-[#0A1226] text-[#E2E8F0] transition-[width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${collapsed ? 'w-[76px]' : 'w-[268px]'}`}
+      style={{ backgroundImage: 'radial-gradient(120% 50% at 0% 0%, rgba(10,132,255,0.16), transparent 60%), radial-gradient(100% 40% at 100% 100%, rgba(34,196,122,0.08), transparent 60%)' }}
     >
-      <div className={`flex items-center gap-3 px-4 py-5 ${collapsed ? 'justify-center' : ''}`}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0066CC] text-[11px] font-bold text-white">CR</span>
+      {/* brand */}
+      <div className={`flex h-[68px] shrink-0 items-center gap-3 border-b border-white/[0.07] ${collapsed ? 'justify-center px-2' : 'pl-5 pr-3'}`}>
+        <CRMark size={34} />
         {!collapsed && (
-          <div className="min-w-0">
-            <p className="truncate text-[14px] font-semibold tracking-tight">ConnectRwanda AI</p>
-            <p className="truncate text-[11px] text-white/50">{t('admin.shell.console')}</p>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-[15px] font-semibold tracking-[-0.01em] text-white">ConnectRwanda AI</p>
+            <span className="mt-0.5 inline-flex rounded-[5px] bg-[#0A84FF]/20 px-1.5 py-px text-[10px] font-bold uppercase tracking-[0.12em] text-[#7CC0FF]">{t('admin.shell.console')}</span>
           </div>
         )}
       </div>
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-2 pb-4" aria-label={t('admin.shell.nav')}>
-        {ADMIN_NAV.map((item) => {
-          const on = pathname === item.href || pathname.startsWith(`${item.href}/`)
-          const Icon = item.icon
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              prefetch
-              onClick={() => setMobileOpen(false)}
-              title={t(`admin.nav.${item.key}`)}
-              className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] transition-colors ${
-                on ? 'bg-[#0066CC] text-white' : 'text-white/70 hover:bg-white/8 hover:text-white'
-              } ${collapsed ? 'justify-center' : ''}`}
-            >
-              <Icon size={18} strokeWidth={on ? 2.25 : 1.75} className="shrink-0" aria-hidden />
-              {!collapsed && <span className="truncate">{t(`admin.nav.${item.key}`)}</span>}
-            </Link>
-          )
-        })}
+
+      {/* grouped menu */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label={t('admin.shell.nav')}>
+        {ADMIN_GROUPS.map((group, gi) => (
+          <div key={group.id} className={gi ? 'mt-5' : ''}>
+            {collapsed
+              ? gi > 0 && <div aria-hidden className="mx-3 mb-3 h-px bg-white/[0.08]" />
+              : <p className="px-3 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#64748B]">{t(`admin.shell.groups.${group.id}`)}</p>}
+            <div className="flex flex-col gap-0.5">
+              {group.keys.map((key) => {
+                const item = ADMIN_NAV.find((row) => row.key === key)
+                if (!item) return null
+                const on = pathname === item.href || pathname.startsWith(`${item.href}/`)
+                const Icon = item.icon
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    prefetch
+                    onClick={() => setMobileOpen(false)}
+                    title={t(`admin.nav.${item.key}`)}
+                    aria-current={on ? 'page' : undefined}
+                    className={`group relative flex h-10 items-center gap-3 rounded-[10px] px-3 text-[13.5px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0A84FF] ${
+                      on ? 'bg-white/[0.09] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]' : 'text-[#B6C2D4] hover:bg-white/[0.05] hover:text-white'
+                    } ${collapsed ? 'justify-center' : ''}`}
+                  >
+                    {on && <span className="absolute inset-y-2 left-0 w-[3px] rounded-r-full bg-[#0A84FF]" aria-hidden />}
+                    <Icon size={17} strokeWidth={on ? 2.2 : 1.8} className={`shrink-0 ${on ? 'text-[#4DA3FF]' : 'text-[#8796AD] group-hover:text-white'}`} aria-hidden />
+                    {!collapsed && <span className="truncate">{t(`admin.nav.${item.key}`)}</span>}
+                  </Link>
+                )
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
-      <button
-        type="button"
-        onClick={() => setCollapsed((v) => !v)}
-        className="m-2 hidden items-center justify-center gap-2 rounded-xl border border-white/10 py-2 text-[12px] text-white/60 hover:bg-white/5 md:flex"
-        aria-label={collapsed ? t('admin.shell.expand') : t('admin.shell.collapse')}
-      >
-        <ChevronLeft size={16} className={`transition-transform ${collapsed ? 'rotate-180' : ''}`} />
-        {!collapsed && t('admin.shell.collapse')}
-      </button>
+
+      {/* who is signed in, sign out, collapse */}
+      <div className="shrink-0 border-t border-white/[0.07] p-3">
+        <Link href="/admin/settings" title={displayName || actor.email}
+          className={`flex items-center gap-3 rounded-[12px] p-2 transition-colors hover:bg-white/[0.05] ${collapsed ? 'justify-center' : ''}`}>
+          <span className="shrink-0 [&>span>span]:!border-white/15 [&>span>span]:!bg-[#0A84FF]/25 [&>span>span]:!text-white">
+            <Avatar src={photo} name={displayName || actor.email} seed={actor.email} size="md" />
+          </span>
+          {!collapsed && (
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block truncate text-[13.5px] font-semibold text-white">{displayName || actor.email}</span>
+              <span className="mt-0.5 block truncate text-[12px] text-[#94A3B8]">{t(`admin.shell.role.${actor.role === 'moderator' ? 'moderator' : 'admin'}`)}</span>
+            </span>
+          )}
+        </Link>
+        <button type="button" onClick={() => void logoutAndRedirect('/login')} title={t('admin.shell.logout')}
+          className={`mt-1 flex h-10 w-full items-center gap-3 rounded-[10px] px-3 text-[13.5px] font-medium text-[#F87171] transition-colors hover:bg-[#EF4444]/12 hover:text-[#FCA5A5] ${collapsed ? 'justify-center' : ''}`}>
+          <LogOut size={17} aria-hidden />{!collapsed && t('admin.shell.logout')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setCollapsed((v) => !v)}
+          className={`mt-1 hidden h-9 w-full items-center gap-3 rounded-[10px] px-3 text-[12.5px] text-[#94A3B8] transition-colors hover:bg-white/[0.05] hover:text-white md:flex ${collapsed ? 'justify-center' : ''}`}
+          aria-label={collapsed ? t('admin.shell.expand') : t('admin.shell.collapse')}
+        >
+          <ChevronLeft size={16} className={`transition-transform ${collapsed ? 'rotate-180' : ''}`} />
+          {!collapsed && t('admin.shell.collapse')}
+        </button>
+      </div>
     </aside>
   )
 
   return (
-    <div className="flex h-dvh max-h-dvh overflow-hidden bg-[#F2F6FB] text-[#08122B] dark:bg-[#0F0D0B] dark:text-[#EEF3F9]">
+    <div className="flex h-dvh max-h-dvh overflow-hidden bg-[#F5F7FB] text-[#0B1220] dark:bg-[#0B1220] dark:text-[#EEF3F9]">
       <AdminNavProgress />
       <div className="hidden h-full shrink-0 md:block">{sidebar}</div>
       <AnimatePresence>
@@ -256,7 +302,7 @@ export function AdminShell({
       </AnimatePresence>
 
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-black/[0.06] bg-[#F2F6FB]/90 px-3 backdrop-blur-md dark:border-white/10 dark:bg-[#0F0D0B]/90 md:px-5">
+        <header style={paletteVars(dark ? CR_DARK : CR_LIGHT)} className="sticky top-0 z-30 flex h-[68px] shrink-0 items-center gap-3 border-b border-black/[0.06] bg-white/95 px-3 dark:border-white/[0.08] dark:bg-[#0B1220]/95 md:px-6">
           <button type="button" className="rounded-lg p-2 hover:bg-black/5 md:hidden dark:hover:bg-white/10" onClick={() => setMobileOpen(true)} aria-label={t('admin.shell.openMenu')}>
             <Menu size={18} />
           </button>
@@ -271,25 +317,14 @@ export function AdminShell({
           <button
             type="button"
             onClick={() => setCmdOpen(true)}
-            className="hidden items-center gap-2 rounded-full border border-black/10 bg-white px-3 py-1.5 text-[12.5px] text-[#33435F] hover:border-[#0066CC]/40 sm:flex dark:border-white/10 dark:bg-white/5 dark:text-white/60"
+            className="hidden h-10 w-full max-w-[420px] items-center gap-2.5 rounded-xl border border-black/[0.08] bg-[#F5F7FB] px-3 text-[13px] text-[#667085] transition-colors hover:border-[#0A6BD6]/40 sm:flex dark:border-white/10 dark:bg-white/[0.05] dark:text-white/55"
           >
-            <Search size={14} />
-            <span>{t('admin.shell.search')}</span>
-            <kbd className="rounded bg-black/5 px-1.5 py-0.5 font-mono text-[10px] dark:bg-white/10">Ctrl K</kbd>
+            <Search size={16} />
+            <span className="flex-1 text-left">{t('admin.shell.search')}</span>
+            <kbd className="rounded-md border border-black/[0.08] bg-white px-1.5 py-0.5 font-sans text-[11px] dark:border-white/10 dark:bg-white/10">Ctrl K</kbd>
           </button>
 
-          <div className="flex items-center gap-0.5">
-            {(['fr', 'en', 'rw'] as Lang[]).map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                className={`rounded-full px-2 py-1 text-[11px] uppercase tracking-wide ${lang === code ? 'bg-[#0066CC] text-white' : 'text-[#33435F] hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/10'}`}
-              >
-                {code}
-              </button>
-            ))}
-          </div>
+          <LangSwitch id="admin" />
 
           <button type="button" onClick={toggle} className="rounded-lg p-2 hover:bg-black/5 dark:hover:bg-white/10" aria-label={t('admin.shell.theme')}>
             {dark ? <Sun size={17} /> : <Moon size={17} />}

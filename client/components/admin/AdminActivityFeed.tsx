@@ -167,7 +167,7 @@ function relativeTime(iso: string, lang: string): string {
 }
 
 function shortActor(actor: string): string {
-  if (!actor) return '—'
+  if (!actor) return '-'
   if (actor.includes('@') && actor.length > 28) {
     const [local, domain] = actor.split('@')
     const shown = local.length <= 4 ? local : `${local.slice(0, 3)}…`
